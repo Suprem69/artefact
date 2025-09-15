@@ -1,0 +1,300 @@
+# Suivi de projet
+
+## Descriptif
+
+- Groupe X Équipe Y
+- Nom d'équipe: (optionnel)
+
+### Membres:
+
+- John Smith
+- Pierre Dupont
+
+### Forces et faiblesses:
+
+*Indiquez ce que vous pensez être les forces et faiblesses de votre équipe. Ceci n'est pas évalué mais peut vous aider lors de la conception de votre planning et la répartition des tâches.*
+
+## Répartition des tâches et Planning initial
+
+Indiquez le responsable de la tâche et **les dates** estimées pour les versions suivantes:
+
+- **V0**: premiers exemples pour tester et expérimenter, sans structure bien définie
+- **V1**: code fonctionnel, structuré mais indépendant des autres tâches
+- **V2**: code fonctionnel intégré à l'ensemble
+
+Le responsable de tâche doit s'assurer que les dates sont respectées. Il n'est pas nécessairement le seul à travailler sur cette tâche.
+
+**Attention**:
+- Il faut un unique responsable par tâche
+- La complétion de chaque tâche à la date indiquée sera vérifiée (tuteur / jury)
+- Si vous **ajoutez une tâche** supplémentaire, pensez à **valider avec votre tuteur**
+
+| Tâche                 | Responsable   | V0 (prévu) | V0 (réalisé) | V1 (prévu) | V1 (réalisé) | V2 (prévu) | V2 (réalisé) |
+| -------               | ------------- | ----       | ----         | ----       | ----         | ---        | ---          |
+| Conception robot      | Groupe        | Date       | Date         | Date       | Date         | N/A        | N/A          |
+| Config. Rasberry      | Nom           | Date       | Date         | Date       | Date         | N/A        | N/A          |
+| Contrôle déplacements | Nom           | Date       | Date         | Date       | Date         | Date       | Date         |
+| Logique ctrl et suivi | Nom           | Date       | Date         | Date       | Date         | Date       | Date         |
+| Interface. Web ctrl   | Nom           | Date       | Date         | Date       | Date         | Date       | Date         |
+| Détection balises     | Nom           | Date       | Date         | Date       | Date         | Date       | Date         |
+
+**Attention**:
+Pour la conception du robot, vous devrez:
+
+- avoir votre plan au format **SVG** sur votre dépôt Git, en racine sous le nom **`plan_decoupe_GR_EQ.svg`** avec `GR` votre numéro de groupe et `EQ` votre numéro d'équipe;
+- faire **valider** votre plan par votre **tuteur** (en séance ou hors séance);
+- après validation, envoyer un mail à [**M. Bouhier**](mailto:mickael.bouhier@telecom-paris.fr) pour faire votre demande de découpe.
+
+Ce plan devra être en ligne **au plus tard le 24/10/2025, sachant que le délai avant découpe est d'environ une semaine**.
+
+*Note pour tuteur*: vérifier que le fichier est bien sur le Git.
+
+
+## Planning final
+
+**À compléter après l'évaluation intermédiaire**
+
+Donnez par tâche les prochaines étapes et **tests** envisagés pour l'épreuve collaborative.
+Ces tests ne sont pas nécessairement les mêmes que ceux des autres équipes du groupe.
+Vous pouvez ajouter plusieurs entrées par tâche.
+
+Les responsables des tâches définies dans le planning initial sont responsables des tests correspondants. Tout changement **doit être discuté et validé avec le tuteur**.
+
+
+| Tâche                 | Responsable | Détails                                           | Date (prévu)   | Date (réalisé)      |
+| ---------             | ---------   | ---------                                         | --------       | --------  |
+| Contrôle déplacements | Foo Bar     | Corriger dérive droite du robot                   | À Remplir      | À Remplir |
+| Contrôle déplacements | Foo Bar     | Mise en place **tests de déplacement**            | À Remplir      | À Remplir |
+| Serveur Web           | Foo Bar     | Corriger bug bascule mode autonome et mode manuel | À Remplir      | À Remplir |
+| Interface Web         | Foo Bar     | Améliorer réactivité pour pilotage manuel         | À Remplir      | À Remplir |
+| Interface Web         | Foo Bar     | Corriger bugs d'affichage des logs                | À Remplir      | À Remplir |
+| Détection balises     | Foo Bar     | Diminuer latence dans le traitement               | À Remplir      | À Remplir |
+| Détection balises     | Foo Bar     | Mise en place **tests positionnement**            | À Remplir      | À Remplir |
+| …                     | …           | …                                                 | …              | …         |
+
+
+## Architecture
+
+Détaillez ici l'architecture logicielle de votre programme **aux deux étapes d'évaluations**.
+Vous pouvez vous appuyer sur un schéma.
+
+Notez en particulier:
+
+- les différentes phases algorithmiques (capture image, calibration, commandes moteurs, requêtes HTTP)
+- le séquencement de ces phases (utilisation de _threads_, de _process_ indépendants, de tâches discrètes)
+- le cas échéant, comment vos différents modules échangent-ils les données (via fichiers, sockets, objets partagés) et comment la concurrence entre threads/process est-elle gérée.
+
+### Architecture évaluation intermédiaire
+
+**À compléter le moment venu**
+
+### Architecture évaluation finale
+
+**À compléter le moment venu**
+
+## Tests
+
+**A compléter après l'évaluation intermédiaire**
+
+Détaillez dans cette section tous les tests mis en place pour valider votre code.
+La forme est libre, mais vous devez documenter:
+
+- ce que fait le test
+- comment exécuter le test (ou une série de test) depuis la racine de votre dépôt Git.
+
+Ces tests doivent vous permettre de valider rapidement qu'un bloc logiciel dans votre programme fonctionne comme prévu.
+Il est donc **impératif** que le test utilise directement le code tel qu'utilisé dans votre programme, et non une copie de ce code.
+
+Chaque tâche identifiée dans le planning initial **doit avoir** des tests associés. Pour la Raspberry, pensez à faire des scripts de réinstallation.
+
+**Attention**, ces tests doivent:
+
+- être exécutable de manière automatisée (si possible), c'est-à-dire sans intervention humaine autre que l'exécution de la ligne de commande initiale,
+- pouvoir tourner sur n'importe quelle carte Raspberry, ne mettez aucun chemin de fichier en absolu dans votre code ou dans vos tests,
+- si l'installation de dépendances particulières (par pip ou apt) pensez à l'indiquer ou ajouter un script de configuration initiale.
+
+### Tests déplacement (exemple)
+
+On teste ici la capacité à avancer de `N` cm et à tourner de `K` degrés.
+
+Lancement du test:
+
+```bash
+python3 test_deplacement.py N K
+```
+
+### Tests camera (exemple)
+
+On teste ici la capacité à calculer la position du robot à partir de deux images `A` et `B`, pour un résultat attendu `X`, `Y` avec une précision de `N` cm.
+
+Lancement du test:
+
+```bash
+python3 test_pos.py A B X Y N
+```
+
+Le script retourne la valeur **0** si succès ou **1** si échec.
+
+### Tests serveur suivi (exemple)
+
+On teste ici la capacité à envoyer une requête de mise à jour de la position `X`, `Y` ainsi que de l'orientation `alpha` au serveur de suivi.
+
+Lancement du test:
+
+```bash
+python3 test_pos.py X Y alpha
+```
+
+Le script retourne la valeur 0 si succès ou 1 si échec.
+
+
+### Tests client-serveur web (exemple)
+
+On teste ici la capacité à envoyer une requête "avance" de 30cm et récupérer la consommation de la carte.
+
+Lancement du test:
+
+```bash
+python3 test_web.py "avance" 30
+```
+
+Le script retourne la valeur 0 si échec ou la consommation de la carte sinon.
+
+
+## Performances
+
+*À compléter après l'évaluation intermédiaire, au plus tard pour l'évaluation finale*
+
+**Par exemple:**
+
+- Temps de traitement Caméra+Aruco en images par secondes
+- Latence traitement Caméra+Aruco + action moteur
+- Latence moyenne des communications réseau (requêtes client/serveur, en local, en wifi, vers le serveur d'évaluation)
+- Latence traitement Caméra+Aruco + réponse serveur
+- Vitesse maximale de déplacement du robot en ligne droite, m/s
+- Vitesse minimale de déplacement du robot en ligne droite, m/s >0
+- Charge CPU moyenne en pilotage manuel
+- Charge CPU moyenne en pilotage automatique
+- Consommation estimée en pilotage manuel
+- Consommation estimée en pilotage automatique
+
+## Bilans
+
+*Le bilan décrit votre analyse de ce qui a marché, ce qui n'a pas fonctionné, ce qu'il faut ou faudrait corriger. Il est à compléter immédiatement après chaque évaluation.*
+
+### Bilan évaluation intermédiaire
+
+### Bilan évaluation finale
+
+#### Bilan Robot seul
+
+#### Bilan Coopération
+
+## Détail des Tâches
+
+Notez pour chaque tâche les expertises externes que vous avez sollicitées (autres élèves du groupe, 1A, 2A, enseignants),
+les ressources bibliographiques utilisées et toutes autres remarques sur son fonctionnement.
+
+Notez en particulier les différentes pistes techniques envisagées,
+leurs avantages et inconvénients et les raisons de vos choix techniques (simplicité, qualité de la documentation, tutos, expérience passée, ...).
+
+--------------------
+
+### Tâche: Conception du robot
+
+#### Expertises
+
+- Dr X. Pert
+
+#### Bibliographie
+
+- http://foo.com: tuto sur l'utilisation de _Inkscape_
+
+#### Remarques & Fonctionnement
+
+--------------------
+
+### Tâche: Raspberry Pi, installation, configuration de la carte et l'environnement
+
+#### Expertises
+
+#### Bibliographie
+
+#### Remarques & Fonctionnement
+
+--------------------
+
+### Tâche: Contrôle des déplacements
+
+#### Expertises
+
+#### Bibliographie
+
+#### Remarques & Fonctionnement
+
+--------------------
+
+### Tâche: Logique de suivi et contrôle
+
+#### Expertises
+
+#### Bibliographie
+
+#### Remarques & Fonctionnement
+
+--------------------
+
+### Tâche: Interface Web de contrôle à distance
+
+#### Expertises
+
+#### Bibliographie
+
+#### Remarques & Fonctionnement
+
+--------------------
+
+### Tâche: Détection des balises
+
+#### Expertises
+
+#### Bibliographie
+
+#### Remarques & Fonctionnement
+
+
+--------------------
+
+### Tâche de groupe: Architecture logicielle
+
+#### Expertises
+
+#### Bibliographie
+
+#### Remarques & Fonctionnement
+
+
+
+## Suivi des séances
+
+*Pour le suivi de vos séances, notez ce qui a été fait pendant la séance, et ce qui doit être préparé pour avant la prochaine séance.
+La forme est libre, conservez juste le titre des séances (_TH X-Y_).*
+
+### TH 1-2
+
+#### Pendant la séance
+
+- Présents:
+- Tâches: qui fait quoi, remarques par tâche
+- Remarques globales
+
+#### À prévoir pour la prochaine séance
+
+### TH 3-4
+
+#### Pendant la séance
+
+#### À prévoir pour la prochaine séance
+
+
+**A compléter ...*
