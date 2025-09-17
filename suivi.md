@@ -35,11 +35,11 @@ Le responsable de tâche doit s'assurer que les dates sont respectées. Il n'est
 | Tâche                 | Responsable   | V0 (prévu) | V0 (réalisé) | V1 (prévu) | V1 (réalisé) | V2 (prévu) | V2 (réalisé) |
 | -------               | ------------- | ----       | ----         | ----       | ----         | ---        | ---          |
 | Conception robot      | Groupe        | Date       | Date         | Date       | Date         | N/A        | N/A          |
-| Config. Rasberry      | Nom           | Date       | Date         | Date       | Date         | N/A        | N/A          |
-| Contrôle déplacements | Nom           | Date       | Date         | Date       | Date         | Date       | Date         |
-| Logique ctrl et suivi | Nom           | Date       | Date         | Date       | Date         | Date       | Date         |
-| Interface. Web ctrl   | Nom           | Date       | Date         | Date       | Date         | Date       | Date         |
-| Détection balises     | Nom           | Date       | Date         | Date       | Date         | Date       | Date         |
+| Config. Rasberry      | Mas           | Date       | Date         | Date       | Date         | N/A        | N/A          |
+| Contrôle déplacements | Coulet        | Date       | Date         | Date       | Date         | Date       | Date         |
+| Logique ctrl et suivi | Chmarkh       | Date       | Date         | Date       | Date         | Date       | Date         |
+| Interface. Web ctrl   | Al Moubarik   | Date       | Date         | Date       | Date         | Date       | Date         |
+| Détection balises     | Cornière      | Date       | Date         | Date       | Date         | Date       | Date         |
 
 **Attention**:
 Pour la conception du robot, vous devrez:
