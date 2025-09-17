@@ -2,13 +2,16 @@
 
 ## Descriptif
 
-- Groupe X Équipe Y
+- Groupe 5 Équipe 4
 - Nom d'équipe: (optionnel)
 
 ### Membres:
 
-- John Smith
-- Pierre Dupont
+- Cyprien Mas
+- Moncef Chmarkh
+- Thomas Cornière
+- Akram Al Moubarik
+- Victor Coulet
 
 ### Forces et faiblesses:
 
