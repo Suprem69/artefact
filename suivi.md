@@ -34,12 +34,12 @@ Le responsable de tâche doit s'assurer que les dates sont respectées. Il n'est
 
 | Tâche                 | Responsable   | V0 (prévu) | V0 (réalisé) | V1 (prévu) | V1 (réalisé) | V2 (prévu) | V2 (réalisé) |
 | -------               | ------------- | ----       | ----         | ----       | ----         | ---        | ---          |
-| Conception robot      | Groupe        | 30/09       | Date         | 24/10      | Date         | N/A        | N/A          |
-| Config. Rasberry      | Mas           | 30/09       | Date         | 24/10      | Date         | N/A        | N/A          |
-| Contrôle déplacements | Coulet        | 24/10       | Date         | 12/11       | Date         | Date       | Date         |
-| Logique ctrl et suivi | Chmarkh       | 24/10       | Date         | 12/11       | Date         | Date       | Date         |
-| Interface. Web ctrl   | Al Moubarik   | 24/10       | Date         | 12/11       | Date         | Date       | Date         |
-| Détection balises     | Cornière      | 24/10      | Date         | Date       | Date         | Date       | Date         |
+| Conception robot      | Groupe        | 30/09       | Date         | 24/10      | Date         | 12/11        | N/A          |
+| Config. Rasberry      | Mas           | 30/09       | Date         | 24/10      | Date         | 12/11        | N/A          |
+| Contrôle déplacements | Coulet        | 14/10       | Date         | 12/11       | Date         | 18/11       | Date         |
+| Logique ctrl et suivi | Chmarkh       | 14/10       | Date         | 24/10       | Date         | 12/11       | Date         |
+| Interface. Web ctrl   | Al Moubarik   | 14/10       | Date         | 12/11       | Date         | 18/11       | Date         |
+| Détection balises     | Cornière      | 14/10      | Date         |  24/10      | Date         | 12/11       | Date         |
 
 **Attention**:
 Pour la conception du robot, vous devrez:
