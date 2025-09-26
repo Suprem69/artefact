@@ -34,12 +34,12 @@ Le responsable de tâche doit s'assurer que les dates sont respectées. Il n'est
 
 | Tâche                 | Responsable   | V0 (prévu) | V0 (réalisé) | V1 (prévu) | V1 (réalisé) | V2 (prévu) | V2 (réalisé) |
 | -------               | ------------- | ----       | ----         | ----       | ----         | ---        | ---          |
-| Conception robot      | Groupe        | 30/09       | Date         | Date       | Date         | N/A        | N/A          |
-| Config. Rasberry      | Mas           | 24/10       | Date         | Date       | Date         | N/A        | N/A          |
-| Contrôle déplacements | Coulet        | 12/11       | Date         | Date       | Date         | Date       | Date         |
-| Logique ctrl et suivi | Chmarkh       | 19/11       | Date         | Date       | Date         | Date       | Date         |
-| Interface. Web ctrl   | Al Moubarik   | 19/11       | Date         | Date       | Date         | Date       | Date         |
-| Détection balises     | Cornière      | 19/11      | Date         | Date       | Date         | Date       | Date         |
+| Conception robot      | Groupe        | 30/09       | Date         | 24/10      | Date         | N/A        | N/A          |
+| Config. Rasberry      | Mas           | 30/09       | Date         | 24/10      | Date         | N/A        | N/A          |
+| Contrôle déplacements | Coulet        | 24/10       | Date         | 12/11       | Date         | Date       | Date         |
+| Logique ctrl et suivi | Chmarkh       | 24/10       | Date         | 12/11       | Date         | Date       | Date         |
+| Interface. Web ctrl   | Al Moubarik   | 24/10       | Date         | 12/11       | Date         | Date       | Date         |
+| Détection balises     | Cornière      | 24/10      | Date         | Date       | Date         | Date       | Date         |
 
 **Attention**:
 Pour la conception du robot, vous devrez:
@@ -287,8 +287,8 @@ La forme est libre, conservez juste le titre des séances (_TH X-Y_).*
 
 #### Pendant la séance
 
-- Présents:
-- Tâches: qui fait quoi, remarques par tâche
+- Présents: Tous
+- Tâches:
 - Remarques globales
 
 #### À prévoir pour la prochaine séance
@@ -296,6 +296,11 @@ La forme est libre, conservez juste le titre des séances (_TH X-Y_).*
 ### TH 3-4
 
 #### Pendant la séance
+
+-Présents: tous
+-Taches: création clés publiques/privées
+-Rediscussion de la forme voulue pour le robot, positionnement des moteurs, de la batterie, architecture plutôt horizontale que verticale...
+-Redéfinition des deadlines pour les V0, V1 de chaque tâche.
 
 #### À prévoir pour la prochaine séance
 
