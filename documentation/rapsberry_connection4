@@ -2,7 +2,7 @@ hostname : g5e4.local
 username : g5e4
 mdp : code equipe + année
 
-IP adress : 192.168.26.224
+IP adress : 192.168.144.224
 MAC adress : D8:3A:DD:BF:52:E0
 
 ssh g5e4@192.168.26.224
