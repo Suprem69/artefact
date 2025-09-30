@@ -297,12 +297,26 @@ La forme est libre, conservez juste le titre des séances (_TH X-Y_).*
 
 #### Pendant la séance
 
--Présents: tous
--Taches: création clés publiques/privées
+--Présents: tous
+--Taches: 
+-création clés publiques/privées
 -Rediscussion de la forme voulue pour le robot, positionnement des moteurs, de la batterie, architecture plutôt horizontale que verticale...
 -Redéfinition des deadlines pour les V0, V1 de chaque tâche.
+-Prendre connaissance des détails relatifs à chaque tâche par leurs responsables respectifs.
 
 #### À prévoir pour la prochaine séance
+
+### TH 5-6
+
+#### Pendant la séance
+
+--Présents: tous
+--Taches: 
+-
+#### À prévoir pour la prochaine séance
+
+
+
 
 
 **A compléter ...*
