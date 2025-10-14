@@ -1,0 +1,7 @@
+ssh g5e4@137.194.173.54
+sudo raspi-config
+-> Interfacing options -> I2C-> enable
+i2cdetect -l
+
+
+pour installer un dossier
