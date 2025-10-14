@@ -5,3 +5,4 @@ i2cdetect -l
 
 
 pour installer un dossier
+scp -r "C:\chemin\vers\ton\dossier" g5e4@137.194.173.54:/home/g5e4/
