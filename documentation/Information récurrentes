@@ -1,3 +1,4 @@
+Pour se connecter à la rasberry :
 ssh g5e4@137.194.173.54
 sudo raspi-config
 -> Interfacing options -> I2C-> enable
