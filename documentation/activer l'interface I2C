@@ -1,0 +1,16 @@
+après s'être connecter en ssh à la rasberry rentrer dans le terminal :
+
+- sudo nano /boot/config.txt
+
+puis dans la fenêtre ouverte :
+
+- dtparam=i2c_arm=on
+
+crtl o pour enregistrer puis crtl x pour quitter.
+On fait ensuite 
+
+- sudo reboot
+
+et on vérifie avec 
+
+- ls /dev/i2c-*
