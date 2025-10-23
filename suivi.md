@@ -287,7 +287,7 @@ La forme est libre, conservez juste le titre des séances (_TH X-Y_).*
 
 #### Pendant la séance
 
--*- Présents: Tous
+-*- Présents: tous
 -*- Tâches: 
 -Découverte du matériel à disposition.
 -Premières réflexions sur le design et l'agencement des pièces.
