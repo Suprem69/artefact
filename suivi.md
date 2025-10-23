@@ -287,9 +287,14 @@ La forme est libre, conservez juste le titre des séances (_TH X-Y_).*
 
 #### Pendant la séance
 
-- Présents: Tous
-- Tâches:
-- Remarques globales
+-*- Présents: Tous
+-*- Tâches: 
+-Découverte du matériel à disposition.
+-Premières réflexions sur le design et l'agencement des pièces.
+-Test de la caméra connectée à un ordinateur.
+-Répartition des responsables de chaque tâche.
+-Découverte du fonctionnement du Gitlab et des ressources numériques à disposition sur Discourse.
+
 
 #### À prévoir pour la prochaine séance
 
@@ -297,10 +302,10 @@ La forme est libre, conservez juste le titre des séances (_TH X-Y_).*
 
 #### Pendant la séance
 
---Présents: tous
---Taches: 
--création clés publiques/privées
--Rediscussion de la forme voulue pour le robot, positionnement des moteurs, de la batterie, architecture plutôt horizontale que verticale...
+-*-Présents: tous
+-*-Taches: 
+-Création clés publiques/privées de chaque membre.
+-Rediscussion de la forme voulue pour le robot, positionnement des moteurs, de la batterie, architecture plutôt horizontale que verticale.
 -Redéfinition des deadlines pour les V0, V1 de chaque tâche.
 -Prendre connaissance des détails relatifs à chaque tâche par leurs responsables respectifs.
 
@@ -310,9 +315,45 @@ La forme est libre, conservez juste le titre des séances (_TH X-Y_).*
 
 #### Pendant la séance
 
---Présents: tous
---Taches: 
+-*-Présents: tous
+-*-Taches: 
+- Connection de la rasberry au réseau Wifi de l'école.
+- V0 de la rasberry effectuée, connection de chacune des clés.
+- Regroupement d'informations relatives à chaque tâche pour les informations. Premières recherches bibliographiques et structuration du déroulement de chaque tâche.
+
+
+#### À prévoir pour la prochaine séance
+
+
+### TH 7-8
+
+#### Pendant la séance
+
+-*- Absent : Moncef
+-*-Taches: 
+- Présentation de chaque tâche par leurs responsables.
+- Confirmation du langage retenu et utilisé par le groupe (Python).
+- Premières esquisses de plan du robot. 
+- Idées de définition d'un thème pour le robot.
+- Caméra opérationnelle, tests réalisés.
+
+
+#### À prévoir pour la prochaine séance
+
+-Pendant la semaine : réunion au Fablab avec les membres du groupe pour définir le thème et le design du robot final. 
+Découpe et montage réalisés en carton, confirmant la structure retenue.
+Etude de la hauteur de positionnement de la caméra compte tenu des paramètres des balises et marqueurs et de leurs prototypes trouvés au Fablab.
+-Individuellement : Ecriture des codes et tests pour les rôles de [Contrôle et suivi] et [Interface Web].
 -
+
+### TH 9-10
+
+#### Pendant la séance
+
+-*- Présents : 
+-*- Tâches : 
+
+
 #### À prévoir pour la prochaine séance
 
 
