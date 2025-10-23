@@ -340,11 +340,11 @@ La forme est libre, conservez juste le titre des séances (_TH X-Y_).*
 
 #### À prévoir pour la prochaine séance
 
--Pendant la semaine : réunion au Fablab avec les membres du groupe pour définir le thème et le design du robot final. 
+-*-Pendant la semaine : réunion au Fablab avec les membres du groupe pour définir le thème et le design du robot final. 
 Découpe et montage réalisés en carton, confirmant la structure retenue.
 Etude de la hauteur de positionnement de la caméra compte tenu des paramètres des balises et marqueurs et de leurs prototypes trouvés au Fablab.
--Individuellement : Ecriture des codes et tests pour les rôles de [Contrôle et suivi] et [Interface Web].
--
+-*-Individuellement : Ecriture des codes et tests pour les rôles de [Contrôle et suivi] et [Interface Web].
+
 
 ### TH 9-10
 
