@@ -352,6 +352,9 @@ Etude de la hauteur de positionnement de la caméra compte tenu des paramètres 
 
 -*- Présents : 
 -*- Tâches : 
+- Découverte du logiciel Inkscape
+- Conception des plans SVG (de chaque pièce individuellement puis montage du plan final)
+- 
 
 
 #### À prévoir pour la prochaine séance
