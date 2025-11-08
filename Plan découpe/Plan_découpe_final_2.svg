@@ -26,12 +26,12 @@
    inkscape:document-units="mm"
    showgrid="true"
    inkscape:zoom="0.49581847"
-   inkscape:cx="927.7589"
-   inkscape:cy="802.71314"
-   inkscape:window-width="1440"
-   inkscape:window-height="740"
-   inkscape:window-x="-6"
-   inkscape:window-y="-6"
+   inkscape:cx="556.65534"
+   inkscape:cy="670.60834"
+   inkscape:window-width="1920"
+   inkscape:window-height="1009"
+   inkscape:window-x="-8"
+   inkscape:window-y="-8"
    inkscape:window-maximized="1"
    inkscape:current-layer="Plan_x0020_1"
    showguides="true"><inkscape:grid
@@ -210,38 +210,19 @@
   
   
  <path
-   d="M 800.033,500 V 3420.0285 H 500 v 2919.9768 h 300.033 v 2920.028 H 500 V 12180.01 h 300.033 v 2919.977 h 2520.001 v -299.982 h 2819.983 v 299.982 H 8960 v -299.982 h 2820.035 v 299.982 h 2519.949 V 12180.01 h 300.033 V 9260.0333 h -300.033 v -2920.028 h 300.033 V 3420.0285 h -300.033 V 500 H 11780.035 V 800.0334 H 8960 V 500 H 6140.017 V 800.0334 H 3320.034 V 500 Z"
+   d="M 693.30708,339.91117 V 3259.9396 h -300.033 v 2919.9768 h 300.033 v 2920.028 h -300.033 v 2919.9766 h 300.033 v 2919.977 H 3213.3081 v -299.982 h 2819.983 v 299.982 h 2819.983 v -299.982 h 2820.0349 v 299.982 h 2519.949 v -2919.977 h 300.033 V 9099.9444 h -300.033 v -2920.028 h 300.033 V 3259.9396 h -300.033 V 339.91117 h -2519.949 v 300.0334 H 8853.2741 v -300.0334 h -2819.983 v 300.0334 h -2819.983 v -300.0334 z"
    style="fill:none;stroke:#000000;stroke-width:30"
    id="path1" /><path
-   d="m 16731.535,733.1759 v 2189.9955 h 299.982 v 2189.9955 h -299.982 v 2189.9956 h 299.982 v 2190.0471 h -299.982 v 2189.9954 h 299.982 V 13873.2 h -299.982 v 2189.996 h 299.982 v 2189.995 h -299.982 v 2159.972 h 299.982 v 2190.047 h -299.982 v 29.972 h 2059.978 v -299.981 h 2060.029 v 299.981 h 2059.978 v -299.981 h 2060.029 v 299.981 h 2059.978 v -2919.976 h -299.982 v -2920.029 h 299.982 V 13873.2 h -299.982 v -2920.028 h 299.982 V 8333.1771 h -2200.021 v 300.0334 H 22631.537 V 8333.1771 H 20731.55 V 6813.1665 h -300.034 V 5293.2076 h 300.034 V 3773.1971 h -300.034 V 2253.1865 h 300.034 V 733.1759 h -1300.024 v 300.0334 H 18031.559 V 733.1759 Z"
+   d="m 16602.306,18714.282 53.33,10299.99 h 1117.038 v -299.981 h 2189.996 v 299.981 h 2189.995 v -299.981 h 2189.996 v 299.981 h 2159.971 v -299.981 h 2190.047 v 299.981 h 29.973 v -2059.977 h -299.982 v -2060.03 h 299.982 v -2059.977 h -299.982 v -2060.029 h 299.982 v -2059.977 h -2919.977 v 299.981 h -2920.028 v -299.981 H 19962.67 v 299.981 h -2920.029 v -299.981 z"
    style="fill:none;stroke:#000000;stroke-width:30.0932"
-   id="path17" /><path
-   d="m 3320.034,16000 v 299.982 H 800.033 v 1759.996 H 500 v 2059.978 h 300.033 v 2060.029 H 500 v 2059.977 h 300.033 v 2060.03 h 2520.001 v -300.034 h 2819.983 v 300.034 H 8960 v -300.034 h 2820.035 v 300.034 h 2519.949 v -2060.03 h 300.033 v -2059.977 h -300.033 v -2060.029 h 300.033 v -2059.978 h -300.033 V 16299.982 H 11779.983 V 16000 H 8960 v 299.982 H 6140.017 V 16000 Z"
+   id="path4" /><path
+   d="m 3106.5822,15252.919 v 299.982 H 586.58122 v 1759.996 h -300.033 v 2059.978 h 300.033 v 2060.029 h -300.033 v 2059.977 h 300.033 v 2060.03 H 3106.5822 v -300.034 h 2819.983 v 300.034 h 2819.983 v -300.034 h 2820.0348 v 300.034 h 2519.949 v -2060.03 h 300.033 v -2059.977 h -300.033 v -2060.029 h 300.033 v -2059.978 h -300.033 v -1759.996 h -2520.001 v -299.982 H 8746.5482 v 299.982 h -2819.983 v -299.982 z"
    style="fill:none;stroke:#000000;stroke-width:34.9898"
    id="path2" /><path
-   d="m 20034.813,23417.33 v 1499.96 h 999.991 v 4500.036 h 2500.002 V 24917.29 h 999.991 v -1499.96 z"
-   style="clip-rule:evenodd;fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:31.2112;image-rendering:optimizeQuality;shape-rendering:geometricPrecision;text-rendering:geometricPrecision"
-   id="path16" /><rect
-   style="clip-rule:evenodd;fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:30;stroke-dasharray:none;image-rendering:optimizeQuality;shape-rendering:geometricPrecision;text-rendering:geometricPrecision"
-   id="rect10-4-5"
-   width="1300"
-   height="600"
-   x="21634.789"
-   y="24917.307" /><rect
-   style="clip-rule:evenodd;fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:33.9699;image-rendering:optimizeQuality;shape-rendering:geometricPrecision;text-rendering:geometricPrecision"
-   id="rect12"
-   width="1500"
-   height="3000"
-   x="18034.789"
-   y="23417.307" /><circle
-   style="clip-rule:evenodd;fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:30;stroke-dasharray:none;image-rendering:optimizeQuality;shape-rendering:geometricPrecision;text-rendering:geometricPrecision"
-   id="path16-5"
-   cx="22984.789"
-   cy="28647.307"
-   r="150" /><circle
-   style="clip-rule:evenodd;fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:30;stroke-dasharray:none;image-rendering:optimizeQuality;shape-rendering:geometricPrecision;text-rendering:geometricPrecision"
-   id="path16-7"
-   cx="22984.789"
-   cy="26867.307"
-   r="150" /></g>
+   d="m 3067.665,25751.561 v 300.034 H 551.69499 v 999.99 h -300.034 v 1399.966 h 300.034 v 1000.043 H 3071.696 v 299.981 h 2819.983 v -299.981 h 2819.983 v 299.981 h 2820.034 v -299.981 h 2519.949 v -1000.043 h 300.033 v -1399.966 h -300.033 v -999.99 h -2535.969 v -300.034 H 8699.673 v 300.034 H 5883.669 v -300.034 z"
+   style="clip-rule:evenodd;fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:30;image-rendering:optimizeQuality;shape-rendering:geometricPrecision;text-rendering:geometricPrecision"
+   id="path1-4" /><path
+   d="m 16408.821,3652.4597 v 1999.982 h 299.981 v 2060.029 h -299.981 v 2059.977 h 299.981 v 2060.0303 h -299.981 v 2119.974 h 29.972 v -299.982 h 2190.047 v 299.982 h 2159.972 v -299.982 h 2189.995 v 299.982 h 2189.996 v -299.982 h 2189.995 v 299.982 h 1263.592 v -600.015 H 23308.813 V 10852.434 H 28622.39 V 3652.4597 h -533.559 v 299.9821 h -2920.028 v -299.9821 h -2919.977 v 299.9821 h -2920.028 v -299.9821 z"
+   style="clip-rule:evenodd;fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:30.0932;image-rendering:optimizeQuality;shape-rendering:geometricPrecision;text-rendering:geometricPrecision"
+   id="path4-5" /></g>
 </svg>
