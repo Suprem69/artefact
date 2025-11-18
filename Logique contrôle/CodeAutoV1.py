@@ -165,6 +165,7 @@ def send_post(url):
         response = requests.post(url)
         if response.status_code != 200:
             print(f"Erreur communication: {response.status_code}")
+        return response
     except requests.RequestException as e:
         print(f"Erreur lors de la requête: {e}")
 
