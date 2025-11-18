@@ -241,9 +241,31 @@ def code_auto():
     turn_to_angle(-(math.pi * 5)/8)
     if # balide détecter :
         
-        capture_drapeau(id_balise, "A", "1")
-        
+        capture_drapeau(id_balise, "A", 1)
+    else :
+        goto(Points["B"])
+        #code repérage
 
+        turn_to_angle(-(math.pi * 7)/8)
+        if # balise détecter:
+
+            capture_drapeau(id_balise, "B", 1)
+        else :
+            goto(Points["C"])
+            #code repérage
+
+            turn_to_angle((math.pi * 7)/8)
+            if # balise détecter:
+
+                capture_drapeau(id_balise, "C", 1)
+            else :
+                goto(Points["D"])
+                #code repérage
+
+                turn_to_angle((math.pi * 5)/8)
+                if # balide détecter :
+        
+                    capture_drapeau(id_balise, "D", 1)
 
 
 
