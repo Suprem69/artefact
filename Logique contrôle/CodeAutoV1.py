@@ -240,7 +240,7 @@ def code_auto():
 
     turn_to_angle(-(math.pi * 5)/8)
     if # balide détecter :
-
+        
         capture_drapeau(id_balise, "A", "1")
         
 
