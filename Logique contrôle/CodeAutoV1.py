@@ -165,7 +165,9 @@ def send_post(url):
         response = requests.post(url)
         if response.status_code != 200:
             print(f"Erreur communication: {response.status_code}")
-        return response
+        data = respons.json()
+        markers = data["markers"]
+        return markers[0]
     except requests.RequestException as e:
         print(f"Erreur lors de la requête: {e}")
 
@@ -242,7 +244,7 @@ def turn_to_angle(angle):
     ctrl.standby()
 
 def capture_drapeau(id_balise, zone, val):
-    next_balise = int(send_post(f"http://proj103.r2.enst.fr/api/marker?id={id_balise}&sector={zone}&inner={val}"))
+    next_balise = send_post(f"http://proj103.r2.enst.fr/api/marker?id={id_balise}&sector={zone}&inner={val}")
     robot_motors.danser(20)
         
 def code_auto():
