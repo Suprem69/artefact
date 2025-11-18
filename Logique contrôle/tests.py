@@ -37,7 +37,6 @@ try:
         ctrl = controller.Controller(i2c_bus)
         robot_motors = controle_deplacement.Controle_deplacement(ctrl)
         robot_motors.stop()
-        cam = position_class.get_camera()
         print("[Init] Moteurs prêts.")
     except Exception as e:
         print(f"[Init] Erreur connexion I2C: {e}")
@@ -50,10 +49,10 @@ except ImportError:
 # --- INITIALISATION CAMERA ---
 try:
     import position_class
-    print("importation position_class")
+    print("debut importation position_class...")
     try:
         cam = position_class.get_camera()
-        print("camera initialisee")
+        print("camera initialisee avec succes")
     except Exception as e:
         print(f"[Init] Erreur intitialisation cam: {e}")
 except ImportError:
@@ -96,6 +95,8 @@ def pos(x_new, y_new, alpha_new):
 # tester fonction detetc_position() de la classe get_camera du fichier position_class
 def test_detect_position():
     id_balise, x_balise, y_balise, alpha_balise, zone = cam.detect_position()
+    if id_balise == -1:
+        print("id=-1, aucune balise détectée")
     print('id =', id_balise)
     print("x =", x_balise)
     print("y =", y_balise)
@@ -116,3 +117,6 @@ def send_post(url):
 def envoyer_requette():
     send_post(f"https://proj103.r2.enst.fr/api/pos?x=100&y=50&angle=85")
     
+
+
+test_detect_position()
