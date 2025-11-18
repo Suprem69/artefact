@@ -157,6 +157,7 @@ def send_post(url):
 #Fonction principale du mode automatique
 
 def pos(x_new, y_new, alpha_new):
+
     if 
         x = 
         y = 
@@ -171,10 +172,35 @@ def pos(x_new, y_new, alpha_new):
 def goto(a, b):
     d = sqrt((a-x)**2 + (b-y)**2)
     if b - y < 0 :
-        theta = -(math.acos((a-x)/d)) - alpha
+        angle = -(math.acos((a-x)/d))
     else :  
-        theta = (math.acos((a-x)/d)) - alpha
+        angle = math.acos((a-x)/d)
 
+    turn_to_angle(theta)
+
+    nb_ticks = self._ticks_par_distance(abs(distance)/100)
+    rel = self._reset_encoders()
+
+    robot_motors.avancer(20)
+    dx = 0.055 * math.cos(alpha)
+    dy = 0.055 * math.sin(alpha)
+
+    while True:
+        if c_t == 1:
+            pos(x + dx, y +dy, alpha)
+            c_t = 0
+        gauche, droite = self._get_relative_ticks(rel)
+        if abs(gauche) >= abs(nb_ticks) or abs(droite) >= abs(nb_ticks):
+            break
+        time.sleep(0.01)
+        c_t += 0.01
+        dx = 0.055 * math.cos(alpha)
+        dy = 0.055 * math.sin(alpha)
+        
+    ctrl.standby()    
+
+def turn_to_angle(angle):
+    theta = angle - alpha
     nb_ticks = robot_motors._ticks_par_angle(theta)
     rel = robot_motors._reset_encoders()
 
@@ -199,32 +225,22 @@ def goto(a, b):
 
     ctrl.standby()
 
-    nb_ticks = self._ticks_par_distance(abs(distance)/100)
-    rel = self._reset_encoders()
-
-    robot_motors.avancer(20)
-    dx = 0.055 * math.cos(alpha)
-    dy = 0.055 * math.sin(alpha)
-
-    while True:
-        if c_t == 1:
-            pos(x + dx, y +dy, alpha)
-            c_t = 0
-        gauche, droite = self._get_relative_ticks(rel)
-        if abs(gauche) >= abs(nb_ticks) or abs(droite) >= abs(nb_ticks):
-            break
-        time.sleep(0.01)
-        c_t += 0.01
-        dx = 0.055 * math.cos(alpha)
-        dy = 0.055 * math.sin(alpha)
-        
-    ctrl.standby()    
-
+def capture_drapeau(id_balise, zone, val):
+    send_post(f"http://proj103.r2.enst.fr/api/marker?id={id_balise}&sector={zone}&inner={val}")
+    robot_motors.danser(20)
         
 def code_auto():
     #code repérage de balise puis donc mise à jour de la position
+
     goto(Points["A"])
+    #code repérage
+
     turn_to_angle(-(math.pi * 5)/8)
+    if # balide détecter :
+        
+        capture_drapeau(id_balise, "A", "1")
+        
+
 
 
 
