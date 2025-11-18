@@ -15,7 +15,7 @@ arucoDict = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_6X6_50)
 arucoParams = cv2.aruco.DetectorParameters()
 
 
-def camera_open(name=1):
+def camera_open(name=0):
     global camera
     camera = cv2.VideoCapture(name, cv2.CAP_DSHOW)
     width = camera.get(cv2.CAP_PROP_FRAME_WIDTH)
@@ -114,9 +114,14 @@ def main():
                     nz = float(normal_cam[2])
                     n_norm = float(np.linalg.norm(normal_cam))
                     if n_norm > 1e-6:
-                        cosang = max(-1.0, min(1.0, nz / n_norm))
-                        tilt_deg = math.degrees(math.acos(cosang))
-                        cv2.putText(last_frame, f"tilt {tilt_deg:.1f} deg", (cX + 8, cY + 58),
+                        # Compute horizontal inclination (azimuth) only: project normal on X-Z plane
+                        nx = float(normal_cam[0])
+                        nz = float(normal_cam[2])
+                        # atan2(nx, nz) gives angle around camera Y axis (positive => to the right)
+                        horiz_rad = math.atan2(nx, nz)
+                        horiz_deg = math.degrees(horiz_rad)
+                        # show signed horizontal angle (e.g. +45.0 deg means marker rotated to the right)
+                        cv2.putText(last_frame, f"horiz {horiz_deg:+.1f} deg", (cX + 8, cY + 58),
                                     cv2.FONT_HERSHEY_SIMPLEX, 0.6, (200, 150, 20), 2)
                         
                     # draw axis for visual verification (length in same units as marker length)
