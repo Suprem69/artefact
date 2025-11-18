@@ -140,8 +140,25 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
             print('Requête POST inconnue ' + str(self.path) )
             self.send_error(404, "Route POST inconnue")
 
+def send_post(url):
+    try:
+        response = requests.post(url)
+        if response.status_code != 200:
+            print(f"Erreur communication: {response.status_code}")
+    except requests.RequestException as e:
+        print(f"Erreur lors de la requête: {e}")
+
 def pos(x_new, y_new, alpha_new):
-    
+    if 
+        x = 
+        y = 
+        alpha = 
+    else :
+        x = x_new
+        y = y_new
+        alpha = alpha_new
+    send_post(f"http://proj103.r2.enst.fr/api/pos?x={x}&y={y}&angle={alpha}")
+
 
 def goto(a, b):
     d = sqrt((a-x)**2 + (b-y)**2)
