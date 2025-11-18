@@ -164,7 +164,7 @@ def send_post(url):
     try:
         response = requests.post(url)
         if response.status_code != 200:
-            print(f"Erreur communication: {response.status_code}")
+            print(f"Erreur communication: {response.status_code}")   
         data = respons.json()
         markers = data["markers"]
         return markers[0]
