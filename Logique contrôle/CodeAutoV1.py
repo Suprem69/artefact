@@ -148,6 +148,9 @@ def send_post(url):
     except requests.RequestException as e:
         print(f"Erreur lors de la requête: {e}")
 
+
+#Fonction principale du mode automatique
+
 def pos(x_new, y_new, alpha_new):
     if 
         x = 
@@ -210,7 +213,7 @@ def goto(a, b):
     ctrl.standby()    
 
         
-    
+
 
 
 
