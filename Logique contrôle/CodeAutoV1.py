@@ -181,7 +181,7 @@ def goto(a, b):
 
     turn_to_angle(theta)
 
-    nb_ticks = self._ticks_par_distance(abs(distance)/100)
+    nb_ticks = self._ticks_par_distance(abs(d)/100)
     rel = self._reset_encoders()
 
     robot_motors.avancer(20)
@@ -189,7 +189,7 @@ def goto(a, b):
     dy = 0.055 * math.sin(alpha)
 
     while True:
-        if c_t == 1:
+        if c_t >= 1:
             pos(x + dx, y +dy, alpha)
             c_t = 0
         gauche, droite = self._get_relative_ticks(rel)
@@ -217,7 +217,7 @@ def turn_to_angle(angle):
     c_t = 0
 
     while True:
-        if c_t == 1:
+        if c_t >= 1:
             pos(x, y, alpha + d_angle )
             c_t = 0
         gauche, droite = self._get_relative_ticks(rel)
