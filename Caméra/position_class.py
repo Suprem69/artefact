@@ -12,7 +12,7 @@ class get_camera:
         self.current_sector = 0
 
         self.FOCAL_PX = 1100.0
-        self.SLIDING_WINDOW = 30
+        self.SLIDING_WINDOW = 100
 
         self.camera = None
         self.last_frame = []
