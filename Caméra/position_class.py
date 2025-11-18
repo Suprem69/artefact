@@ -222,10 +222,10 @@ class get_camera:
                 print("current_sector =", current_sector)
 
                 return(marker_id,x,y,alpha,current_sector)
-
+        else :
+            return (-1,0,0,0,0)    # test id=-1 si aucune balise détectée
         self.camera_close()
-        cv2.destroyAllWindows()     
-        return (-1,0,0,0,0)    # test id=-1 si aucune balise détectée
+        cv2.destroyAllWindows()
 
 
 
