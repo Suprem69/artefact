@@ -94,9 +94,25 @@ def pos(x_new, y_new, alpha_new):
 
 
 # tester fonction detetc_position() de la classe get_camera du fichier position_class
-id_balise, x_balise, y_balise, alpha_balise, zone = cam.detect_position()
-print('id =', id_balise)
-print("x =", x_balise)
-print("y =", y_balise)
-print("alpha =", alpha_balise)
-print("current_sector =", zone)
+def test_detect_position():
+    id_balise, x_balise, y_balise, alpha_balise, zone = cam.detect_position()
+    print('id =', id_balise)
+    print("x =", x_balise)
+    print("y =", y_balise)
+    print("alpha =", alpha_balise)
+    print("current_sector =", zone)
+
+
+# tester l'envoi de requette au serveur
+def send_post(url):
+    try:
+        response = requests.post(url)
+        if response.status_code != 200:
+            print(f"Erreur communication: {response.status_code}")
+    except requests.RequestException as e:
+        print(f"Erreur lors de la requête: {e}")
+
+
+def envoyer_requette():
+    send_post(f"https://proj103.r2.enst.fr/api/pos?x=100&y=50&angle=85")
+    
