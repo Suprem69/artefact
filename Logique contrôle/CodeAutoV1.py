@@ -256,7 +256,7 @@ def code_auto():
     turn_to_angle(-(math.pi * 5)/8)
     if # balide détecter :
         
-        capture_drapeau(id_balise, "A", 1)
+        next_balise = capture_drapeau(id_balise, "A", 1)
     else :
         goto(Points["B"])
         #code repérage
@@ -264,7 +264,7 @@ def code_auto():
         turn_to_angle(-(math.pi * 7)/8)
         if # balise détecter:
 
-            capture_drapeau(id_balise, "B", 1)
+            next_balise = capture_drapeau(id_balise, "B", 1)
         else :
             goto(Points["C"])
             #code repérage
@@ -272,7 +272,7 @@ def code_auto():
             turn_to_angle((math.pi * 7)/8)
             if # balise détecter:
 
-                capture_drapeau(id_balise, "C", 1)
+                next_balise = capture_drapeau(id_balise, "C", 1)
             else :
                 goto(Points["D"])
                 #code repérage
@@ -280,8 +280,74 @@ def code_auto():
                 turn_to_angle((math.pi * 5)/8)
                 if # balide détecter :
         
-                    capture_drapeau(id_balise, "D", 1)
+                    next_balise = capture_drapeau(id_balise, "D", 1)
 
+    id_balise = next_balise
+    goto(Points["A"])
+    #code repérage
+
+    turn_to_angle((math.pi * 3) / 8)
+    if # balide détecter :
+        
+        next_balise = capture_drapeau(id_balise, "A", 0)
+    else :
+        goto(Points["B"])
+        #code repérage
+
+        turn_to_angle(math.pi / 8)
+        if # balise détecter:
+
+            next_balise = capture_drapeau(id_balise, "B", 0)
+        else :
+            goto(Points["C"])
+            #code repérage
+
+            turn_to_angle(-(math.pi / 8))
+            if # balise détecter:
+
+                next_balise = capture_drapeau(id_balise, "C", 0)
+            else :
+                goto(Points["D"])
+                #code repérage
+
+                turn_to_angle(-(math.pi * 3)/8)
+                if # balide détecter :
+        
+                    next_balise = capture_drapeau(id_balise, "D", 0)
+
+                    
+    id_balise = next_balise
+    goto(Points["A"])
+    #code repérage
+
+    turn_to_angle((math.pi * 3) / 8)
+    if # balide détecter :
+        
+        next_balise = capture_drapeau(id_balise, "A", 0)
+    else :
+        goto(Points["B"])
+        #code repérage
+
+        turn_to_angle(math.pi / 8)
+        if # balise détecter:
+
+            next_balise = capture_drapeau(id_balise, "B", 0)
+        else :
+            goto(Points["C"])
+            #code repérage
+
+            turn_to_angle(-(math.pi / 8))
+            if # balise détecter:
+
+                next_balise = capture_drapeau(id_balise, "C", 0)
+            else :
+                goto(Points["D"])
+                #code repérage
+
+                turn_to_angle(-(math.pi * 3)/8)
+                if # balide détecter :
+        
+                    next_balise = capture_drapeau(id_balise, "D", 0)
 
 
 
