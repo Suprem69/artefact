@@ -9,9 +9,10 @@ class Controle_deplacement:
 
         # paramètres à ajuster plus tard sur le robot réel
         self.rayon = 0.0325          # en mètres
-        self.ecart_roues = 0.15    # distance entre roues
-        self.ticks_par_tour = 3680 # à ajuster
+        self.ecart_roues = 0.305   # distance entre roues
+        self.ticks_par_tour = 3800 # à ajuster
         self.vitesse_max = 100       # PWM max
+        ctrl.set_motor_shutdown_timeout(5)
 
     # API de mouvement
     def avancer(self, vitesse):
@@ -61,6 +62,9 @@ class Controle_deplacement:
             time.sleep(0.01)
         
         self.stop
+
+    def danser(self, vitesse):
+        self.tourner(360, vitesse)
     # Fonctions utilitaires internes
     
     def _ticks_par_distance(self, d):
