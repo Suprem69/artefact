@@ -21,6 +21,11 @@ LANDMARKS = {
     3: (0, -150)   # Gauche (-90°) - Note: En bas sur ton schéma, à vérifier selon repère
 }
 
+Points = { "A" :(0.5,0.8), "B" :(0.8,0.5), "C" :(0.8,-0.5), "D" :(0.5,-0.8) }
+
+x = 0
+y = 0
+alpha = 0
 # --- INITIALISATION MOTEURS ---
 try:
     import controller
@@ -213,6 +218,9 @@ def goto(a, b):
     ctrl.standby()    
 
         
+def code_auto():
+    #code repérage de balise puis donc mise à jour de la position
+    goto()
 
 
 
