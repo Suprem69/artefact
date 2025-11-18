@@ -103,7 +103,7 @@ class get_camera:
 
     def detect_position(self):
         h, w = last_frame.shape[:2]
-        corners_list, ids, _ = self.cv2.aruco.detectMarkers(last_frame, self.arucoDict, parameters=self.arucoParams)
+        corners_list, ids, _ = cv2.aruco.detectMarkers(last_frame, self.arucoDict, parameters=self.arucoParams)
 
 
         if ids is not None:
