@@ -96,12 +96,13 @@ def pos(x_new, y_new, alpha_new):
 def test_detect_position():
     id_balise, x_balise, y_balise, alpha_balise, zone = cam.detect_position()
     if id_balise == -1:
-        print("id=-1, aucune balise détectée")
-    print('id =', id_balise)
-    print("x =", x_balise)
-    print("y =", y_balise)
-    print("alpha =", alpha_balise)
-    print("current_sector =", zone)
+        return("id=-1, aucune balise détectée")
+    else:
+        print('id =', id_balise)
+        print("x =", x_balise)
+        print("y =", y_balise)
+        print("alpha =", alpha_balise)
+        print("current_sector =", zone)
 
 
 # tester l'envoi de requette au serveur
