@@ -96,7 +96,7 @@ def pos(x_new, y_new, alpha_new):
 def test_detect_position():
     id_balise, x_balise, y_balise, alpha_balise, zone = cam.detect_position()
     if id_balise == -1:
-        return("id=-1, aucune balise détectée")
+        print("id=-1, aucune balise détectée")
     else:
         print('id =', id_balise)
         print("x =", x_balise)
@@ -120,4 +120,4 @@ def envoyer_requette():
     
 
 
-test_detect_position()
+envoyer()
