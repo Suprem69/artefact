@@ -21,7 +21,7 @@ LANDMARKS = {
     3: (0, -150)   # Gauche (-90°) - Note: En bas sur ton schéma, à vérifier selon repère
 }
 
-Points = { "A" :(0.5,0.8), "B" :(0.8,0.5), "C" :(0.8,-0.5), "D" :(0.5,-0.8) }
+Points = { "A" :(50,80), "B" :(80,50), "C" :(80,-50), "D" :(50,-80) }
 
 x = 0
 y = 0
@@ -199,6 +199,9 @@ def goto(a, b):
 
     ctrl.standby()
 
+    nb_ticks = self._ticks_par_distance(abs(distance)/100)
+    rel = self._reset_encoders()
+
     robot_motors.avancer(20)
     dx = 0.055 * math.cos(alpha)
     dy = 0.055 * math.sin(alpha)
@@ -220,7 +223,7 @@ def goto(a, b):
         
 def code_auto():
     #code repérage de balise puis donc mise à jour de la position
-    goto(A)
+    goto(Points["A"])
     turn_to_angle()
 
 
