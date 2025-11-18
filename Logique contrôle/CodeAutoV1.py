@@ -246,6 +246,7 @@ def turn_to_angle(angle):
 def capture_drapeau(id_balise, zone, val):
     next_balise = send_post(f"http://proj103.r2.enst.fr/api/marker?id={id_balise}&sector={zone}&inner={val}")
     robot_motors.danser(20)
+    return next_balise
         
 def code_auto():
     #code repérage de balise puis donc mise à jour de la position
@@ -315,7 +316,7 @@ def code_auto():
         
                     next_balise = capture_drapeau(id_balise, "D", 0)
 
-                    
+
     id_balise = next_balise
     goto(Points["A"])
     #code repérage
@@ -348,6 +349,7 @@ def code_auto():
                 if # balide détecter :
         
                     next_balise = capture_drapeau(id_balise, "D", 0)
+    
 
 
 
