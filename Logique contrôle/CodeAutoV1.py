@@ -242,7 +242,7 @@ def turn_to_angle(angle):
     ctrl.standby()
 
 def capture_drapeau(id_balise, zone, val):
-    send_post(f"http://proj103.r2.enst.fr/api/marker?id={id_balise}&sector={zone}&inner={val}")
+    next_balise = int(send_post(f"http://proj103.r2.enst.fr/api/marker?id={id_balise}&sector={zone}&inner={val}"))
     robot_motors.danser(20)
         
 def code_auto():
