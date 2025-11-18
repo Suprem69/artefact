@@ -162,7 +162,7 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
 
 def send_post(url):
     try:
-        response = requests.post(url)
+        response = requests.post(url, timeout=0.2)
         if response.status_code != 200:
             print(f"Erreur communication: {response.status_code}")   
         data = respons.json()
