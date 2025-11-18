@@ -91,9 +91,49 @@ def main():
                 cv2.putText(last_frame, f"{D_cm:.1f} cm", (cX + 8, cY + 18),
                             cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 255), 2)
 
+                # horizontal view angle (marker center vs image center)
                 angle_deg = view_angle_deg(corners, w, FOCAL_PX)
                 cv2.putText(last_frame, f"{angle_deg:.1f} deg", (cX + 8, cY + 38),
                             cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 100, 0), 2)
+
+                # Estimate pose to get marker orientation (tilt between marker normal and camera axis)
+                # Build an approximate camera matrix from focal length and image center
+                camera_matrix = np.array([[FOCAL_PX, 0.0, w / 2.0],
+                                          [0.0, FOCAL_PX, h / 2.0],
+                                          [0.0, 0.0, 1.0]], dtype=np.float64)
+                dist_coeffs = np.zeros((5, 1))
+
+                # estimatePoseSingleMarkers accepts a list/array of corners and a marker length
+                rvecs, tvecs, _ = cv2.aruco.estimatePoseSingleMarkers(np.array([corners]), W_cm, camera_matrix, dist_coeffs)
+                if rvecs is not None and len(rvecs) > 0:
+                    rvec = rvecs[0][0]
+                    # rotation matrix from Rodrigues
+                    R_mat, _ = cv2.Rodrigues(rvec)
+                    # marker normal in marker coords is [0,0,1]; express it in camera coords
+                    normal_cam = R_mat @ np.array([0.0, 0.0, 1.0])
+                    nz = float(normal_cam[2])
+                    n_norm = float(np.linalg.norm(normal_cam))
+                    if n_norm > 1e-6:
+                        cosang = max(-1.0, min(1.0, nz / n_norm))
+                        tilt_deg = math.degrees(math.acos(cosang))
+                        cv2.putText(last_frame, f"tilt {tilt_deg:.1f} deg", (cX + 8, cY + 58),
+                                    cv2.FONT_HERSHEY_SIMPLEX, 0.6, (200, 150, 20), 2)
+                        
+                    # draw axis for visual verification (length in same units as marker length)
+                    if tvecs is not None and len(tvecs) > 0:
+                        tvec = tvecs[0][0]
+                        axis_len = float(W_cm) * 0.5
+                        # prefer cv2.drawFrameAxes if available, fallback to aruco.drawAxis
+                        if hasattr(cv2, 'drawFrameAxes'):
+                            try:
+                                cv2.drawFrameAxes(last_frame, camera_matrix, dist_coeffs, rvec, tvec, axis_len)
+                            except Exception:
+                                pass
+                        else:
+                            try:
+                                cv2.aruco.drawAxis(last_frame, camera_matrix, dist_coeffs, rvec, tvec, axis_len)
+                            except Exception:
+                                pass
         camera_show_frame()
 
         key = cv2.waitKey(1) & 0xFF
