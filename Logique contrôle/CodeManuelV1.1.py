@@ -117,6 +117,7 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
             print('Requête POST inconnue ' + str(self.path) )
             self.send_error(404, "Route POST inconnue")
 
+
 # ==============================================================================
 # PARTIE 4: DÉMARRAGE
 # ==============================================================================
