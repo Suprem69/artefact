@@ -179,7 +179,7 @@ def goto(a, b):
     else :  
         angle = math.acos((a-x)/d)
 
-    turn_to_angle(theta)
+    turn_to_angle(angle)
 
     nb_ticks = self._ticks_par_distance(abs(d)/100)
     rel = self._reset_encoders()
