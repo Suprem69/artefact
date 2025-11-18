@@ -4,26 +4,46 @@ import threading
 import time
 import json
 import requests
+import math
 import os
 
 # ==============================================================================
-# 1. CONFIGURATION & MATÉRIEL
+# 1. CONFIGURATION & CONSTANTES
 # ==============================================================================
 
-SERVER_PORT = 8000
+SERVER_PORT = 8080
 API_URL = "http://proj103.r2.enst.fr/api"
 
 # Vitesses
 SPEED_MANUAL = 80
-SPEED_AUTO_MOVE = 40
-SPEED_AUTO_TURN = 30
+SPEED_PATROL = 40   # Vitesse modérée pour patrouiller
+SPEED_APPROACH = 30 # Vitesse lente pour l'approche finale
+SPEED_TURN = 30
+
+# Configuration Géométrique (cm)
+# Waypoints : Arc de cercle au milieu de la zone (R ~ 85cm)
+# On part de droite (Pres de ID 2) vers la gauche (Pres de ID 3)
+# P0: Entrée zone, P1: 45°, P2: 90° (Milieu), P3: 135°, P4: Sortie
+WAYPOINTS = [
+    {"x": 120, "y": 0},    # P0: Juste après l'entrée
+    {"x": 85,  "y": 40},   # P1: Début courbe
+    {"x": 0,   "y": 85},   # P2: Milieu (Face à ID 1)
+    {"x": -85, "y": 40},   # P3: Fin courbe
+    {"x": -120,"y": 0}     # P4: Côté opposé
+]
+
+# Coordonnées des Balises fixes (pour le recalage absolu)
+LANDMARKS = {
+    2: (150, 0),   # Droite (0°)
+    1: (0, 150),   # Haut (90°)
+    3: (0, -150)   # Gauche (-90°) - Note: En bas sur ton schéma, à vérifier selon repère
+}
 
 # --- INITIALISATION MOTEURS ---
 try:
     import controller
     import controle_deplacement
     print("[Init] Chargement des drivers moteurs...")
-    
     try:
         i2c_bus = 8
         ctrl = controller.Controller(i2c_bus)
@@ -43,251 +63,306 @@ except ImportError:
 
 class RobotState:
     def __init__(self):
-        self.mode = "manuel"  # 'manuel' ou 'autonome'
+        self.mode = "manuel"
         self.race_status = "inconnu"
-        self.current_targets = [] # Liste des drapeaux à trouver [5, 9...]
+        self.current_targets = [] 
         self.last_message = "Prêt"
         
-        # Position estimée (mise à jour par la vision)
-        self.x = 0
+        # Position estimée (Robot commence dehors près de balise 2)
+        # X=160, Y=0, Angle=180 (Regarde vers le centre/gauche)
+        self.x = 160
         self.y = 0
-        self.angle = 0
+        self.angle = 180 
+        
+        # Odométrie
+        self.last_action_time = 0
+        self.current_action = "stop"
+        self.current_speed = 0
 
 state = RobotState()
+state_lock = threading.Lock()
 
 # ==============================================================================
-# 3. FONCTIONS VISION (À REMPLIR)
+# 3. VISION & LOCALISATION
 # ==============================================================================
 
 def get_vision_data():
     """
-    C'EST ICI QUE TU DOIS BRANCHER LE CODE DE TA CAMÉRA.
-    Cette fonction est appelée en boucle par le mode autonome.
-    
-    Doit retourner : (id_trouve, distance_cm, angle_degres)
-    Si rien n'est vu : retourner (None, 0, 0)
+    SIMULATION / INTERFACE VISION
+    Retourne une liste d'objets vus : [{'id': 5, 'dist': 40, 'angle': -5}, ...]
     """
-    # --- Simulation pour test (A REMPLACER) ---
-    # import camera_module
-    # return camera_module.detect()
-    return (None, 0, 0)
-    # ------------------------------------------
+    # --- INSERER CODE VISION ICI ---
+    # return camera.detect_all()
+    return [] 
+    # -------------------------------
+
+def update_odometry():
+    """ Met à jour X,Y,Angle en fonction de la dernière action moteur """
+    now = time.time()
+    dt = now - state.last_action_time
+    state.last_action_time = now
+    
+    if state.current_action == "stop" or dt > 0.5: return
+
+    # Calibrage (cm/s et deg/s à vitesse 100) -> A MESURER REELLEMENT
+    CM_PER_SEC = 20.0 
+    DEG_PER_SEC = 45.0
+    
+    speed_ratio = state.current_speed / 100.0
+    dist = CM_PER_SEC * speed_ratio * dt
+    rot = DEG_PER_SEC * speed_ratio * dt
+    
+    with state_lock:
+        rad = math.radians(state.angle)
+        if state.current_action == "avancer":
+            state.x += math.cos(rad) * dist
+            state.y += math.sin(rad) * dist
+        elif state.current_action == "reculer":
+            state.x -= math.cos(rad) * dist
+            state.y -= math.sin(rad) * dist
+        elif state.current_action == "gauche":
+            state.angle += rot
+        elif state.current_action == "droite":
+            state.angle -= rot
+        
+        state.angle %= 360
+
+def recalibrate_position(vision_objs):
+    """ Si on voit une balise (1,2,3), on écrase la position estimée """
+    for obj in vision_objs:
+        lid = obj['id']
+        if lid in LANDMARKS:
+            lx, ly = LANDMARKS[lid]
+            dist = obj['dist']
+            ang = obj['angle']
+            
+            # Trigonométrie simplifiée (A faire valider par l'équipe Vision)
+            # Si je vois la Balise 2 (150,0) à 50cm devant moi (angle 0)
+            # Alors je suis à (150-50, 0) = (100,0) si je regarde vers elle (Angle 0)
+            # C'est complexe car ça dépend de l'orientation de la balise ET du robot.
+            
+            # Pour l'instant, on fait confiance à l'équipe vision pour donner
+            # directement X,Y du robot si possible, sinon on ne touche pas.
+            pass 
 
 # ==============================================================================
-# 4. LOGIQUE AUTONOME (STRATÉGIE "VISUAL SERVOING")
+# 4. LOGIQUE MOTEUR
+# ==============================================================================
+
+def move(action, speed):
+    """ Wrapper central pour contrôler les moteurs ET l'odométrie """
+    update_odometry() # On met à jour l'étape précédente avant de changer
+    
+    with state_lock:
+        state.current_action = action
+        state.current_speed = speed
+        state.last_action_time = time.time()
+    
+    if robot_motors:
+        if action == "avancer": robot_motors.avancer(speed)
+        elif action == "reculer": robot_motors.reculer(speed)
+        elif action == "gauche": robot_motors.tourner_gauche(speed)
+        elif action == "droite": robot_motors.tourner_droite(speed)
+        elif action == "stop": robot_motors.stop()
+
+def turn_to_angle(target_angle):
+    """ Tourne sur place pour atteindre un angle absolu (cap) """
+    # Version simple non-bloquante pour la state machine
+    diff = (target_angle - state.angle + 180) % 360 - 180
+    if abs(diff) < 10:
+        move("stop", 0)
+        return True # Aligné
+    
+    if diff > 0: move("gauche", SPEED_TURN)
+    else: move("droite", SPEED_TURN)
+    return False
+
+# ==============================================================================
+# 5. CERVEAU AUTONOME (State Machine)
 # ==============================================================================
 
 def autonomy_loop():
-    print("[Auto] Thread IA démarré.")
+    print("[Auto] Cerveau démarré.")
     
+    step = "INIT"
+    wp_index = 0
     last_pos_sent = 0
     last_list_check = 0
     
     while True:
-        time.sleep(0.1) # Pause pour ne pas surcharger le CPU
+        time.sleep(0.05) # Boucle rapide (20Hz)
+        update_odometry()
         
-        # Si on est en manuel, on ne fait rien
+        # 1. Vérification Mode
         if state.mode != "autonome":
+            step = "INIT"
             continue
 
+        # 2. Vision & Position
+        vision_objs = get_vision_data()
+        recalibrate_position(vision_objs)
+        
         now = time.time()
-
-        # --- A. ENVOI POSITION (1x / seconde - Exigence) ---
+        
+        # 3. Envoi Position API (1Hz)
         if now - last_pos_sent > 1.0:
             try:
-                # On utilise la dernière position connue
-                requests.post(f"{API_URL}/pos", params={'x': int(state.x), 'y': int(state.y), 'angle': int(state.angle)}, timeout=0.5)
+                requests.post(f"{API_URL}/pos", params={'x': int(state.x), 'y': int(state.y), 'angle': int(state.angle)}, timeout=0.1)
                 last_pos_sent = now
-            except: pass # On ignore les erreurs réseau pour ne pas planter
+            except: pass
 
-        # --- B. RÉCUPÉRATION DES CIBLES ---
-        # Si on n'a pas de cibles, on demande au serveur
-        if not state.current_targets:
-            if now - last_list_check > 2.0:
-                last_list_check = now
+        # 4. Récupération Cibles API
+        if not state.current_targets and (now - last_list_check > 3.0):
+            last_list_check = now
+            try:
+                r = requests.get(f"{API_URL}/list", timeout=1)
+                if r.status_code == 200:
+                    state.current_targets = r.json().get('markers', [])
+            except: pass
+
+        # --- STRATÉGIE : PATROUILLE + INTERCEPTION ---
+        
+        target_id = state.current_targets[0] if state.current_targets else None
+        
+        # A. Vérification Visuelle Cible (PRIORITÉ ABSOLUE)
+        target_seen = None
+        if target_id:
+            for obj in vision_objs:
+                if obj['id'] == target_id:
+                    target_seen = obj
+                    break
+        
+        # B. Machine à États
+        
+        if target_seen:
+            # SI ON VOIT LA CIBLE -> ON L'ATTAQUE (On écrase le mode Patrouille)
+            state.last_message = f"CIBLE {target_id} VUE ! ASSERVISSEMENT."
+            step = "ATTACK"
+            
+            dist = target_seen['dist']
+            angle = target_seen['angle']
+            
+            # Logique Asservissement (Visual Servoing)
+            if abs(angle) > 6: # Alignement grossier
+                if angle > 0: move("droite", 25)
+                else: move("gauche", 25)
+            elif dist > 25: # Approche
+                move("avancer", SPEED_APPROACH)
+            else: # Capture
+                move("stop", 0)
+                print("[Strat] Capture...")
                 try:
-                    r = requests.get(f"{API_URL}/list", timeout=1)
+                    r = requests.post(f"{API_URL}/marker", params={'id': target_id, 'sector': 'A', 'inner': 0}, timeout=1)
                     if r.status_code == 200:
-                        data = r.json()
-                        state.current_targets = data.get('markers', [])
-                        print(f"[Auto] Cibles reçues: {state.current_targets}")
+                        print("[Strat] SUCCESS ! Rotation 360.")
+                        if robot_motors: robot_motors.tourner(360, 50) # Bloquant
+                        state.current_targets.pop(0) # Cible suivante
+                        step = "BACKOFF"
+                    else:
+                        print("[Strat] Echec API capture.")
+                        time.sleep(1)
                 except: pass
 
-        # Si toujours pas de cible, on attend (ou on scanne)
-        if not state.current_targets:
-            continue
+        elif step == "BACKOFF":
+            # Après capture, on recule pour dégager la vue
+            move("reculer", SPEED_APPROACH)
+            time.sleep(1.5)
+            move("stop", 0)
+            step = "PATROL" # On reprend la ronde
 
-        target_id = state.current_targets[0] # On chasse le premier de la liste
-
-        # --- C. STRATÉGIE VISUELLE ---
-        seen_id, dist, angle = get_vision_data()
-
-        # Si on voit le BON drapeau
-        if seen_id == target_id:
+        elif step == "INIT":
+            # Démarrage : On s'assure d'être dans la liste des waypoints
+            wp_index = 0
+            step = "PATROL"
             
-            # 1. ALIGNEMENT (Si l'angle est mauvais)
-            if abs(angle) > 8: # Tolérance de 8 degrés
-                print(f"[Auto] Alignement (Angle: {angle})")
-                if robot_motors:
-                    if angle > 0: robot_motors.tourner_droite(SPEED_AUTO_TURN)
-                    else: robot_motors.tourner_gauche(SPEED_AUTO_TURN)
-                    time.sleep(0.1)
-                    robot_motors.stop()
-            
-            # 2. APPROCHE (Si on est loin)
-            elif dist > 25: # On s'arrête à 25cm
-                print(f"[Auto] Approche (Dist: {dist})")
-                if robot_motors:
-                    robot_motors.avancer(SPEED_AUTO_MOVE)
-                    time.sleep(0.2)
-                    robot_motors.stop()
-
-            # 3. CAPTURE (On est proche et aligné)
-            else:
-                print(f"[Auto] Tentative capture drapeau {target_id}...")
-                if robot_motors: robot_motors.stop()
+        elif step == "PATROL":
+            # Mode Croisière : On va au prochain waypoint
+            if not target_id:
+                move("stop", 0) # Pas de cible, on attend
+                continue
                 
-                try:
-                    # On envoie la capture (secteur 'A' par défaut, à améliorer si possible)
-                    r = requests.post(f"{API_URL}/marker", params={'id': target_id, 'sector': 'A', 'inner': 0}, timeout=1)
-                    
-                    if r.status_code == 200:
-                        print("[Auto] CAPTURE OK !")
-                        
-                        # EXIGENCE : Rotation 360°
-                        print("[Auto] Rotation 360°...")
-                        if robot_motors: robot_motors.tourner(360, SPEED_AUTO_TURN)
-                        
-                        # On enlève la cible locale pour forcer le rafraîchissement
-                        state.current_targets.pop(0)
-                        
-                        # Petit recul pour dégager la vue
-                        if robot_motors:
-                            robot_motors.reculer(SPEED_AUTO_MOVE)
-                            time.sleep(1.0)
-                            robot_motors.stop()
-                    else:
-                        print(f"[Auto] Capture refusée: {r.status_code}")
-                        time.sleep(1) # On attend un peu avant de réessayer
-                except Exception as e:
-                    print(f"[Auto] Erreur API: {e}")
-
-        # Si on ne voit PAS le bon drapeau -> SCAN
-        else:
-            # On tourne doucement pour chercher
-            if robot_motors:
-                robot_motors.tourner_gauche(SPEED_AUTO_TURN)
-                time.sleep(0.15)
-                robot_motors.stop()
-                time.sleep(0.3) # Pause pour laisser la caméra faire le point
+            if wp_index >= len(WAYPOINTS):
+                wp_index = 0 # On boucle
+                
+            target_wp = WAYPOINTS[wp_index]
+            
+            # Calcul Cap & Distance vers le Waypoint
+            dx = target_wp['x'] - state.x
+            dy = target_wp['y'] - state.y
+            dist_to_wp = math.sqrt(dx*dx + dy*dy)
+            target_angle = math.degrees(math.atan2(dy, dx))
+            
+            state.last_message = f"Patrouille vers P{wp_index} ({int(dist_to_wp)}cm)"
+            
+            # Navigation vers Waypoint
+            if dist_to_wp < 15: # On est arrivé (tolérance 15cm)
+                wp_index += 1
+            else:
+                # On s'oriente
+                aligned = turn_to_angle(target_angle)
+                if aligned:
+                    move("avancer", SPEED_PATROL)
 
 # ==============================================================================
-# 5. SERVEUR WEB (MANUEL + RELAIS COMMANDES)
+# 6. SERVEUR WEB
 # ==============================================================================
 
-class RobotRequestHandler(http.server.SimpleHTTPRequestHandler):
-    
+class RequestHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, format, *args): pass 
+
     def do_GET(self):
-        # Sert les fichiers HTML/CSS
-        if self.path == '/' or self.path == '/index.html':
-            self.path = 'html_artefact_fixe.html' # On force ton fichier HTML
+        if self.path == '/' or self.path == '/index.html': self.path = 'html_artefact_fixe.html'
         
-        # API : État du robot (pour l'interface)
         if self.path == '/status/robot':
             self.send_response(200)
             self.send_header('Content-type', 'application/json')
             self.end_headers()
             status = {
-                "mode": state.mode,
-                "targets": state.current_targets,
+                "mode": state.mode, "targets": state.current_targets,
+                "pos": {"x": int(state.x), "y": int(state.y), "angle": int(state.angle)},
                 "msg": state.last_message
             }
             self.wfile.write(json.dumps(status).encode('utf-8'))
             return
-
         return http.server.SimpleHTTPRequestHandler.do_GET(self)
 
     def do_POST(self):
-        # Gestion du changement de MODE
         if self.path == '/control/set_mode':
             length = int(self.headers.get('content-length'))
             data = json.loads(self.rfile.read(length))
-            new_mode = data.get('mode')
-            
-            if new_mode in ["manuel", "autonome"]:
-                state.mode = new_mode
-                print(f"[Web] Mode changé : {state.mode}")
-                if state.mode == "manuel" and robot_motors:
-                    robot_motors.stop()
-                
-                self.send_response(200)
-                self.send_header('Content-type', 'application/json')
-                self.end_headers()
-                self.wfile.write(json.dumps({"status": "ok"}).encode('utf-8'))
+            state.mode = data.get('mode', 'manuel')
+            if state.mode == "manuel": move("stop", 0)
+            self.send_response(200); self.end_headers()
             return
 
-        # Gestion du Pilotage MANUEL (Boutons)
-        if self.path.startswith('/commandes'):
-            if state.mode != "manuel":
-                self.send_error(403, "Robot en mode autonome")
-                return
-
-            if not robot_motors:
-                self.send_response(200); self.end_headers(); return
-
+        if self.path.startswith('/commandes') and state.mode == "manuel":
             query = parse_qs(urlparse(self.path).query)
             cmd = query.get('type', ['stop'])[0]
-            speed = int(query.get('val', [SPEED_MANUAL])[0])
-            
-            # Protection vitesse max
-            speed = min(100, max(0, speed))
-
-            if cmd == "avancer": robot_motors.avancer(speed)
-            elif cmd == "reculer": robot_motors.reculer(speed)
-            elif cmd == "gauche": robot_motors.tourner_gauche(speed)
-            elif cmd == "droite": robot_motors.tourner_droite(speed)
-            elif cmd == "stop": robot_motors.stop()
-            
-            self.send_response(200)
-            self.end_headers()
+            speed = int(query.get('val', [80])[0])
+            move(cmd, min(100, max(0, speed)))
+            self.send_response(200); self.end_headers()
             return
-
-        # Gestion du Pilotage MANUEL (Joystick)
-        if self.path == '/control/drive':
-            if state.mode != "manuel": return
+            
+        if self.path == '/control/drive' and state.mode == "manuel":
             length = int(self.headers.get('content-length'))
             data = json.loads(self.rfile.read(length))
-            
             if robot_motors:
-                left = int(data.get('left', 0))
-                right = int(data.get('right', 0))
-                # Appel direct au controleur bas niveau pour le joystick
-                try: robot_motors.ctrl.set_raw_motor_speed(left, right)
+                try: robot_motors.ctrl.set_raw_motor_speed(int(data.get('left', 0)), int(data.get('right', 0)))
                 except: pass
-            
-            self.send_response(200)
-            self.end_headers()
+            self.send_response(200); self.end_headers()
             return
-
         self.send_error(404)
 
 # ==============================================================================
-# 6. DÉMARRAGE
+# 7. LANCEMENT
 # ==============================================================================
 
 if __name__ == "__main__":
-    print("--- DÉMARRAGE DU ROBOT COMPLET ---")
-    print(f"Serveur Web : http://137.194.173.54:{SERVER_PORT}")
-    
-    # 1. Lancer la logique autonome dans un thread séparé
+    print("--- ROBOT PRÊT ---")
     t_ai = threading.Thread(target=autonomy_loop, daemon=True)
     t_ai.start()
-
-    # 2. Lancer le serveur Web (Bloquant)
-    server = http.server.HTTPServer(('137.194.173.54', SERVER_PORT), RobotRequestHandler)
-    try:
-        server.serve_forever()
+    server = http.server.HTTPServer(('0.0.0.0', SERVER_PORT), RequestHandler)
+    try: server.serve_forever()
     except KeyboardInterrupt:
-        print("Arrêt demandé.")
-        if robot_motors: robot_motors.stop()
+        move("stop", 0)
         server.server_close()
