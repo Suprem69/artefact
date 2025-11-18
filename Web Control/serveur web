@@ -1,3 +1,0 @@
-Lancer le serveur avec la commande: 
-python3 -m http.server 8080
-
