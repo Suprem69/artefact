@@ -201,7 +201,7 @@ def goto(a, b):
     robot_motors.stop()
 
 def capture_drapeau(id_balise, zone, val):
-    print(f"[Auto] 🎯 Capture drapeau {id_balise}")
+    print(f"[Auto] Capture drapeau {id_balise}")
     send_post(f"{API_URL}/marker?id={id_balise}&sector={zone}&inner={val}")
     
     if robot_motors:
