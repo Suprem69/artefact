@@ -220,7 +220,8 @@ def goto(a, b):
         
 def code_auto():
     #code repérage de balise puis donc mise à jour de la position
-    goto()
+    goto(A)
+    turn_to_angle()
 
 
 
