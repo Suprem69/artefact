@@ -11,7 +11,7 @@ import os
 # 1. CONFIGURATION & CONSTANTES
 # ==============================================================================
 
-SERVER_PORT = 8080
+SERVER_PORT = 8000
 API_URL = "http://proj103.r2.enst.fr/api"
 
 # Coordonnées des Balises fixes (pour le recalage absolu)
