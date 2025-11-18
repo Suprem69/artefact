@@ -1,14 +1,5 @@
 """
-Version SIMPLIFIÉE - Mode MANUEL UNIQUEMENT
-Basé sur le 'http.server' de l'équipe Web.
-
-Ce fichier fait le minimum vital pour le pilotage manuel :
-1. Initialise le vrai contrôleur moteur (controller.py + controle_deplacement.py).
-2. Lance un serveur HTTP (http.server) qui :
-   - Sert le fichier `html_manuel_seul.html` (corrigé, sans boutons auto).
-   - Sert le fichier `css_artefact.css`.
-   - Reçoit les ordres de l'UI (Avancer, Gauche, etc.) sur `/commandes`.
-   - Appelle directement les fonctions des moteurs.
+Mode MANUEL UNIQUEMENT
 """
 
 import http.server
