@@ -31,7 +31,6 @@ alpha = 0
 try:
     import controller
     import controle_deplacement
-    import position_class
     print("[Init] Chargement des drivers moteurs...")
     try:
         i2c_bus = 8
@@ -47,6 +46,19 @@ except ImportError:
     print("[Init] Drivers moteurs absents. Mode Simulation.")
     robot_motors = None
 
+
+# --- INITIALISATION CAMERA ---
+try:
+    import position_class
+    print("importation position_class")
+    try:
+        cam = position_class.get_camera()
+        print("camera initialisee")
+    except Exception as e:
+        print(f"[Init] Erreur intitialisation cam: {e}")
+except ImportError:
+    print("erreur importation position_class")
+    
 
 # ==============================================================================
 # PARTIE 0: INITIALISATION MATÉRIELLE
