@@ -7,6 +7,7 @@ import requests
 import math
 import os
 
+
 # ==============================================================================
 # 1. CONFIGURATION & CONSTANTES
 # ==============================================================================
@@ -30,12 +31,14 @@ alpha = 0
 try:
     import controller
     import controle_deplacement
+    import position_class
     print("[Init] Chargement des drivers moteurs...")
     try:
         i2c_bus = 8
         ctrl = controller.Controller(i2c_bus)
         robot_motors = controle_deplacement.Controle_deplacement(ctrl)
         robot_motors.stop()
+        cam = position_class.get_camera()
         print("[Init] Moteurs prêts.")
     except Exception as e:
         print(f"[Init] Erreur connexion I2C: {e}")
@@ -157,11 +160,11 @@ def send_post(url):
 #Fonction principale du mode automatique
 
 def pos(x_new, y_new, alpha_new):
-
-    if 
-        x = 
-        y = 
-        alpha = 
+    id_balise, x_balise, y_balise, alpha_balise, zone = cam.detect_position()
+    if id_balise in LANDMARKS:
+        x = x_balise
+        y = y_balise
+        alpha = alpha_balise
     else :
         x = x_new
         y = y_new
@@ -237,7 +240,7 @@ def code_auto():
 
     turn_to_angle(-(math.pi * 5)/8)
     if # balide détecter :
-        
+
         capture_drapeau(id_balise, "A", "1")
         
 
