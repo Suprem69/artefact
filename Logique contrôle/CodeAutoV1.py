@@ -224,7 +224,7 @@ def goto(a, b):
 def code_auto():
     #code repérage de balise puis donc mise à jour de la position
     goto(Points["A"])
-    turn_to_angle()
+    turn_to_angle(-(math.pi * 5)/8)
 
 
 
