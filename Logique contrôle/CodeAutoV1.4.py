@@ -286,8 +286,9 @@ def check_point(point_name, looking_inner):
                 seen_id = mid
                 # Si c'est le drapeau qu'on cherche (le premier de la liste)
                 if seen_id == current_targets[0]:
-                    distance_to_balise = cam.estimate_distance_cm(FOCAL_PX, W_cm, W_px)
-                    print(f"[Auto] Cible {seen_id} vue !")
+                    distance = cam.distance_to_balise_id(seen_id)
+                    print(f"[Auto] Cible {seen_id} vue à {distance} cm !")
+                    deplacer(distance, 20)
                     capture_drapeau(seen_id, point_name, val_inner)
                     return True # Trouvé !
         except: pass
