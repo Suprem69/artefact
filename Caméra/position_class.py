@@ -149,10 +149,13 @@ class get_camera:
 
     def detect_position(self):
         marker_id = -1
-        time.sleep(0.05)
-        # ensure we have a valid frame
-        h, w = self.last_frame.shape[:2]
         for _ in range(self.SLIDING_WINDOW):
+            # grab a new frame for this iteration (use latest image)
+            if not self.grab():
+                # no new frame available, skip this iteration
+                continue
+            # get frame dimensions from the newly grabbed frame
+            h, w = self.last_frame.shape[:2]
             corners_list, ids, _ = cv2.aruco.detectMarkers(self.last_frame, self.arucoDict, parameters=self.arucoParams)
 
             if ids is not None:
@@ -263,6 +266,10 @@ class get_camera:
                     print("y =", self.y)
                     print("alpha =", self.alpha)
                     print("current_sector =", self.current_sector)
+                    # If we've detected a primary arena marker (1,2,3),
+                    # return immediately with the computed pose/sector.
+                    if marker_id in (1, 2, 3):
+                        return (int(marker_id), self.x, self.y, self.alpha, self.current_sector)
                 print("fin boucle for corners")
             print("fin boucle if ids is not non")
         print("fin boucle for _ slidding")
