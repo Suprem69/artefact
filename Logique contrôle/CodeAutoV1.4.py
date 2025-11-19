@@ -229,14 +229,15 @@ def reperage():
     print("[REPERAGE] Recalage...")
     if not robot_motors: return
     print("[REPERAGE] Je vais tourner gauche")
-    robot_motors.tourner_gauche(20)
     start = time.time()
     found = False
 
     while time.time() - start < 20: # Max 10s de recherche
+        robot_motors.tourner_gauche(20)
         if cam:
             try:
                 mid, cx, cy, calpha, _ = cam.detect_position() # (id, x, y, alpha, zone)
+                print(mid)
                 if mid in LANDMARKS:
                     robot_motors.stop()
                     print(f"[REPERAGE] Recalé sur balise {mid}")
