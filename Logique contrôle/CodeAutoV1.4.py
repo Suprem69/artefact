@@ -23,7 +23,7 @@ LANDMARKS = { 2: (150, 0), 1: (0, 150), 3: (0, -150) }
 # Position globale estimée
 x = 160
 y = 0
-alpha = 0
+alpha = math.pi
 
 # État du mode (Sécurité)
 current_mode = "manuel" # 'manuel' ou 'auto'
@@ -203,6 +203,7 @@ def goto(a, b):
         if c_t >= 1:
             x = x + dx
             y = y + dy
+            print(f"[GOTO] x={x} y={y}")
             c_t = 0
             envoyer_requette(x,y,alpha)
 
@@ -316,6 +317,7 @@ def check_point_outer(point_name):
 
 def code_auto():
     print("[Auto] Séquence démarrée.")
+    print(f"xdébut={x} ydébut={y} alphadébut={alpha}")
     
     # Au début, on ne demande PAS forcement la liste (car tu as dit qu'il n'y en a pas)
     # Mais on essaye quand même au cas où.
