@@ -260,46 +260,59 @@ def capture_drapeau(id_balise, zone, val):
 # 4. SÉQUENCE AUTONOME SIMPLIFIÉE
 # ==============================================================================
 
-def check_point(point_name, looking_inner):
+
+def check_point_inner(point_name):
     """
     Va au point, se repère, regarde dans la bonne direction,
     et capture si drapeau vu.
     """
     # 1. Aller au point
     target = Points[point_name]
+    print("[CHECKPPOINT inner] target sector =", target)
     goto(target[0], target[1])
 
     
-
     # 3. Orienter le regard
-    if looking_inner:
-        # Regarder le centre (0,0) pour les drapeaux INTÉRIEURS
-        angle_target = math.atan2(-y, -x) + math.pi
-        val_inner = 1 # C'est un drapeau intérieur
-    else:
-        # Regarder l'extérieur pour les drapeaux EXTÉRIEURS
-        angle_target = math.atan2(y, x)
-        val_inner = 0 # C'est un drapeau extérieur
-
+    # Regarder le centre (0,0) pour les drapeaux INTÉRIEURS
+    angle_target = math.atan2(-y, -x) + math.pi
     turn_to_angle(angle_target)
-    time.sleep(0.1) # Stabilisation image
 
-    # 4. Vérifier si on voit le bon drapeau
-    if cam and current_targets:
-        try:
-            mid, cx, cy, calpha, _ = cam.detect_position() # (id, x, y, alpha, zone)
-            if res:
-                seen_id = mid
-                # Si c'est le drapeau qu'on cherche (le premier de la liste)
-                if seen_id == current_targets[0]:
-                    distance = cam.distance_to_balise_id(seen_id)
-                    print(f"[Auto] Cible {seen_id} vue à {distance} cm !")
-                    deplacer(distance, 20)
-                    capture_drapeau(seen_id, point_name, val_inner)
-                    return True # Trouvé !
-        except: pass
+    # Calculer la distance à la balise
+    distance, seen_id = cam.distance_to_balise_inner()
+    if distance >= 0:
+        print(f"[Auto] Cible inner {seen_id} vue à {distance} cm !")
+        deplacer(distance - 20)
+        capture_drapeau(seen_id, point_name, 1)
+        return True
+    return False # Rien trouvé dans ce secteur
 
-    return False # Rien trouvé ici
+
+def check_point_outer(point_name):
+    """
+    Va au point, se repère, regarde dans la bonne direction,
+    et capture si drapeau vu.
+    """
+    # 1. Aller au point
+    target = Points[point_name]
+    print("[CHECKPPOINT outer] target sector =", target)
+    goto(target[0], target[1])
+
+    
+    # 3. Orienter le regard
+    # Regarder le centre (0,0) pour les drapeaux INTÉRIEURS
+    angle_target = math.atan2(y, x)
+    turn_to_angle(angle_target)
+
+    # Calculer la distance à la balise
+    distance, seen_id = cam.distance_to_balise_id(current_targets[0])
+    if distance >= 0:
+        print(f"[Auto] Cible inner {seen_id} vue à {distance} cm !")
+        deplacer(distance - 20)
+        capture_drapeau(seen_id, point_name, 0)
+        return True
+    return False # Rien trouvé dans ce secteur
+
+
 
 def code_auto():
     print("[Auto] Séquence démarrée.")
@@ -313,10 +326,8 @@ def code_auto():
     # --- PHASE 1 : INTÉRIEUR (Premier Drapeau) ---
     # On cherche n'importe quel drapeau valide vers l'intérieur
     print("[Auto] Phase 1: Recherche Intérieur (Initiative)")
-    found_p1 = False
     for p in path:
-        if check_point(p, True):
-            found_p1 = True
+        if check_point_inner(p):
             # UNE FOIS CAPTURÉ, ON DEMANDE LA LISTE POUR LA SUITE
             print("[Auto] Premier drapeau fait. Demande des suivants...")
             time.sleep(1) # Petite pause
@@ -329,13 +340,13 @@ def code_auto():
     # --- PHASE 2 : EXTÉRIEUR 1 ---
     print("[Auto] Phase 2: Recherche Extérieur 1")
     for p in path: 
-        if check_point(p, False):
+        if check_point_outer(p):
             update_targets(); break
 
     # --- PHASE 3 : EXTÉRIEUR 2 ---
     print("[Auto] Phase 3: Recherche Extérieur 2")
     for p in path:
-        if check_point(p, False):
+        if check_point_outer(p):
             update_targets(); break
             
     print("[Auto] Fin Séquence.")
