@@ -163,7 +163,10 @@ def goto(a, b):
     print("d =",d)
     
     # Calcul angle cible
-    target_angle = math.atan2(b-y, a-x)
+    if b - y < 0 :
+        target_angle = -(math.acos((a-x)/d))
+    else :  
+        target_angle = math.acos((a-x)/d)
     print("target_angle =",target_angle)
         
     # 1. Rotation
