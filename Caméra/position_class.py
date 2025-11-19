@@ -12,7 +12,7 @@ class get_camera:
         self.current_sector = 0
 
         self.FOCAL_PX = 1100.0
-        self.SLIDING_WINDOW = 100
+        self.SLIDING_WINDOW = 30
 
         self.camera = None
         self.last_frame = []
@@ -41,6 +41,11 @@ class get_camera:
     def camera_open(self,name=0):
         # open capture on this instance
         self.camera = cv2.VideoCapture(name)
+        try:
+            # try to limit internal driver buffer to 1 frame (not supported by all backends)
+            self.camera.set(cv2.CAP_PROP_BUFFERSIZE, 1)
+        except Exception:
+            pass
         width = self.camera.get(cv2.CAP_PROP_FRAME_WIDTH)
         height = self.camera.get(cv2.CAP_PROP_FRAME_HEIGHT)
         fps = self.camera.get(cv2.CAP_PROP_FPS)
@@ -57,6 +62,24 @@ class get_camera:
         if len(self.last_frame) > 0:
             cv2.imshow("Live", self.last_frame)
             self.last_frame = []
+
+
+    def nettoyer_flush(self, flush_count: int = 3, decode_last: bool = False):
+        """Vide rapidement le tampon de la capture vidéo.
+
+        - Utilise `VideoCapture.grab()` flush_count fois (très rapide, pas de décodage),
+          puis optionnellement appelle `self.grab()` pour décoder et stocker
+          la dernière image dans `self.last_frame` si `decode_last` est True.
+        - Utile pour s'assurer que les méthodes qui utilisent `self.last_frame`
+          travaillent sur une image fraîche.
+        """
+        if self.camera is None:
+            return
+        for _ in range(flush_count):
+            try:
+                self.camera.grab()
+            except Exception:
+                break
 
 
     def grab(self):
@@ -81,45 +104,79 @@ class get_camera:
         return (rscm * focal_px) / pspx
     
 
-    def distance_and_id_balise_inner(self):
+
+    def distance_and_id_balise_inner_1(self):
+        # Ensure we work on a fresh frame
+        self.nettoyer_flush()
+        self.grab()
         corners_list, ids, _ = cv2.aruco.detectMarkers(self.last_frame, self.arucoDict, parameters=self.arucoParams)
+        if ids is None:
+            return -1, -1
 
-        if ids is not None:
-            print("balise inner detectee")
-            cv2.aruco.drawDetectedMarkers(self.last_frame, corners_list, ids)
+        print("balise inner detectee")
+        cv2.aruco.drawDetectedMarkers(self.last_frame, corners_list, ids)
 
-            for corners, marker_id in zip(corners_list, ids.flatten()):
-                if marker_id > 3:
-                    print("marker_id_inner =",marker_id)
-                    corners = corners.reshape((4, 2)).astype(np.float32)
+        for corners, marker_id in zip(corners_list, ids.flatten()):
+            marker_id = int(marker_id)
+            if marker_id > 3:
+                print("marker_id_inner =", marker_id)
+                corners = corners.reshape((4, 2)).astype(np.float32)
 
-                    W_cm = self.get_marker_size(marker_id)
-                    W_px = self.edge_length_px(corners)
-                    D_cm = self.estimate_distance_cm(self.FOCAL_PX, W_cm, W_px)
+                W_cm = self.get_marker_size(marker_id)
+                W_px = self.edge_length_px(corners)
+                D_cm = self.estimate_distance_cm(self.FOCAL_PX, W_cm, W_px)
                 print("distance to balise inner =", D_cm)
                 return D_cm, marker_id
-        return -1
+
+        return -1, -1
+    
+    def distance_and_id_balise_inner(self):
+        mesures = []
+        for _ in range(5):
+            d, seen_id = self.distance_and_id_balise_inner_1()
+            if d != -1:
+                mesures.append(d)
+                correct_seen_id = seen_id
+        if not mesures:          # aucune mesure valide : renvoie distance=-1, seen_id=-1
+            return -1, -1
+        return sum(mesures) / len(mesures) , correct_seen_id
 
 
-    def distance_to_balise_id(self,id):
+    def distance_to_balise_id_1(self,id):
+        # Ensure we work on a fresh frame
+        self.nettoyer_flush()
+        self.grab()
         corners_list, ids, _ = cv2.aruco.detectMarkers(self.last_frame, self.arucoDict, parameters=self.arucoParams)
+        if ids is None:
+            return -1, -1
 
-        if ids is not None:
-            print("balise detectee")
-            cv2.aruco.drawDetectedMarkers(self.last_frame, corners_list, ids)
+        print("balise detectee")
+        cv2.aruco.drawDetectedMarkers(self.last_frame, corners_list, ids)
 
-            for corners, marker_id in zip(corners_list, ids.flatten()):
-                if marker_id == id:
-                    print("marker_id_outer =",marker_id)
-                    corners = corners.reshape((4, 2)).astype(np.float32)
+        for corners, marker_id in zip(corners_list, ids.flatten()):
+            marker_id = int(marker_id)
+            if marker_id == int(id):
+                print("marker_id_outer =", marker_id)
+                corners = corners.reshape((4, 2)).astype(np.float32)
 
-                    W_cm = self.get_marker_size(marker_id)
-                    W_px = self.edge_length_px(corners)
-                    D_cm = self.estimate_distance_cm(self.FOCAL_PX, W_cm, W_px)
+                W_cm = self.get_marker_size(marker_id)
+                W_px = self.edge_length_px(corners)
+                D_cm = self.estimate_distance_cm(self.FOCAL_PX, W_cm, W_px)
                 print("distance to balise outer =", D_cm)
                 return D_cm, marker_id
-        return -1
 
+        return -1, -1
+
+    def distance_to_balise_id(self,id):
+        mesures = []
+        for _ in range(5):
+            d, seen_id = self.distance_to_balise_id_1(id)
+            if d != -1:
+                mesures.append(d)
+                correct_seen_id = seen_id
+        if not mesures:          # aucune mesure valide : renvoie distance=-1, seen_id=-1
+            return -1, -1
+        return sum(mesures) / len(mesures) , correct_seen_id
 
 
     def view_angle_deg(self,corners4x2: np.ndarray, frame_width: float, focal_px: float) -> float:
@@ -149,6 +206,9 @@ class get_camera:
 
     def detect_position(self):
         marker_id = -1
+        # Quick flush using helper to ensure fresh frames
+        self.nettoyer_flush()
+
         for _ in range(self.SLIDING_WINDOW):
             # grab a new frame for this iteration (use latest image)
             if not self.grab():
