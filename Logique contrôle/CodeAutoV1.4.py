@@ -202,8 +202,11 @@ def goto(a, b):
         c_t += 0.05
 
     robot_motors.stop()
-
-
+    reperage()
+    x_arriv, y_arriv = x,y 
+    d=sqrt((a-x_arriv)**2 + (b-y_arriv)**2)
+    if d>15:
+        goto(a,b)
 
 def thread_manual_odometry():
     """
