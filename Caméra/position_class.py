@@ -22,6 +22,7 @@ class get_camera:
         self.y_buffer = []
         # buffer for horizontal angle (degrees) sliding average
         self.horiz_buffer = []
+        self.angle_deg_buffer = []
         self.arucoDict = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_6X6_50)
         self.arucoParams = cv2.aruco.DetectorParameters_create()
 
@@ -235,6 +236,15 @@ class get_camera:
 
                     # horizontal view angle (marker center vs image center)
                     angle_deg = self.view_angle_deg(corners, w, self.FOCAL_PX)
+                    self.angle_deg_buffer.append(angle_deg)
+                    if len(self.angle_deg_buffer) > 0:
+                        angle_deg_avg = sum(self.angle_deg_buffer) / len(self.angle_deg_buffer)
+                    else:
+                        angle_deg_avg = 0.0
+
+                    if abs(angle_deg_avg) <= 1 and marker_id in {1,2,3}:
+                        print("angle de vue supérieur à 1 en valeur abs")
+                        marker_id = -1
 
                     # Estimate pose to get marker orientation (tilt between marker normal and camera axis)
                     # Build an approximate camera matrix from focal length and image center
@@ -260,7 +270,7 @@ class get_camera:
 
 
                         # use averaged horiz angle for theta calculation
-                        theta_deg = horiz_avg - angle_deg
+                        theta_deg = horiz_avg - angle_deg_avg
                         theta_rad = math.radians(theta_deg)
 
 
