@@ -21,7 +21,7 @@ Points = { "A": (50, 80), "B": (80, 50), "C": (80, -50), "D": (50, -80) }
 LANDMARKS = { 2: (150, 0), 1: (0, 150), 3: (0, -150) }
 
 # Position globale estimée
-x = 0
+x = 160
 y = 0
 alpha = 0
 
@@ -97,6 +97,7 @@ def update_targets():
 
 # turn_to_angle() fonctionne bien
 def turn_to_angle(target_angle):
+    print("[TURN TO ANGLE] début turn to angle vers target =", target_angle)
     """ Tourne vers un angle absolu (radians) """
     global x, y, alpha
     theta = target_angle - alpha
@@ -118,7 +119,7 @@ def turn_to_angle(target_angle):
         if c_t >= 1:
             envoyer_requette(x, y, alpha + d_angle)
             alpha = alpha + d_angle
-            print("alpha =", alpha)
+            print("[TURN TO ANGLE] alpha =", alpha)
             c_t = 0
 
         gauche, droite = robot_motors._get_relative_ticks(rel)
@@ -130,6 +131,7 @@ def turn_to_angle(target_angle):
     robot_motors.stop()
 
 def deplacer(distance, vitesse):
+    print("[DEPLACER] début deplacer de", distance)
     global x, y, alpha
     
     nb_ticks = robot_motors._ticks_par_distance(abs(distance)/100)
@@ -171,14 +173,14 @@ def goto(a, b):
         return
 
     d = math.sqrt((a-x)**2 + (b-y)**2)
-    print("d =",d)
+    print("[GOTO] d =",d)
     
     # Calcul angle cible
     if b - y < 0 :
         target_angle = -(math.acos((a-x)/d))
     else :  
         target_angle = math.acos((a-x)/d)
-    print("target_angle =",target_angle)
+    print("[GOTO] target_angle =",target_angle)
         
     # 1. Rotation
     if target_angle != alpha:
@@ -188,9 +190,9 @@ def goto(a, b):
     
     # 2. Avance
     nb_ticks = robot_motors._ticks_par_distance(d/100.0) # d en cm
-    print("nb_ticks =",nb_ticks)
+    print("[GOTO] nb_ticks =",nb_ticks)
     rel = robot_motors._reset_encoders()
-    print("appel de avancer()")
+    print("[GOTO] appel de avancer()")
     robot_motors.avancer(20)
 
     dx = math.cos(alpha) * 5.2
@@ -198,11 +200,9 @@ def goto(a, b):
 
     c_t = 0
     while True:
-        print("c_t =", c_t)
         if c_t >= 1:
             x = x + dx
             y = y + dy
-            print("x=",x, "y=",y)
             c_t = 0
             envoyer_requette(x,y,alpha)
 
@@ -226,9 +226,9 @@ def goto(a, b):
 
 def reperage():
     """ Tourne sur soi-même pour se recaler sur une balise connue """
-    print("[Auto] Recalage...")
+    print("[REPERAGE] Recalage...")
     if not robot_motors: return
-
+    print("[REPERAGE] Je vais tourner gauche")
     robot_motors.tourner_gauche(20)
     start = time.time()
     found = False
@@ -239,7 +239,7 @@ def reperage():
                 mid, cx, cy, calpha, _ = cam.detect_position() # (id, x, y, alpha, zone)
                 if mid in LANDMARKS:
                     robot_motors.stop()
-                    print(f"[Auto] Recalé sur balise {mid}")
+                    print(f"[REPERAGE] Recalé sur balise {mid}")
                     envoyer_requette(cx, cy, calpha) # Mise à jour officielle
                     found = True
                     break
@@ -280,7 +280,7 @@ def check_point_inner(point_name):
     # Calculer la distance à la balise
     distance, seen_id = cam.distance_and_id_balise_inner()
     if distance >= 0:
-        print(f"[Auto] Cible inner {seen_id} vue à {distance} cm !")
+        print(f"[CHECKPPOINT inner] Cible inner {seen_id} vue à {distance} cm !")
         deplacer(distance - 20)
         capture_drapeau(seen_id, point_name, 1)
         return True
@@ -306,7 +306,7 @@ def check_point_outer(point_name):
     # Calculer la distance à la balise
     distance, seen_id = cam.distance_to_balise_id(current_targets[0])
     if distance >= 0:
-        print(f"[Auto] Cible inner {seen_id} vue à {distance} cm !")
+        print(f"[CHECKPPOINT outer] Cible inner {seen_id} vue à {distance} cm !")
         deplacer(distance - 20)
         capture_drapeau(seen_id, point_name, 0)
         return True
