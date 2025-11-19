@@ -219,7 +219,7 @@ def thread_manual_odometry():
 
 def reperage():
     """ Tourne sur soi-même pour se recaler sur une balise connue """
-    print("[Auto] 🔄 Recalage...")
+    print("[Auto] Recalage...")
     if not robot_motors: return
 
     robot_motors.tourner_gauche(15)
@@ -243,7 +243,7 @@ def reperage():
     robot_motors.stop()
 
 def capture_drapeau(id_balise, zone, val):
-    print(f"[Auto] 🎯 Capture drapeau {id_balise}")
+    print(f"[Auto] Capture drapeau {id_balise}")
     send_post(f"{API_URL}/marker?id={id_balise}&sector={zone}&inner={val}")
 
     if robot_motors:
