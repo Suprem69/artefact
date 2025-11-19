@@ -209,7 +209,7 @@ def goto(a, b):
     robot_motors.stop()
     reperage()
     x_arriv, y_arriv = x,y 
-    d=sqrt((a-x_arriv)**2 + (b-y_arriv)**2)
+    d=math.sqrt((a-x_arriv)**2 + (b-y_arriv)**2)
     if d>15:
         goto(a,b)
 
