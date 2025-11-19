@@ -232,22 +232,18 @@ def reperage():
     start = time.time()
     found = False
 
-    while time.time() - start < 20: # Max 10s de recherche
+    while time.time() - start < 50: # Max 10s de recherche
+        mid, cx, cy, calpha, _ = cam.detect_position() # (id, x, y, alpha, zone)
+        print(mid)
+        if mid in LANDMARKS:
+            print(f"[REPERAGE] Recalé sur balise {mid}")
+            envoyer_requette(cx, cy, calpha) # Mise à jour officielle
+            found = True
+            break
         robot_motors.tourner_gauche(20)
-        if cam:
-            try:
-                mid, cx, cy, calpha, _ = cam.detect_position() # (id, x, y, alpha, zone)
-                print(mid)
-                if mid in LANDMARKS:
-                    robot_motors.stop()
-                    print(f"[REPERAGE] Recalé sur balise {mid}")
-                    envoyer_requette(cx, cy, calpha) # Mise à jour officielle
-                    found = True
-                    break
-            except: pass
-        time.sleep(0.05)
 
     robot_motors.stop()
+
 
 def capture_drapeau(id_balise, zone, val):
     print(f"[Auto] Capture drapeau {id_balise}")
