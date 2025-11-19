@@ -15,7 +15,7 @@ SERVER_PORT = 8000
 API_URL = "http://proj103.r2.enst.fr/api"
 
 # Tes points de passage
-Points = { "A": (50, 80), "B": (80, 50), "C": (80, -50), "D": (50, -80) }
+Points = { "A": (60, 110), "B": (110, 60), "C": (110, -60), "D": (60, -110) }
 
 # Balises (pour recalage éventuel)
 LANDMARKS = { 2: (150, 0), 1: (0, 150), 3: (0, -150) }
@@ -117,7 +117,7 @@ def turn_to_angle(target_angle):
     c_t = 0
     while True:
         if c_t >= 1:
-            envoyer_requette(x, y, alpha + d_angle)
+#            envoyer_requette(x, y, alpha + d_angle)
             alpha = alpha + d_angle
             print("[TURN TO ANGLE] alpha =", alpha)
             c_t = 0
@@ -149,7 +149,7 @@ def deplacer(distance, vitesse):
 
     while True:
         if c_t >= 1:
-            envoyer_requette(x + dx*100, y + dy*100, alpha)
+#            envoyer_requette(x + dx*100, y + dy*100, alpha)
             c_t = 0
         gauche, droite = robot_motors._get_relative_ticks(rel)
         if abs(gauche) >= abs(nb_ticks) or abs(droite) >= abs(nb_ticks):
@@ -204,7 +204,7 @@ def goto(a, b):
             y = y + dy
             print(f"[GOTO] x={x} y={y}")
             c_t = 0
-            envoyer_requette(x,y,alpha)
+#            envoyer_requette(x,y,alpha)
 
         gauche, droite = robot_motors._get_relative_ticks(rel)
         if abs(gauche) >= abs(nb_ticks) or abs(droite) >= abs(nb_ticks):
@@ -237,7 +237,7 @@ def reperage():
         print(mid)
         if mid in LANDMARKS:
             print(f"[REPERAGE] Recalé sur balise {mid}")
-            envoyer_requette(cx, cy, calpha) # Mise à jour officielle
+#            envoyer_requette(cx, cy, calpha) # Mise à jour officielle
             found = True
             break
         robot_motors.tourner_gauche(20)
