@@ -149,13 +149,10 @@ class get_camera:
 
     def detect_position(self):
         marker_id = -1
+        time.sleep(0.05)
+        # ensure we have a valid frame
+        h, w = self.last_frame.shape[:2]
         for _ in range(self.SLIDING_WINDOW):
-            time.sleep(0.05)
-            # ensure we have a valid frame
-            if getattr(self.last_frame, "shape", None) is None:
-                print("erreur last frame")
-                break
-            h, w = self.last_frame.shape[:2]
             corners_list, ids, _ = cv2.aruco.detectMarkers(self.last_frame, self.arucoDict, parameters=self.arucoParams)
 
             if ids is not None:
@@ -266,6 +263,9 @@ class get_camera:
                     print("y =", self.y)
                     print("alpha =", self.alpha)
                     print("current_sector =", self.current_sector)
+                print("fin boucle for corners")
+            print("fin boucle if ids is not non")
+        print("fin boucle for _ slidding")
         return(marker_id,self.x,self.y,self.alpha,self.current_sector) # id=-1 si aucune balise détectée
 
 
