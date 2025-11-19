@@ -131,7 +131,7 @@ def turn_to_angle(target_angle):
     robot_motors.stop()
 
 def deplacer(distance, vitesse):
-    print("[DEPLACER] début deplacer de", distance)
+    print("[DEPLACER] début deplacer de", distance, "cm")
     global x, y, alpha
     
     nb_ticks = robot_motors._ticks_par_distance(abs(distance)/100)
@@ -163,7 +163,7 @@ def deplacer(distance, vitesse):
 
 
 # goto fonctionne bien
- def goto(a, b):
+def goto(a, b):
     global x, y, alpha
     
     if not robot_motors:
@@ -287,7 +287,7 @@ def check_point_inner(point_name):
     distance, seen_id = cam.distance_and_id_balise_inner()
     if distance >= 0:
         print(f"[CHECKPPOINT inner] Cible inner {seen_id} vue à {distance} cm !")
-        deplacer((distance - 20)/100,DEFAULT_MOTOR_SPEED_MOVE)
+        deplacer(distance - 20, DEFAULT_MOTOR_SPEED_MOVE)
         capture_drapeau(seen_id, point_name, 1)
         return True
     return False # Rien trouvé dans ce secteur
@@ -313,7 +313,7 @@ def check_point_outer(point_name):
     distance, seen_id = cam.distance_to_balise_id(current_targets[0])
     if distance >= 0:
         print(f"[CHECKPPOINT outer] Cible inner {seen_id} vue à {distance} cm !")
-        deplacer((distance - 20)/100, DEFAULT_MOTOR_SPEED_MOVE)
+        deplacer(distance - 20, DEFAULT_MOTOR_SPEED_MOVE)
         capture_drapeau(seen_id, point_name, 0)
         return True
     return False # Rien trouvé dans ce secteur
@@ -333,7 +333,10 @@ def code_auto():
     # On cherche n'importe quel drapeau valide vers l'intérieur
     print("[Auto] Phase 1: Recherche Intérieur (Initiative)")
     for p in path:
-        if check_point_inner(p):
+        print(f"[Auto] lance check_point_inner({p})")
+        drapeau = check_point_inner(p)
+        print("drapeau =", drapeau)
+        if drapeau:
             # UNE FOIS CAPTURÉ, ON DEMANDE LA LISTE POUR LA SUITE
             print("[Auto] Premier drapeau fait. Demande du suivant...")
             time.sleep(1) # Petite pause
@@ -345,7 +348,6 @@ def code_auto():
 
     # --- PHASE 2 : EXTÉRIEUR ---
     # demande l'id de la balise à aller chercher
-    update_targets()
     print("[Auto] Phase 2: Recherche Extérieur")
     for p in path: 
         if check_point_outer(p):
