@@ -15,7 +15,7 @@ SERVER_PORT = 8000
 API_URL = "http://proj103.r2.enst.fr/api"
 
 # Tes points de passage
-Points = { "A": (30, 90), "B": (90, 30), "C": (90, -30), "D": (30, -90) }
+Points = { "A": (40, 90), "B": (90, 30), "C": (90, -30), "D": (30, -90) }
 
 # Balises (pour recalage éventuel)
 LANDMARKS = { 2: (150, 0), 1: (0, 150), 3: (0, -150) }
@@ -297,7 +297,7 @@ def check_point_outer(point_name):
     print("[CHECKPPOINT outer] target sector =", target)
     goto(target[0], target[1])
 
-    
+   
     # 3. Orienter le regard
     # Regarder le centre (0,0) pour les drapeaux INTÉRIEURS
     angle_target = math.atan2(y, x)
