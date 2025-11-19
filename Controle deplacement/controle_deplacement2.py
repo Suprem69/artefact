@@ -1,0 +1,89 @@
+
+import controller
+import time
+
+
+class Controle_deplacement:
+    def __init__(self, ctrl : controller.Controller):
+        self.ctrl = ctrl
+
+        # paramètres à ajuster plus tard sur le robot réel
+        self.rayon = 0.0325          # en mètres
+        self.ecart_roues = 0.34  # distance entre roues
+        self.ticks_par_tour = 3800 # à ajuster
+        self.vitesse_max = 100       # PWM max
+        
+
+    # API de mouvement
+    def avancer(self, vitesse):
+        vitesse = max(0, min(vitesse, self.vitesse_max))
+        self.ctrl.set_motor_speed(vitesse,vitesse)
+    def reculer(self, vitesse):
+        vitesse = -max(0, min(vitesse, self.vitesse_max))
+        self.ctrl.set_motor_speed(vitesse,vitesse)
+    def tourner_gauche(self, vitesse):
+        self.ctrl.set_motor_speed(-vitesse,vitesse)
+    def tourner_droite(self, vitesse):
+        self.ctrl.set_motor_speed(vitesse,-vitesse)
+    def stop(self):
+        self.ctrl.standby()
+
+    def deplacer(self, distance, vitesse):
+        nb_ticks = self._ticks_par_distance(abs(distance))
+        rel = self._reset_encoders()
+
+        if distance > 0:
+            self.avancer(vitesse)
+        else :
+            self.reculer(vitesse)
+
+        while True:
+            gauche, droite = self._get_relative_ticks(rel)
+            if abs(gauche) >= abs(nb_ticks) or abs(droite) >= abs(nb_ticks):
+                break
+            time.sleep(0.01)
+            
+
+        
+        self.ctrl.standby()
+
+
+    def tourner(self, angle,vitesse):
+        nb_ticks = self._ticks_par_angle(angle)
+        rel = self._reset_encoders()
+
+        if angle > 0:
+            self.tourner_gauche(vitesse)
+        else :
+            self.tourner_droite(vitesse)
+
+        while True:
+            gauche, droite = self._get_relative_ticks(rel)
+            if abs(gauche) >= abs(nb_ticks) or abs(droite) >= abs(nb_ticks):
+                break
+            time.sleep(0.01)
+        
+        self.ctrl.standby()
+
+    def danser(self, vitesse):
+        self.tourner(360, vitesse)
+    # Fonctions utilitaires internes
+    
+    def _ticks_par_distance(self, d):
+        ticks_par_metre = self.ticks_par_tour / (2 * 3.14159 * self.rayon)
+        return int(d * ticks_par_metre)
+    
+    def _ticks_par_angle(self, angle):
+        d = (3.14159 * self.ecart_roues * angle) / 360
+        return self._ticks_par_distance(d/2)
+    
+    def _reset_encoders(self):
+        return self.ctrl.new_relative()
+    
+    def _get_relative_ticks(self, rel):
+        L = list(self.ctrl.get_relative_encoder_ticks(rel))
+        return L[0], L[1]
+
+
+
+
