@@ -95,7 +95,7 @@ Le code principal importe les classes de fonctions des moteurs et de la caméra 
 
 Sécurité par Aiguillage : Une variable d'état (current_mode) verrouille le contrôle : en mode "Manuel", le serveur transmet tes ordres directement aux moteurs, alors qu'en mode "Auto", il bloque toute intervention humaine pour laisser l'algorithme de stratégie (code_auto) piloter seul.
 
-Navigation Hybride : Le robot se déplace principalement à l'aveugle (odométrie calculée) mais utilise le module de vision (position_class.py) pour se recaler de manière absolue dès qu'il repère une balise ArUco, assurant ainsi qu'il ne se perd pas sur la piste.
+Navigation Hybride : Le robot se déplace principalement à l'aveugle (odométrie calculée) mais utilise le module de vision (position_class.py) après chaque changement de secteur pour se recaler de manière absolue dès qu'il repère une balise ArUco, assurant ainsi qu'il ne se perd pas sur la piste.
 
 ### Architecture évaluation finale
 
