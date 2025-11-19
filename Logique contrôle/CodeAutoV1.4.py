@@ -163,7 +163,7 @@ def deplacer(distance, vitesse):
 
 
 # goto fonctionne bien
-def goto(a, b):
+ def goto(a, b):
     global x, y, alpha
     
     if not robot_motors:
@@ -189,28 +189,34 @@ def goto(a, b):
     time.sleep(0.2)
     
     # 2. Avance
-    nb_ticks = robot_motors._ticks_par_distance(d/100.0) # d en cm
-    rel = robot_motors._reset_encoders()
-    print("[GOTO] appel de avancer()")
-    robot_motors.avancer(20)
+    d_liste = [d]
+    while d_liste[0]>100:
+        d_liste[0] = d_liste[0] - 100
+        d_liste.append(100)
+    for l in d_liste :
+        nb_ticks = robot_motors._ticks_par_distance(l/100.0) # d en cm
+        
+        rel = robot_motors._reset_encoders()
+        print("[GOTO] appel de avancer()")
+        robot_motors.avancer(20)
 
-    dx = math.cos(alpha) * 5.2
-    dy =  math.sin(alpha) * 5.2
+        dx = math.cos(alpha) * 5.2
+        dy =  math.sin(alpha) * 5.2
 
-    c_t = 0
-    while True:
-        if c_t >= 1:
-            x = x + dx
-            y = y + dy
-            print(f"[GOTO] x={x} y={y}")
-            c_t = 0
-#            envoyer_requette(x,y,alpha)
+        c_t = 0
+        while True:
+            if c_t >= 1:
+                x = x + dx
+                y = y + dy
+                print(f"[GOTO] x={x} y={y}")
+                c_t = 0
+    #            envoyer_requette(x,y,alpha)
 
-        gauche, droite = robot_motors._get_relative_ticks(rel)
-        if abs(gauche) >= abs(nb_ticks) or abs(droite) >= abs(nb_ticks):
-            break
-        time.sleep(0.05)
-        c_t += 0.05
+            gauche, droite = robot_motors._get_relative_ticks(rel)
+            if abs(gauche) >= abs(nb_ticks) or abs(droite) >= abs(nb_ticks):
+                break
+            time.sleep(0.05)
+            c_t += 0.05
 
     robot_motors.stop()
     reperage()
