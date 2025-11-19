@@ -295,48 +295,42 @@ def check_point(point_name, looking_inner):
     return False # Rien trouvé ici
 
 def code_auto():
-    print("[Auto] Démarrage séquence...")
-
-    # 1. Récupérer la liste initiale
+    print("[Auto] Séquence démarrée.")
+    
+    # Au début, on ne demande PAS forcement la liste (car tu as dit qu'il n'y en a pas)
+    # Mais on essaye quand même au cas où.
     update_targets()
-    if not current_targets:
-        print("[Auto] Pas de cibles ! Fin.")
-        return
-
-    # Ordre de passage : A -> B -> C -> D
+    
     path = ["A", "B", "C", "D"]
+    
+    # --- PHASE 1 : INTÉRIEUR (Premier Drapeau) ---
+    # On cherche n'importe quel drapeau valide vers l'intérieur
+    print("[Auto] Phase 1: Recherche Intérieur (Initiative)")
+    found_p1 = False
+    for p in path:
+        if check_point(p, True):
+            found_p1 = True
+            # UNE FOIS CAPTURÉ, ON DEMANDE LA LISTE POUR LA SUITE
+            print("[Auto] Premier drapeau fait. Demande des suivants...")
+            time.sleep(1) # Petite pause
+            update_targets() 
+            break 
+    
+    # Si on n'a rien trouvé au premier tour, on arrête ou on continue ?
+    # On continue vers la phase 2 au cas où.
 
-    # --- ETAPE 1 : INTÉRIEUR ---
-    print("--- CHERCHER INTÉRIEUR ---")
-    found = False
-    for pt in path:
-        if check_point(pt, looking_inner=True):
-            found = True
-            update_targets() # On a capturé, on met à jour la liste
-            break # On passe à l'étape suivante
+    # --- PHASE 2 : EXTÉRIEUR 1 ---
+    print("[Auto] Phase 2: Recherche Extérieur 1")
+    for p in path: 
+        if check_point(p, False):
+            update_targets(); break
 
-    if not current_targets: return # Fini
-
-    # --- ETAPE 2 : EXTÉRIEUR 1 ---
-    print("--- CHERCHER EXTÉRIEUR 1 ---")
-    found = False
-    for pt in path: # On recommence le tour A->D
-        if check_point(pt, looking_inner=False):
-            found = True
-            update_targets()
-            break
-
-    if not current_targets: return # Fini
-
-    # --- ETAPE 3 : EXTÉRIEUR 2 ---
-    print("--- CHERCHER EXTÉRIEUR 2 ---")
-    found = False
-    for pt in path:
-        if check_point(pt, looking_inner=False):
-            found = True
-            update_targets()
-            break
-
+    # --- PHASE 3 : EXTÉRIEUR 2 ---
+    print("[Auto] Phase 3: Recherche Extérieur 2")
+    for p in path:
+        if check_point(p, False):
+            update_targets(); break
+            
     print("[Auto] Fin Séquence.")
 
 def thread_auto_loop():
