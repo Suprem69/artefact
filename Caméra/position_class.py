@@ -81,27 +81,44 @@ class get_camera:
         return (rscm * focal_px) / pspx
     
 
-    def distance_to_balise_id(self,id):
+    def distance_and_id_balise_inner(self):
         corners_list, ids, _ = cv2.aruco.detectMarkers(self.last_frame, self.arucoDict, parameters=self.arucoParams)
 
         if ids is not None:
-            print("detectee")
+            print("balise inner detectee")
             cv2.aruco.drawDetectedMarkers(self.last_frame, corners_list, ids)
 
             for corners, marker_id in zip(corners_list, ids.flatten()):
-                if id == marker_id:
-                    print("marker_id =",marker_id)
+                if marker_id > 3:
+                    print("marker_id_inner =",marker_id)
                     corners = corners.reshape((4, 2)).astype(np.float32)
-                    cX, cY = corners.mean(axis=0).astype(int)
-
-                    cv2.putText(self.last_frame, f"ID {marker_id}", (cX + 8, cY - 8),
-                                cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2)
 
                     W_cm = self.get_marker_size(marker_id)
                     W_px = self.edge_length_px(corners)
                     D_cm = self.estimate_distance_cm(self.FOCAL_PX, W_cm, W_px)
-                return D_cm
-        return 0
+                print("distance to balise inner =", D_cm)
+                return D_cm, marker_id
+        return -1
+
+
+    def distance_to_balise_id(self,id):
+        corners_list, ids, _ = cv2.aruco.detectMarkers(self.last_frame, self.arucoDict, parameters=self.arucoParams)
+
+        if ids is not None:
+            print("balise detectee")
+            cv2.aruco.drawDetectedMarkers(self.last_frame, corners_list, ids)
+
+            for corners, marker_id in zip(corners_list, ids.flatten()):
+                if marker_id == id:
+                    print("marker_id_outer =",marker_id)
+                    corners = corners.reshape((4, 2)).astype(np.float32)
+
+                    W_cm = self.get_marker_size(marker_id)
+                    W_px = self.edge_length_px(corners)
+                    D_cm = self.estimate_distance_cm(self.FOCAL_PX, W_cm, W_px)
+                print("distance to balise outer =", D_cm)
+                return D_cm, marker_id
+        return -1
 
 
 
@@ -251,8 +268,6 @@ class get_camera:
                     print("y =", self.y)
                     print("alpha =", self.alpha)
                     print("current_sector =", self.current_sector)
-        self.camera_close()
-        cv2.destroyAllWindows()
         return(marker_id,self.x,self.y,self.alpha,self.current_sector) # id=-1 si aucune balise détectée
 
 
