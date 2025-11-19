@@ -130,28 +130,33 @@ def turn_to_angle(target_angle):
     robot_motors.stop()
 
 def deplacer(distance, vitesse):
-        nb_ticks = robot_motors._ticks_par_distance(abs(distance)/100)
-        rel = robot_motors._reset_encoders()
+    global x, y, alpha
+    nb_ticks = robot_motors._ticks_par_distance(abs(distance)/100)
+    rel = robot_motors._reset_encoders()
 
-        if distance > 0:
-            robot_motors.avancer(vitesse)
-        else :
-            robot_motors.reculer(vitesse)
+    if distance > 0:
+        robot_motors.avancer(vitesse)
+    else :
+        robot_motors.reculer(vitesse)
         
-        dx = 5.2 * math.cos(alpha)
-        dy = 5.2 * math.sin(alpha)
+    dx = 5.2 * math.cos(alpha)
+    dy = 5.2 * math.sin(alpha)
 
-        c_t = 0
+    c_t = 0
 
-        while True:
-            if c_t >= 1:
-                envoyer_requette(x + dx*100, y + dy*100, alpha)
-                c_t = 0
-            gauche, droite = robot_motors._get_relative_ticks(rel)
-            if abs(gauche) >= abs(nb_ticks) or abs(droite) >= abs(nb_ticks):
-                break
-            time.sleep(0.05)
-            c_t += 0.05
+    while True:
+        if c_t >= 1:
+            envoyer_requette(x + dx*100, y + dy*100, alpha)
+            c_t = 0
+        gauche, droite = robot_motors._get_relative_ticks(rel)
+        if abs(gauche) >= abs(nb_ticks) or abs(droite) >= abs(nb_ticks):
+            break
+        time.sleep(0.05)
+        c_t += 0.05
+
+    robot_motors.stop()
+
+    
 
 
 # goto fonctionne bien
