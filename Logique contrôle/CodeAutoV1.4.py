@@ -15,7 +15,7 @@ SERVER_PORT = 8000
 API_URL = "http://proj103.r2.enst.fr/api"
 
 # Tes points de passage
-Points = { "A": (60, 110), "B": (110, 60), "C": (110, -60), "D": (60, -110) }
+Points = { "A": (30, 90), "B": (90, 30), "C": (90, -30), "D": (30, -90) }
 
 # Balises (pour recalage éventuel)
 LANDMARKS = { 2: (150, 0), 1: (0, 150), 3: (0, -150) }
@@ -225,12 +225,12 @@ def goto(a, b):
 # ==============================================================================
 
 def reperage():
+    global x,y,alpha
     """ Tourne sur soi-même pour se recaler sur une balise connue """
     print("[REPERAGE] Recalage...")
     if not robot_motors: return
     print("[REPERAGE] Je vais tourner gauche")
     start = time.time()
-    found = False
 
     while time.time() - start < 50: # Max 10s de recherche
         mid, cx, cy, calpha, _ = cam.detect_position() # (id, x, y, alpha, zone)
@@ -238,11 +238,14 @@ def reperage():
         if mid in LANDMARKS:
             print(f"[REPERAGE] Recalé sur balise {mid}")
 #            envoyer_requette(cx, cy, calpha) # Mise à jour officielle
-            found = True
             break
         robot_motors.tourner_gauche(20)
 
     robot_motors.stop()
+    x = cx
+    y = cy
+    alpha = calpha
+    return cx,cy,calpha
 
 
 def capture_drapeau(id_balise, zone, val):
