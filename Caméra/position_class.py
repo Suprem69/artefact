@@ -118,6 +118,7 @@ class get_camera:
 
         for corners, marker_id in zip(corners_list, ids.flatten()):
             marker_id = int(marker_id)
+            print("id inner detectee : ", marker_id)
             if marker_id > 3:
                 print("marker_id_inner =", marker_id)
                 corners = corners.reshape((4, 2)).astype(np.float32)
@@ -155,8 +156,9 @@ class get_camera:
 
         for corners, marker_id in zip(corners_list, ids.flatten()):
             marker_id = int(marker_id)
+            print("id outer detectee : ", marker_id)            
             if marker_id == int(id):
-                print("marker_id_outer =", marker_id)
+                print("marker_id_outer =", marker_id, "c'est bien celle qu'on cherchait")
                 corners = corners.reshape((4, 2)).astype(np.float32)
 
                 W_cm = self.get_marker_size(marker_id)
