@@ -131,6 +131,7 @@ def turn_to_angle(target_angle):
 
 def deplacer(distance, vitesse):
     global x, y, alpha
+    
     nb_ticks = robot_motors._ticks_par_distance(abs(distance)/100)
     rel = robot_motors._reset_encoders()
 
