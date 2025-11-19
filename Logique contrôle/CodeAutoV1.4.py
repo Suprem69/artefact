@@ -299,7 +299,7 @@ def check_point_outer(point_name):
 
    
     # 3. Orienter le regard
-    # Regarder le centre (0,0) pour les drapeaux INTÉRIEURS
+    # Regarder l'extérieur pour les drapeaux Extérieurs
     angle_target = math.atan2(y, x)
     turn_to_angle(angle_target)
 
@@ -318,9 +318,9 @@ def code_auto():
     print("[Auto] Séquence démarrée.")
     print(f"xdébut={x} ydébut={y} alphadébut={alpha}")
     
-    # Au début, on ne demande PAS forcement la liste (car tu as dit qu'il n'y en a pas)
+    # Au début, on ne demande PAS la liste car on ne sait pas quel drapeau il faut capturer
     # Mais on essaye quand même au cas où.
-    update_targets()
+    #update_targets()
     
     path = ["A", "B", "C", "D"]
     
@@ -330,7 +330,7 @@ def code_auto():
     for p in path:
         if check_point_inner(p):
             # UNE FOIS CAPTURÉ, ON DEMANDE LA LISTE POUR LA SUITE
-            print("[Auto] Premier drapeau fait. Demande des suivants...")
+            print("[Auto] Premier drapeau fait. Demande du suivant...")
             time.sleep(1) # Petite pause
             update_targets() 
             break 
@@ -338,15 +338,9 @@ def code_auto():
     # Si on n'a rien trouvé au premier tour, on arrête ou on continue ?
     # On continue vers la phase 2 au cas où.
 
-    # --- PHASE 2 : EXTÉRIEUR 1 ---
-    print("[Auto] Phase 2: Recherche Extérieur 1")
+    # --- PHASE 2 : EXTÉRIEUR ---
+    print("[Auto] Phase 2: Recherche Extérieur")
     for p in path: 
-        if check_point_outer(p):
-            update_targets(); break
-
-    # --- PHASE 3 : EXTÉRIEUR 2 ---
-    print("[Auto] Phase 3: Recherche Extérieur 2")
-    for p in path:
         if check_point_outer(p):
             update_targets(); break
             
