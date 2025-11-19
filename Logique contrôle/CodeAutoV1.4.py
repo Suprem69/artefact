@@ -90,21 +90,20 @@ def update_targets():
     return False
 
 def pos(x_new, y_new, alpha_new):
-    global x, y, alpha
+        global x, y, alpha
+        # Logique de fusion: Caméra vs Odométrie
+        res = cam.detect_position()
+        if res[0] in LANDMARKS:
+                x = res[1]
+                y = res[2]
+                alpha = res[3]
+        else:
+                x = x_new
+                y = y_new
+                alpha = alpha_new
 
-    # Logique de fusion: Caméra vs Odométrie
-    res = cam.detect_position()
-    if res[0] in LANDMARKS:
-        x = res[1]
-        y = res[2]
-        alpha = res[3]
-    else:
-        x = x_new
-        y = y_new
-        alpha = alpha_new
-
-    # Envoi à l'API centrale
-    send_post(f"{API_URL}/pos?x={int(x)}&y={int(y)}&angle={int(math.degrees(alpha))}")
+        # Envoi à l'API centrale
+        send_post(f"{API_URL}/pos?x={int(x)}&y={int(y)}&angle={int(math.degrees(alpha))}")
 
 def turn_to_angle(target_angle):
     """ Tourne vers un angle absolu (radians) """
