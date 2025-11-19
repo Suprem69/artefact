@@ -203,7 +203,7 @@ class get_camera:
 
 
                         if marker_id==1:
-                            self.x = D_cm * math.sin(theta_rad)
+                            self.x = - D_cm * math.sin(theta_rad)
                             self.y = 150 - D_cm * math.cos(theta_rad)
                             self.alpha = (math.pi / 2) - math.radians(horiz_avg)
                             self.x_buffer.append(self.x)
@@ -212,7 +212,7 @@ class get_camera:
                         if marker_id==2:
                             self.x = 150 - D_cm * math.cos(theta_rad)
                             self.y = D_cm * math.sin(theta_rad)
-                            self.alpha = math.radians(horiz_avg)
+                            self.alpha = - math.radians(horiz_avg)
                             self.x_buffer.append(self.x)
                             self.y_buffer.append(self.y)                            
 
@@ -261,15 +261,6 @@ class get_camera:
                             current_sector = None
                             self.current_sector = None
 
-                    print("id =", marker_id)
-                    print("x =", self.x)
-                    print("y =", self.y)
-                    print("alpha =", self.alpha)
-                    print("current_sector =", self.current_sector)
-                    # If we've detected a primary arena marker (1,2,3),
-                    # return immediately with the computed pose/sector.
-                    if marker_id in (1, 2, 3):
-                        return (int(marker_id), self.x, self.y, self.alpha, self.current_sector)
         return(marker_id,self.x,self.y,self.alpha,self.current_sector) # id=-1 si aucune balise détectée
 
 
