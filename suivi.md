@@ -89,7 +89,13 @@ Notez en particulier:
 
 ### Architecture évaluation intermédiaire
 
-**À compléter le moment venu**
+Cerveau Central Multi-tâches : Un script Python unique (CodeServeurV1.6.py) exécute en parallèle un serveur Web (pour l'interface de contrôle) et des threads d'arrière-plan qui gèrent l'automatisation et le calcul de position en temps réel sans bloquer le système.
+
+Le code principal importe les classes de fonctions des moteurs et de la caméra au début du code.
+
+Sécurité par Aiguillage : Une variable d'état (current_mode) verrouille le contrôle : en mode "Manuel", le serveur transmet tes ordres directement aux moteurs, alors qu'en mode "Auto", il bloque toute intervention humaine pour laisser l'algorithme de stratégie (code_auto) piloter seul.
+
+Navigation Hybride : Le robot se déplace principalement à l'aveugle (odométrie calculée) mais utilise le module de vision (position_class.py) pour se recaler de manière absolue dès qu'il repère une balise ArUco, assurant ainsi qu'il ne se perd pas sur la piste.
 
 ### Architecture évaluation finale
 
