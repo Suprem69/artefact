@@ -320,7 +320,6 @@ def code_auto():
     
     # Au début, on ne demande PAS la liste car on ne sait pas quel drapeau il faut capturer
     # Mais on essaye quand même au cas où.
-    #update_targets()
     
     path = ["A", "B", "C", "D"]
     
@@ -339,6 +338,8 @@ def code_auto():
     # On continue vers la phase 2 au cas où.
 
     # --- PHASE 2 : EXTÉRIEUR ---
+    # demande l'id de la balise à aller chercher
+    update_targets()
     print("[Auto] Phase 2: Recherche Extérieur")
     for p in path: 
         if check_point_outer(p):
