@@ -270,9 +270,6 @@ class get_camera:
                     # return immediately with the computed pose/sector.
                     if marker_id in (1, 2, 3):
                         return (int(marker_id), self.x, self.y, self.alpha, self.current_sector)
-                print("fin boucle for corners")
-            print("fin boucle if ids is not non")
-        print("fin boucle for _ slidding")
         return(marker_id,self.x,self.y,self.alpha,self.current_sector) # id=-1 si aucune balise détectée
 
 
