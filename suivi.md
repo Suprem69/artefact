@@ -208,11 +208,15 @@ leurs avantages et inconvénients et les raisons de vos choix techniques (simpli
 #### Expertises
 
 - Dr X. Pert
-- Mickaeël Bouhier
+- Mickaël Bouhier
+- Louis Jachiet 
 
 #### Bibliographie
 
 - http://foo.com: tuto sur l'utilisation de _Inkscape_
+- Tutos youtube sur l'utilisation de Inkscape
+- https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Methods pour l'utilisation des méthodes de requêtes
+- Tuto Graven youtube sur le codage d'un premier site web en html/css
 
 #### Remarques & Fonctionnement
 
