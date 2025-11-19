@@ -190,7 +190,6 @@ def goto(a, b):
     
     # 2. Avance
     nb_ticks = robot_motors._ticks_par_distance(d/100.0) # d en cm
-    print("[GOTO] nb_ticks =",nb_ticks)
     rel = robot_motors._reset_encoders()
     print("[GOTO] appel de avancer()")
     robot_motors.avancer(20)
