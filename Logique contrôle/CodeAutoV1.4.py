@@ -325,7 +325,6 @@ def code_auto():
     print(f"xdébut={x} ydébut={y} alphadébut={alpha}")
     
     # Au début, on ne demande PAS la liste car on ne sait pas quel drapeau il faut capturer
-    # Mais on essaye quand même au cas où.
     
     path = ["A", "B", "C", "D"]
     
