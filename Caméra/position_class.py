@@ -79,6 +79,31 @@ class get_camera:
 
     def estimate_distance_cm(self,focal_px: float, rscm: float, pspx: float) -> float:
         return (rscm * focal_px) / pspx
+    
+
+    def distance_to_balise_id(self,id):
+        corners_list, ids, _ = cv2.aruco.detectMarkers(self.last_frame, self.arucoDict, parameters=self.arucoParams)
+
+        if ids is not None:
+            print("detectee")
+            cv2.aruco.drawDetectedMarkers(self.last_frame, corners_list, ids)
+
+            for corners, marker_id in zip(corners_list, ids.flatten()):
+                if id == marker_id:
+                    print("marker_id =",marker_id)
+                    corners = corners.reshape((4, 2)).astype(np.float32)
+                    cX, cY = corners.mean(axis=0).astype(int)
+
+                    cv2.putText(self.last_frame, f"ID {marker_id}", (cX + 8, cY - 8),
+                                cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2)
+
+                    W_cm = self.get_marker_size(marker_id)
+                    W_px = self.edge_length_px(corners)
+                    D_cm = self.estimate_distance_cm(self.FOCAL_PX, W_cm, W_px)
+                return D_cm
+        return 0
+
+
 
     def view_angle_deg(self,corners4x2: np.ndarray, frame_width: float, focal_px: float) -> float:
 
