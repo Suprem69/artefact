@@ -278,7 +278,7 @@ def check_point_inner(point_name):
     distance, seen_id = cam.distance_and_id_balise_inner()
     if distance >= 0:
         print(f"[CHECKPPOINT inner] Cible inner {seen_id} vue à {distance} cm !")
-        deplacer(distance - 20)
+        deplacer((distance - 20)/100)
         capture_drapeau(seen_id, point_name, 1)
         return True
     return False # Rien trouvé dans ce secteur
@@ -304,7 +304,7 @@ def check_point_outer(point_name):
     distance, seen_id = cam.distance_to_balise_id(current_targets[0])
     if distance >= 0:
         print(f"[CHECKPPOINT outer] Cible inner {seen_id} vue à {distance} cm !")
-        deplacer(distance - 20)
+        deplacer((distance - 20)/100)
         capture_drapeau(seen_id, point_name, 0)
         return True
     return False # Rien trouvé dans ce secteur
