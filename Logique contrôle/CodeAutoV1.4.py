@@ -288,6 +288,7 @@ def check_point(point_name, looking_inner):
                 # Si c'est le drapeau qu'on cherche (le premier de la liste)
                 if seen_id == current_targets[0]:
                     print(f"[Auto] Cible {seen_id} vue !")
+                    
                     capture_drapeau(seen_id, point_name, val_inner)
                     return True # Trouvé !
         except: pass
