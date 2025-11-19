@@ -278,7 +278,7 @@ def check_point_inner(point_name):
     turn_to_angle(angle_target)
 
     # Calculer la distance à la balise
-    distance, seen_id = cam.distance_to_balise_inner()
+    distance, seen_id = cam.distance_and_id_balise_inner()
     if distance >= 0:
         print(f"[Auto] Cible inner {seen_id} vue à {distance} cm !")
         deplacer(distance - 20)
