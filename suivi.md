@@ -36,10 +36,10 @@ Le responsable de tâche doit s'assurer que les dates sont respectées. Il n'est
 | -------               | ------------- | ----       | ----         | ----       | ----         | ---        | ---          |
 | Conception robot      | Groupe        | 30/09       | 26/09        | 24/10      | 30/09         | 12/11        | N/A          |
 | Config. Rasberry      | Mas           | 30/09       | 30/09        | 24/10      | 14/10         | 12/11        | N/A          |
-| Contrôle déplacements | Coulet        | 14/10       | 14/10        | 12/11      | 12/11        | 18/11       | Date         |
-| Logique ctrl et suivi | Chmarkh       | 14/10       | 14/10        | 12/11      | Date         | 12/11       | Date         |
+| Contrôle déplacements | Coulet        | 14/10       | 14/10        | 12/11      | 12/11         | 18/11       | Date         |
+| Logique ctrl et suivi | Chmarkh       | 14/10       | 14/10        | 12/11      | 12/11         | 12/11       | Date         |
 | Interface. Web ctrl   | Al Moubarik   | 14/10       | 14/10        | 12/11      | 12/11         | 18/11       | Date         |
-| Détection balises     | Cornière      | 14/10      | 14/10         | 24/10      | Date         | 12/11       | Date         |
+| Détection balises     | Cornière      | 14/10      | 14/10         | 24/10      | 24/10         | 12/11       | Date         |
 
 **Attention**:
 Pour la conception du robot, vous devrez:
@@ -208,6 +208,7 @@ leurs avantages et inconvénients et les raisons de vos choix techniques (simpli
 #### Expertises
 
 - Dr X. Pert
+- Mickaeël Bouhier
 
 #### Bibliographie
 
@@ -283,7 +284,7 @@ leurs avantages et inconvénients et les raisons de vos choix techniques (simpli
 *Pour le suivi de vos séances, notez ce qui a été fait pendant la séance, et ce qui doit être préparé pour avant la prochaine séance.
 La forme est libre, conservez juste le titre des séances (_TH X-Y_).*
 
-### TH 1-2
+### TH 1-2 (Séance 1)
 
 #### Pendant la séance
 
@@ -298,7 +299,7 @@ La forme est libre, conservez juste le titre des séances (_TH X-Y_).*
 
 #### À prévoir pour la prochaine séance
 
-### TH 3-4
+### TH 3-4 (Séance 2)
 
 #### Pendant la séance
 
@@ -311,7 +312,7 @@ La forme est libre, conservez juste le titre des séances (_TH X-Y_).*
 
 #### À prévoir pour la prochaine séance
 
-### TH 5-6
+### TH 5-6 (Séance 3)
 
 #### Pendant la séance
 
@@ -325,7 +326,7 @@ La forme est libre, conservez juste le titre des séances (_TH X-Y_).*
 #### À prévoir pour la prochaine séance
 
 
-### TH 7-8
+### TH 7-8 (Séance 4)
 
 #### Pendant la séance
 
@@ -343,24 +344,49 @@ La forme est libre, conservez juste le titre des séances (_TH X-Y_).*
 -*-Pendant la semaine : réunion au Fablab avec les membres du groupe pour définir le thème et le design du robot final. 
 Découpe et montage réalisés en carton, confirmant la structure retenue.
 Etude de la hauteur de positionnement de la caméra compte tenu des paramètres des balises et marqueurs et de leurs prototypes trouvés au Fablab.
--*-Individuellement : Ecriture des codes et tests pour les rôles de [Contrôle et suivi] et [Interface Web].
+-*-Individuellement : Ecriture de codes et tests pour les rôles de [Contrôle et suivi] et [Interface Web].
 
 
-### TH 9-10
+### TH 9-10 (Séance 5)
 
 #### Pendant la séance
 
--*- Présents : 
+-*- Présents : Tous
 -*- Tâches : 
 - Découverte du logiciel Inkscape
 - Conception des plans SVG (de chaque pièce individuellement puis montage du plan final)
-- 
 
 
 #### À prévoir pour la prochaine séance
 
 
+### TH 10-11 (Séance 6)
+
+#### Pendant la séance
+
+-*- Présents : Tous
+-*- Tâches : 
+- Découpe du robot
+- Montage des premières pièces et collage
+- Aléas d'imprécisions au découpage
+- Premiers tests de fonctionnement des moteurs
+
+#### À prévoir pour la prochaine séance
+
+### TH 12-13 (Séance 7-8)
+
+#### Pendant la séance
+
+-*- Présents : Tous
+-*- Tâches : 
+- Mise en commun du travail individuel de chacun. 
+- Implémentation des codes de chacun dans la rasberry
+- Tests Caméra : opérationnelle
+- Tests interface web : fonctionnelle
+- Tests serveur web : Mode manuel fonctionnel.
+- Reflexion sur la stratégie du mode automatique compte tenu des exigences de l'évaluation intermédiaire : 
+- Écriture des codes de suivi automatique.
+
+#### À prévoir pour la prochaine séance
 
 
-
-**A compléter ...*
