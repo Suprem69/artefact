@@ -21,7 +21,7 @@ Points = { "A": (60, 110), "B": (110, 60), "C": (110, -60), "D": (60, -110) }
 LANDMARKS = { 2: (150, 0), 1: (0, 150), 3: (0, -150) }
 
 # Position globale estimée
-x = 160
+x = 200
 y = 0
 alpha = math.pi
 
