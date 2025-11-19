@@ -108,10 +108,10 @@ def turn_to_angle(target_angle):
     rel = robot_motors._reset_encoders()
 
     if theta > 0:
-        robot_motors.tourner_gauche(20)
+        robot_motors.tourner_gauche(DEFAULT_MOTOR_SPEED_TURN)
         d_angle = 0.48
     else:
-        robot_motors.tourner_droite(20)
+        robot_motors.tourner_droite(DEFAULT_MOTOR_SPEED_TURN)
         d_angle = -0.48
 
     c_t = 0
@@ -198,7 +198,7 @@ def deplacer(distance, vitesse):
         
         rel = robot_motors._reset_encoders()
         print("[GOTO] appel de avancer()")
-        robot_motors.avancer(20)
+        robot_motors.avancer(DEFAULT_MOTOR_SPEED_MOVE)
 
         dx = math.cos(alpha) * 5.2
         dy =  math.sin(alpha) * 5.2
@@ -245,7 +245,7 @@ def reperage():
             print(f"[REPERAGE] Recalé sur balise {mid}")
 #            envoyer_requette(cx, cy, calpha) # Mise à jour officielle
             break
-        robot_motors.tourner_gauche(20)
+        robot_motors.tourner_gauche(DEFAULT_MOTOR_SPEED_TURN)
 
     robot_motors.stop()
     x = cx
@@ -260,7 +260,7 @@ def capture_drapeau(id_balise, zone, val):
 
     if robot_motors:
         # Danse 360° (Exigence)
-        robot_motors.danser(20)
+        robot_motors.danser(DEFAULT_MOTOR_SPEED_TURN)
 
 # ==============================================================================
 # 4. SÉQUENCE AUTONOME SIMPLIFIÉE
@@ -287,7 +287,7 @@ def check_point_inner(point_name):
     distance, seen_id = cam.distance_and_id_balise_inner()
     if distance >= 0:
         print(f"[CHECKPPOINT inner] Cible inner {seen_id} vue à {distance} cm !")
-        deplacer((distance - 20)/100)
+        deplacer((distance - 20)/100,DEFAULT_MOTOR_SPEED_MOVE)
         capture_drapeau(seen_id, point_name, 1)
         return True
     return False # Rien trouvé dans ce secteur
@@ -313,7 +313,7 @@ def check_point_outer(point_name):
     distance, seen_id = cam.distance_to_balise_id(current_targets[0])
     if distance >= 0:
         print(f"[CHECKPPOINT outer] Cible inner {seen_id} vue à {distance} cm !")
-        deplacer((distance - 20)/100)
+        deplacer((distance - 20)/100, DEFAULT_MOTOR_SPEED_MOVE)
         capture_drapeau(seen_id, point_name, 0)
         return True
     return False # Rien trouvé dans ce secteur
