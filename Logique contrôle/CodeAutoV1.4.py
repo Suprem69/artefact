@@ -229,7 +229,7 @@ def reperage():
     print("[Auto] Recalage...")
     if not robot_motors: return
 
-    robot_motors.tourner_gauche(15)
+    robot_motors.tourner_gauche(20)
     start = time.time()
     found = False
 
