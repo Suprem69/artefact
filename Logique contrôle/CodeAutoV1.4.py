@@ -69,12 +69,17 @@ DEFAULT_MOTOR_SPEED_TURN = 20
 # 2. FONCTIONS DE NAVIGATION
 # ==============================================================================
 
+# send_post() fonctionne bien mais le serveur n'est pas encore ouvert
 def send_post(url):
     try:
         # Timeout court pour ne pas bloquer le robot
         requests.post(url, timeout=0.2)
     except Exception as e:
         print(f"Erreur requête: {e}")
+
+# envoyer_requette() fonctionne bien
+def envoyer_requette(x_new, y_new, alpha_new):
+    send_post(f"http://proj103.r2.enst.fr/api/pos?x={x_new}&y={y_new}&angle={alpha_new}")
 
 def update_targets():
     """ Récupère la liste des drapeaux à trouver """
@@ -89,9 +94,8 @@ def update_targets():
         print(f"Erreur API List: {e}")
     return False
 
-def envoyer_requette(x_new, y_new, alpha_new):
-    send_post(f"http://proj103.r2.enst.fr/api/pos?x={x_new}&y={y_new}&angle={alpha_new}")
 
+# turn_to_angle() fonctionne bien
 def turn_to_angle(target_angle):
     """ Tourne vers un angle absolu (radians) """
     global x, y, alpha
@@ -150,6 +154,7 @@ def deplacer(distance, vitesse):
             c_t += 0.05
 
 
+# goto fonctionne bien
 def goto(a, b):
     global x, y, alpha
     
@@ -208,39 +213,6 @@ def goto(a, b):
     if d>15:
         goto(a,b)
 
-def thread_manual_odometry():
-    """
-    Met à jour x, y, alpha en temps réel quand on pilote en manuel.
-    """
-    global x, y, alpha
-
-    dt = 0.1 # 10 Hz
-
-    while True:
-        time.sleep(dt)
-
-        # On ne fait ça qu'en mode manuel et si on bouge
-        if current_mode == "manuel" and current_manual_action != "stop":
-
-            dist_step = CM_PER_SECOND * dt
-            angle_step = math.radians(DEG_PER_SECOND * dt)
-
-            if current_manual_action == "avancer":
-                x += math.cos(alpha) * dist_step
-                y += math.sin(alpha) * dist_step
-
-            elif current_manual_action == "reculer":
-                x -= math.cos(alpha) * dist_step
-                y -= math.sin(alpha) * dist_step
-
-            elif current_manual_action == "gauche":
-                alpha += angle_step
-
-            elif current_manual_action == "droite":
-                alpha -= angle_step
-
-            # Normalisation angle (-pi à pi)
-            alpha = (alpha + math.pi) % (2 * math.pi) - math.pi
 
 # ==============================================================================
 # 3. REPÉRAGE & CAPTURE
