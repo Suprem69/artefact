@@ -15,7 +15,7 @@ SERVER_PORT = 8000
 API_URL = "http://proj103.r2.enst.fr/api"
 
 # Tes points de passage
-Points = { "A": (40, 90), "B": (90, 30), "C": (90, -30), "D": (30, -90) }
+Points = { "A": (35, 80), "B": (80, 35), "C": (80, -35), "D": (35, -80) }
 
 # Balises (pour recalage éventuel)
 LANDMARKS = { 2: (150, 0), 1: (0, 150), 3: (0, -150) }
