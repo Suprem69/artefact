@@ -145,7 +145,7 @@ def deplacer(distance, vitesse):
 
         while True:
             if c_t >= 1:
-                pos(x + dx*100, y + dy*100, alpha)
+                envoyer_requette(x + dx*100, y + dy*100, alpha)
                 c_t = 0
             gauche, droite = robot_motors._get_relative_ticks(rel)
             if abs(gauche) >= abs(nb_ticks) or abs(droite) >= abs(nb_ticks):
@@ -234,7 +234,7 @@ def reperage():
                 if mid in LANDMARKS:
                     robot_motors.stop()
                     print(f"[Auto] Recalé sur balise {mid}")
-                    pos(cx, cy, calpha) # Mise à jour officielle
+                    envoyer_requette(cx, cy, calpha) # Mise à jour officielle
                     found = True
                     break
             except: pass
