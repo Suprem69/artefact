@@ -144,6 +144,8 @@ class get_camera:
         # normalize to [-180, 180)
         corrected = ((corrected + 180.0) % 360.0) - 180.0
         return corrected
+        
+
 
     def detect_position(self):
         marker_id = -1
@@ -163,10 +165,6 @@ class get_camera:
                 for corners, marker_id in zip(corners_list, ids.flatten()):
                     print("marker_id =",marker_id)
                     corners = corners.reshape((4, 2)).astype(np.float32)
-                    cX, cY = corners.mean(axis=0).astype(int)
-
-                    cv2.putText(self.last_frame, f"ID {marker_id}", (cX + 8, cY - 8),
-                                cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2)
 
                     W_cm = self.get_marker_size(marker_id)
                     W_px = self.edge_length_px(corners)
