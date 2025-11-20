@@ -21,11 +21,10 @@ Points = { "A": (40, 90), "B": (90, 40), "C": (90, -40), "D": (40, -90) }
 LANDMARKS = { 2: (150, 0), 1: (0, 150), 3: (0, -150) }
 
 # Position globale estimée
-x = 200
+x = 190
 y = 40
 alpha = math.pi
 
-positions = []
 
 # État du mode (Sécurité)
 current_mode = "manuel" # 'manuel' ou 'auto'
@@ -81,10 +80,8 @@ def send_post(url):
 
 # envoyer_requette() fonctionne bien
 def envoyer_requette(x_new, y_new):
-    global positions
     print(f"j'envoie requette : http://proj103.r2.enst.fr/api/pos?x={x_new}&y={y_new}")
-    positions.append((x_new,y_new))
-#    send_post(f"http://proj103.r2.enst.fr/api/pos?x={x_new}&y={y_new}")
+    send_post(f"http://proj103.r2.enst.fr/api/pos?x={x_new}&y={y_new}")
 
 def update_targets():
     """ Récupère la liste des drapeaux à trouver """
@@ -161,10 +158,6 @@ def deplacer(distance, vitesse):
             break
         time.sleep(0.05)
         c_t += 0.05
-#    x = x + distance * math.cos(alpha)
-#    y = y + distance * math.sin(alpha)
-#    print(f"[DEPLACER] fin deplacement, x={x} y={y}")
-#    envoyer_requette(x,y)
     robot_motors.stop()
 
     
@@ -231,8 +224,7 @@ def goto(a, b):
     print(f"je pense etre arrivé à {x} , {y} ")
 
     robot_motors.stop()
-#    if d>15:
-#        goto(a,b)
+
 
 
 # ==============================================================================
@@ -438,7 +430,6 @@ def code_auto():
             print("[Auto] Premier drapeau fait. Demande du suivant...")
             time.sleep(1) # Petite pause
             update_targets()
-            print("prochaine cible = ", current_targets[0])
             secteur = p
             break 
     
@@ -460,7 +451,6 @@ def code_auto():
                 update_targets(); break
                 
         print("[Auto] Fin Séquence.")
-        print(positions)
 
 def thread_auto_loop():
     """ Thread qui lance le code auto QUAND on passe en mode 'auto' """
