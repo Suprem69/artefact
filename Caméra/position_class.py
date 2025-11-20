@@ -219,9 +219,6 @@ class get_camera:
                     else:
                         horiz_avg = 0.0
                     print(f"balise {marker_id} detectee, horiz_avg={horiz_avg}")
-                    if abs(horiz_avg) > 30:
-                        return -1,-1
-
                 return D_cm, marker_id
 
         return -1, -1
