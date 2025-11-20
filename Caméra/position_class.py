@@ -110,6 +110,7 @@ class get_camera:
         # Ensure we work on a fresh frame
         self.nettoyer_flush()
         self.grab()
+        h, w = self.last_frame.shape[:2]
         corners_list, ids, _ = cv2.aruco.detectMarkers(self.last_frame, self.arucoDict, parameters=self.arucoParams)
         if ids is None:
             return -1, -1
@@ -128,6 +129,30 @@ class get_camera:
                 W_px = self.edge_length_px(corners)
                 D_cm = self.estimate_distance_cm(self.FOCAL_PX, W_cm, W_px)
                 print("distance to balise inner =", D_cm)
+
+
+                camera_matrix = np.array([[self.FOCAL_PX, 0.0, w / 2.0],
+                                        [0.0, self.FOCAL_PX, h / 2.0],
+                                        [0.0, 0.0, 1.0]], dtype=np.float64)
+                dist_coeffs = np.zeros((5, 1))
+
+                # estimatePoseSingleMarkers accepts a list/array of corners and a marker length
+                rvecs, tvecs, _ = cv2.aruco.estimatePoseSingleMarkers(np.array([corners]), W_cm, camera_matrix, dist_coeffs)
+                if rvecs is not None and len(rvecs) > 0:
+                    rvec = rvecs[0][0]
+                    # rotation matrix from Rodrigues
+
+                    horiz_deg = self.horizontal_inclination_from_rvec(rvec)
+                    print("horiz_deg =",horiz_deg)
+                    # append to sliding buffer and compute average for horiz_deg
+                    self.horiz_buffer.append(horiz_deg)
+                    if len(self.horiz_buffer) > 0:
+                        horiz_avg = sum(self.horiz_buffer) / len(self.horiz_buffer)
+                    else:
+                        horiz_avg = 0.0
+                    if abs(horiz_avg) > 45:
+                        return -1,-1
+
                 return D_cm, marker_id
 
         return -1, -1
@@ -148,6 +173,7 @@ class get_camera:
         # Ensure we work on a fresh frame
         self.nettoyer_flush()
         self.grab()
+        h, w = self.last_frame.shape[:2]
         corners_list, ids, _ = cv2.aruco.detectMarkers(self.last_frame, self.arucoDict, parameters=self.arucoParams)
         if ids is None:
             return -1, -1
@@ -166,6 +192,30 @@ class get_camera:
                 W_px = self.edge_length_px(corners)
                 D_cm = self.estimate_distance_cm(self.FOCAL_PX, W_cm, W_px)
                 print("distance to balise outer =", D_cm)
+
+
+                camera_matrix = np.array([[self.FOCAL_PX, 0.0, w / 2.0],
+                                        [0.0, self.FOCAL_PX, h / 2.0],
+                                        [0.0, 0.0, 1.0]], dtype=np.float64)
+                dist_coeffs = np.zeros((5, 1))
+
+                # estimatePoseSingleMarkers accepts a list/array of corners and a marker length
+                rvecs, tvecs, _ = cv2.aruco.estimatePoseSingleMarkers(np.array([corners]), W_cm, camera_matrix, dist_coeffs)
+                if rvecs is not None and len(rvecs) > 0:
+                    rvec = rvecs[0][0]
+                    # rotation matrix from Rodrigues
+
+                    horiz_deg = self.horizontal_inclination_from_rvec(rvec)
+                    print("horiz_deg =",horiz_deg)
+                    # append to sliding buffer and compute average for horiz_deg
+                    self.horiz_buffer.append(horiz_deg)
+                    if len(self.horiz_buffer) > 0:
+                        horiz_avg = sum(self.horiz_buffer) / len(self.horiz_buffer)
+                    else:
+                        horiz_avg = 0.0
+                    if abs(horiz_avg) > 45:
+                        return -1,-1
+
                 return D_cm, marker_id
 
         return -1, -1
