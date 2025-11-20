@@ -152,8 +152,9 @@ class get_camera:
                         horiz_avg = 0.0
                     print(f"balise {marker_id} detectee, horiz_avg={horiz_avg}")
                     if abs(horiz_avg) > 30:
+                        print(f"innner balise {marker_id} vue avec horiz trop grand ")
                         return -1,-1
-
+                print(f"D_cm={D_cm}")
                 return D_cm, marker_id
 
         return -1, -1
@@ -295,7 +296,7 @@ class get_camera:
                         angle_deg_avg = 0.0
                     print("angle_deg_avg =", angle_deg_avg)
 
-                    if abs(angle_deg_avg) <= 1 and marker_id in {1,2,3}:
+                    if abs(angle_deg_avg) <= 1 and marker_id in (1,2,3):
                         print("angle de vue supérieur à 1 en valeur abs")
                         marker_id = -1
 
