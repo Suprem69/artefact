@@ -399,14 +399,15 @@ def code_auto():
     print(f"xdébut={x} ydébut={y} alphadébut={alpha}")
     
     # Au début, on ne demande PAS la liste car on ne sait pas quel drapeau il faut capturer
-    # Mais on essaye quand même au cas où.
     
-    path = ["A", "B", "C", "D"]
+    
+    path1 = ["A", "B", "C", "D"]
+    path2 = ["D", "C", "B", "A"]
     
     # --- PHASE 1 : INTÉRIEUR (Premier Drapeau) ---
     # On cherche n'importe quel drapeau valide vers l'intérieur
     print("[Auto] Phase 1: Recherche Intérieur (Initiative)")
-    for p in path:
+    for p in path1:
         print(f"[Auto] lance check_point_inner({p})")
         drapeau = check_point_inner(p)
         print("drapeau =", drapeau)
@@ -415,6 +416,7 @@ def code_auto():
             print("[Auto] Premier drapeau fait. Demande du suivant...")
             time.sleep(1) # Petite pause
             update_targets() 
+            secteur = p
             break 
     
     # Si on n'a rien trouvé au premier tour, on arrête ou on continue ?
@@ -423,11 +425,18 @@ def code_auto():
     # --- PHASE 2 : EXTÉRIEUR ---
     # demande l'id de la balise à aller chercher
     print("[Auto] Phase 2: Recherche Extérieur")
-    for p in path:
-        if check_point_outer(p):
-            update_targets(); break
-            
-    print("[Auto] Fin Séquence.")
+    if secteur in ("A", "B"):
+        for p in path1:
+            if check_point_outer(p):
+                update_targets(); break
+                
+        print("[Auto] Fin Séquence.")
+    else :
+        for p in path2:
+            if check_point_outer(p):
+                update_targets(); break
+                
+        print("[Auto] Fin Séquence.")
 
 def thread_auto_loop():
     """ Thread qui lance le code auto QUAND on passe en mode 'auto' """
