@@ -150,7 +150,8 @@ class get_camera:
                         horiz_avg = sum(self.horiz_buffer) / len(self.horiz_buffer)
                     else:
                         horiz_avg = 0.0
-                    if abs(horiz_avg) > 45:
+                    print(f"balise {marker_id} detectee, horiz_avg={horiz_avg}")
+                    if abs(horiz_avg) > 30:
                         return -1,-1
 
                 return D_cm, marker_id
@@ -213,7 +214,8 @@ class get_camera:
                         horiz_avg = sum(self.horiz_buffer) / len(self.horiz_buffer)
                     else:
                         horiz_avg = 0.0
-                    if abs(horiz_avg) > 45:
+                    print(f"balise {marker_id} detectee, horiz_avg={horiz_avg}")
+                    if abs(horiz_avg) > 30:
                         return -1,-1
 
                 return D_cm, marker_id
