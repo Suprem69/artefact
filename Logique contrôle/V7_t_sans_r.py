@@ -437,7 +437,8 @@ def code_auto():
             # UNE FOIS CAPTURÉ, ON DEMANDE LA LISTE POUR LA SUITE
             print("[Auto] Premier drapeau fait. Demande du suivant...")
             time.sleep(1) # Petite pause
-            update_targets() 
+            update_targets()
+            print("prochaine cible = ", current_targets[0])
             secteur = p
             break 
     
