@@ -25,6 +25,8 @@ x = 200
 y = 40
 alpha = math.pi
 
+positions = []
+
 # État du mode (Sécurité)
 current_mode = "manuel" # 'manuel' ou 'auto'
 current_targets = []    # Liste des drapeaux à trouver
@@ -78,8 +80,11 @@ def send_post(url):
         print(f"Erreur requête: {e}")
 
 # envoyer_requette() fonctionne bien
-def envoyer_requette(x_new, y_new, alpha_new):
-    send_post(f"http://proj103.r2.enst.fr/api/pos?x={x_new}&y={y_new}&angle={alpha_new}")
+def envoyer_requette(x_new, y_new):
+    global positions
+    print(f"j'envoie requette : http://proj103.r2.enst.fr/api/pos?x={x_new}&y={y_new}")
+    positions.append((x_new,y_new))
+#    send_post(f"http://proj103.r2.enst.fr/api/pos?x={x_new}&y={y_new}")
 
 def update_targets():
     """ Récupère la liste des drapeaux à trouver """
@@ -109,16 +114,13 @@ def turn_to_angle(target_angle):
 
     if theta > 0:
         robot_motors.tourner_gauche(DEFAULT_MOTOR_SPEED_TURN)
-        d_angle = 0.48
     else:
         robot_motors.tourner_droite(DEFAULT_MOTOR_SPEED_TURN)
-        d_angle = -0.48
 
     c_t = 0
     while True:
         if c_t >= 1:
-            envoyer_requette(x, y, alpha + d_angle)
-            alpha = alpha + d_angle
+            envoyer_requette(x, y)
             c_t = 0
 
         gauche, droite = robot_motors._get_relative_ticks(rel)
@@ -127,7 +129,7 @@ def turn_to_angle(target_angle):
         time.sleep(0.05)
         c_t += 0.05
     alpha = target_angle
-    envoyer_requette(x, y, alpha)
+    envoyer_requette(x, y)
     robot_motors.stop()
 
 def deplacer(distance, vitesse):
@@ -150,17 +152,19 @@ def deplacer(distance, vitesse):
 
     while True:
         if c_t >= 1:
-            envoyer_requette(x + dx*100, y + dy*100, alpha)
+            x = x + dx
+            y = y + dy
+            envoyer_requette(x, y)
             c_t = 0
         gauche, droite = robot_motors._get_relative_ticks(rel)
         if abs(gauche) >= abs(nb_ticks) or abs(droite) >= abs(nb_ticks):
             break
         time.sleep(0.05)
         c_t += 0.05
-    x = x + distance * math.cos(alpha)
-    y = y + distance * math.sin(alpha)
-    print(f"[DEPLACER] fin deplacement, x={x} y={y}")
-    envoyer_requette(x,y,alpha)
+#    x = x + distance * math.cos(alpha)
+#    y = y + distance * math.sin(alpha)
+#    print(f"[DEPLACER] fin deplacement, x={x} y={y}")
+#    envoyer_requette(x,y)
     robot_motors.stop()
 
     
@@ -212,9 +216,10 @@ def goto(a, b):
 
         while True:
             if c_t >= 1:
-                envoyer_requette(x + dx*100, y + dy*100, alpha)
+                x = x + dx
+                y = y + dy
+                envoyer_requette(x, y)
                 c_t = 0
-            envoyer_requette(x,y,alpha)
             gauche, droite = robot_motors._get_relative_ticks(rel)
             if abs(gauche) >= abs(nb_ticks) or abs(droite) >= abs(nb_ticks):
                 break
@@ -222,7 +227,7 @@ def goto(a, b):
             c_t += 0.05
     x = a
     y = b
-    envoyer_requette(x,y,alpha)
+    envoyer_requette(x,y)
     print(f"je pense etre arrivé à {x} , {y} ")
 
     robot_motors.stop()
@@ -247,7 +252,7 @@ def reperage1():
         if mid == 1:
             print(f"[REPERAGE1] Recalé sur balise {mid}")
             print(f"[REPERAGE1] x={cx} y={cy} alpha={calpha}")
-            envoyer_requette(cx, cy, calpha) # Mise à jour officielle
+            envoyer_requette(cx, cy) # Mise à jour officielle
             break
         robot_motors.tourner_droite(DEFAULT_MOTOR_SPEED_TURN)
 
@@ -270,7 +275,7 @@ def reperage2():
         if mid == 2:
             print(f"[REPERAGE2] Recalé sur balise {mid}")
             print(f"[REPERAGE2] x={cx} y={cy} alpha={calpha}")
-            envoyer_requette(cx, cy, calpha) # Mise à jour officielle
+            envoyer_requette(cx, cy) # Mise à jour officielle
             break
         robot_motors.tourner_gauche(DEFAULT_MOTOR_SPEED_TURN)
 
@@ -294,7 +299,7 @@ def reperage3():
         if mid == 3:
             print(f"[REPERAGE2] Recalé sur balise {mid}")
             print(f"[REPERAGE2] x={cx} y={cy} alpha={calpha}")
-            envoyer_requette(cx, cy, calpha) # Mise à jour officielle
+            envoyer_requette(cx, cy) # Mise à jour officielle
             break
         robot_motors.tourner_gauche(DEFAULT_MOTOR_SPEED_TURN)
 
@@ -350,6 +355,7 @@ def check_point_inner(point_name):
         print(f"[CHECKPPOINT inner] Cible inner {seen_id} vue à {distance} cm !")
         deplacer(distance - 25, DEFAULT_MOTOR_SPEED_MOVE)
         capture_drapeau(seen_id, point_name, 1)
+        deplacer(- (distance - 25), DEFAULT_MOTOR_SPEED_MOVE)
         return True
     return False # Rien trouvé dans ce secteur
 
@@ -376,6 +382,7 @@ def check_point_outer(point_name):
         print(f"[CHECKPPOINT outer] Cible inner {seen_id} vue à {distance} cm !")
         deplacer(distance - 25, DEFAULT_MOTOR_SPEED_MOVE)
         capture_drapeau(seen_id, point_name, 0)
+        deplacer(-(distance - 25), DEFAULT_MOTOR_SPEED_MOVE)
         return True
     
     
@@ -389,6 +396,7 @@ def check_point_outer(point_name):
         print(f"[CHECKPPOINT outer] Cible inner {seen_id} vue à {distance} cm !")
         deplacer(distance - 25, DEFAULT_MOTOR_SPEED_MOVE)
         capture_drapeau(seen_id, point_name, 0)
+        deplacer(-(distance - 25), DEFAULT_MOTOR_SPEED_MOVE)
         return True
     
         # Regarder un peu à droite de l'extérieur pour les drapeaux Extérieurs
@@ -401,6 +409,7 @@ def check_point_outer(point_name):
         print(f"[CHECKPPOINT outer] Cible inner {seen_id} vue à {distance} cm !")
         deplacer(distance - 25, DEFAULT_MOTOR_SPEED_MOVE)
         capture_drapeau(seen_id, point_name, 0)
+        deplacer(-(distance - 25), DEFAULT_MOTOR_SPEED_MOVE)
         return True
     
     return False # Rien trouvé dans ce secteur
@@ -450,6 +459,7 @@ def code_auto():
                 update_targets(); break
                 
         print("[Auto] Fin Séquence.")
+        print(positions)
 
 def thread_auto_loop():
     """ Thread qui lance le code auto QUAND on passe en mode 'auto' """
