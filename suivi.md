@@ -93,9 +93,9 @@ Cerveau Central Multi-tâches : Un script Python unique (e_i.py) exécute en par
 
 Le code principal importe les classes de fonctions des moteurs et de la caméra.
 
-Sécurité: Une variable d'état (current_mode) verrouille le contrôle : en mode "Manuel", le serveur transmet tes ordres directement aux moteurs, alors qu'en mode "Auto", il bloque toute intervention humaine pour laisser l'algorithme de stratégie (code_auto) piloter seul.
+Sécurité: Une variable d'état (current_mode) verrouille le contrôle : en mode "Manuel", le serveur transmet les ordres directement aux moteurs, alors qu'en mode "Auto", il bloque toute intervention humaine pour laisser l'algorithme de stratégie (code_auto) piloter seul.
 
-Navigation : Le robot se déplace principalement à l'aveugle en suivant un itinéraire prédéfini (odométrie calculée).
+Navigation : Le robot se déplace principalement à l'aveugle en suivant un itinéraire prédéfini (odométrie calculée avec les moteurs).
 
 ### Architecture évaluation finale
 
