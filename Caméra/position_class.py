@@ -113,7 +113,7 @@ class get_camera:
         h, w = self.last_frame.shape[:2]
         corners_list, ids, _ = cv2.aruco.detectMarkers(self.last_frame, self.arucoDict, parameters=self.arucoParams)
         if ids is None:
-            return -1, -1
+            return -1, -1, -1
 
         print("balise inner detectee")
         cv2.aruco.drawDetectedMarkers(self.last_frame, corners_list, ids)
@@ -151,23 +151,26 @@ class get_camera:
                     else:
                         horiz_avg = 0.0
                     print(f"balise {marker_id} detectee, horiz_avg={horiz_avg}")
-                    if abs(horiz_avg) > 30:
-                        print(f"innner balise {marker_id} vue avec horiz trop grand ")
-                        return -1,-1
+                    
                 print(f"D_cm={D_cm}")
-                return D_cm, marker_id
+                return D_cm, marker_id, horiz_avg
 
-        return -1, -1
+        return -1, -1, -1
     
     def distance_and_id_balise_inner(self):
         mesures = []
+        angles = []
         for _ in range(5):
-            d, seen_id = self.distance_and_id_balise_inner_1()
+            d, seen_id, horiz = self.distance_and_id_balise_inner_1()
             if d != -1:
                 mesures.append(d)
+                angles.append(horiz)
                 correct_seen_id = seen_id
         if not mesures:          # aucune mesure valide : renvoie distance=-1, seen_id=-1
             return -1, -1
+        if abs(sum(angles)/len(angles)) > 30:
+            print(f"innner balise {correct_seen_id} vue avec horiz trop grand ")
+            return -1,-1
         return sum(mesures) / len(mesures) , correct_seen_id
 
 
