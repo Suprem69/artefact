@@ -117,7 +117,7 @@ def turn_to_angle(target_angle):
     c_t = 0
     while True:
         if c_t >= 1:
-#            envoyer_requette(x, y, alpha + d_angle)
+            envoyer_requette(x, y, alpha + d_angle)
             alpha = alpha + d_angle
             c_t = 0
 
@@ -127,11 +127,13 @@ def turn_to_angle(target_angle):
         time.sleep(0.05)
         c_t += 0.05
     alpha = target_angle
+    envoyer_requette(x, y, alpha)
     robot_motors.stop()
 
 def deplacer(distance, vitesse):
-    print("[DEPLACER] début deplacer de", distance, "cm")
     global x, y, alpha
+    print("[DEPLACER] début deplacer de", distance, "cm")
+    print(f"[DEPLACER] à partir de x={x} y={y}")
     
     nb_ticks = robot_motors._ticks_par_distance(abs(distance)/100)
     rel = robot_motors._reset_encoders()
@@ -148,7 +150,7 @@ def deplacer(distance, vitesse):
 
     while True:
         if c_t >= 1:
-#            envoyer_requette(x + dx*100, y + dy*100, alpha)
+            envoyer_requette(x + dx*100, y + dy*100, alpha)
             c_t = 0
         gauche, droite = robot_motors._get_relative_ticks(rel)
         if abs(gauche) >= abs(nb_ticks) or abs(droite) >= abs(nb_ticks):
@@ -157,6 +159,8 @@ def deplacer(distance, vitesse):
         c_t += 0.05
     x = x + distance * math.cos(alpha)
     y = y + distance * math.sin(alpha)
+    print(f"[DEPLACER] fin deplacement, x={x} y={y}")
+    envoyer_requette(x,y,alpha)
     robot_motors.stop()
 
     
@@ -201,15 +205,24 @@ def goto(a, b):
         print("[GOTO] appel de avancer()")
         robot_motors.avancer(DEFAULT_MOTOR_SPEED_MOVE)
 
+        dx = 5.2 * math.cos(alpha)
+        dy = 5.2 * math.sin(alpha)
+
+        c_t = 0
+
         while True:
-    #            envoyer_requette(x,y,alpha)
+            if c_t >= 1:
+                envoyer_requette(x + dx*100, y + dy*100, alpha)
+                c_t = 0
+            envoyer_requette(x,y,alpha)
             gauche, droite = robot_motors._get_relative_ticks(rel)
             if abs(gauche) >= abs(nb_ticks) or abs(droite) >= abs(nb_ticks):
                 break
             time.sleep(0.05)
-
+            c_t += 0.05
     x = a
     y = b
+    envoyer_requette(x,y,alpha)
     print(f"je pense etre arrivé à {x} , {y} ")
 
     robot_motors.stop()
@@ -234,7 +247,7 @@ def reperage1():
         if mid == 1:
             print(f"[REPERAGE1] Recalé sur balise {mid}")
             print(f"[REPERAGE1] x={cx} y={cy} alpha={calpha}")
-#            envoyer_requette(cx, cy, calpha) # Mise à jour officielle
+            envoyer_requette(cx, cy, calpha) # Mise à jour officielle
             break
         robot_motors.tourner_droite(DEFAULT_MOTOR_SPEED_TURN)
 
@@ -257,7 +270,7 @@ def reperage2():
         if mid == 2:
             print(f"[REPERAGE2] Recalé sur balise {mid}")
             print(f"[REPERAGE2] x={cx} y={cy} alpha={calpha}")
-#            envoyer_requette(cx, cy, calpha) # Mise à jour officielle
+            envoyer_requette(cx, cy, calpha) # Mise à jour officielle
             break
         robot_motors.tourner_gauche(DEFAULT_MOTOR_SPEED_TURN)
 
@@ -281,7 +294,7 @@ def reperage3():
         if mid == 3:
             print(f"[REPERAGE2] Recalé sur balise {mid}")
             print(f"[REPERAGE2] x={cx} y={cy} alpha={calpha}")
-#            envoyer_requette(cx, cy, calpha) # Mise à jour officielle
+            envoyer_requette(cx, cy, calpha) # Mise à jour officielle
             break
         robot_motors.tourner_gauche(DEFAULT_MOTOR_SPEED_TURN)
 
