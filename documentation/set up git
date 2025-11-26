@@ -1,0 +1,24 @@
+1) installer git sur votre ordi :
+https://github.com/git-for-windows/git/releases/download/v2.52.0.windows.1/Git-2.52.0-64-bit.exe
+suivez les étapes sans modifier les cases cochées par défaut
+
+
+
+2) configurer votre profil git :
+ouvrez l'invite de commande CMD, tapez :
+
+git config --global user.name "Prénom Nom"
+
+puis 
+
+git config --global user.email "prénom.nom@telecom-paris.fr"
+
+
+
+3) Récupérer le projet sur votre PC (Une seule fois):
+créez un dossier dédié à artefact sur votre PC, où vous voulez
+ouvrez ce dossier dans VS Code
+
+Ouvrez le terminal dans VS Code (Ctrl + ù)
+Tapez : git clone git@gitlab.enst.fr:proj103/2526/gr5/team4.git
+
