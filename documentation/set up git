@@ -28,6 +28,16 @@ LES ETAPES PRECEDENTES NE SONT A FAIRE QU'UNE SEULE FOIS
 
 4) Modifier les fichiers (la routine à partir de maintenant) :
 
+Si moi et mon collègue veulent modifier en meme temps un fichier :
+1) Chacun fait ses modif de son côté dans sa branche sur VS Code
+2) Chacun va dans "Source control", "changes", appuie sur + pour "stage changes"
+3) entre un message de modif puis appuie sur "commit"
+4) dans le terminal : git pull origin main
+5) Cela affiche les modif de mon collègue
+6) Réglez les conflits avec "Resolve in Merge Editor" en bas à droite dans VS Code.
+7) Une fois fini, cliquer sur "Complete Merge" puis "Continue" dans le Source Control
+5) cliquer sur "Sync Changes" -> valider le push and pull
+7) 
 
 
 
