@@ -50,7 +50,7 @@ Sur gitlab, dans "</> Code" -> "Merge requests" -> "New Merge request"
 "source branch" = la votre ; "target branch" = main
 ne rien modifier sauf en bas dans "Merge options" : décocher la 1ère case ("Delete source branch")
 1) cliquer sur "Create merge request"
-2) s'il y a un conflit : "Resolve conflicts", choisir quelle version garder en cliquant sur "Use ours" ou "Use theirs" 
+2) s'il y a un conflit : attendre que "Resolve conflicts" apparaisse à droite de "Resolve locally", choisir quelle version garder en cliquant sur "Use ours" ou "Use theirs", en bas : "commit"
 3) cliquer sur "Merge"
 
 La branche 'main' contient mtn vos modifs et tout le monde peut se mettre à jour sur ces modif en faisant :
@@ -58,4 +58,3 @@ git pull origin main
 dans leur terminal dans le dossier team4
 
 
-Attention : toujours se mettre à jour sur la branche main
