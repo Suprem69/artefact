@@ -1,0 +1,3 @@
+cloner le projet git sur la raspberry :
+git clone git@gitlab.enst.fr:proj103/2526/gr5/team4.git
+
