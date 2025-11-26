@@ -32,7 +32,7 @@ Si moi et mon collègue veulent modifier en meme temps un fichier :
 Chacun fait ses modif de son côté DANS SA BRANCHE sur VS Code
 
 puis 2 solutions :
-solution 1 = commit dans VS Code
+solution 1 = push dans VS Code
 1) dans VS Code, aller dans "Source control", "changes", appuie sur + pour "stage changes"
 2) entrer un message de modif puis appuie sur "commit"
 3) dans le terminal (ctrl+ù) : git pull origin main
@@ -41,19 +41,19 @@ solution 1 = commit dans VS Code
 6) Une fois fini, cliquer sur "Complete Merge" puis "Continue" dans le Source Control
 7) cliquer sur "Sync Changes" -> valider le push and pull
 
-solution 2 = commit dans gitlab
+solution 2 = push dans gitlab
 1) Sur gitlab, ouvrir le fichier que l'on veut modifier
 2) bien vérifier qu'on est dans sa branche (en bas à gauche)
-3) faire 
+3) cliquer "Commit and push to 'votre branche'
 
- Sur gitlab, dans "</> Code" -> "Merge requests" -> "New Merge request"
+Sur gitlab, dans "</> Code" -> "Merge requests" -> "New Merge request"
 "source branch" = la votre ; "target branch" = main
 ne rien modifier sauf en bas dans "Merge options" : décocher la 1ère case ("Delete source branch")
 8) cliquer sur "Merge"
 
-La branche main contient mtn vos modifs et tout le monde peut se mettre à jour sur ces modif en faisant :
+La branche 'main' contient mtn vos modifs et tout le monde peut se mettre à jour sur ces modif en faisant :
 git pull origin main
-dans leur terminal
+dans leur terminal dans le dossier team4
 
-test dans main
 
+Attention : toujours se mettre à jour sur la branche main
