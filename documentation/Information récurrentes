@@ -16,3 +16,6 @@ scp -r "C:\chemin\vers\ton\dossier" g5e4@137.194.173.54:/home/g5e4/
 
 pour que la raspberry récupère les programmes sur le gitlab, à exécuter en ssh sur ~
 git clone https://gitlab.telecom-paris.fr/proj103/2526/gr5/team4
+
+configurer le compte git sur terminal
+git config --global user.email "example@example.com"
