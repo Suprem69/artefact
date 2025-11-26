@@ -1,6 +1,0 @@
-cloner le projet git sur la raspberry (NE PAS LE REFAIRE)
-git clone git@gitlab.enst.fr:proj103/2526/gr5/team4.git
-
-
-pour récuperer les modifications faites sur la branche 'main' (avant chaque test)
-git pull origin main

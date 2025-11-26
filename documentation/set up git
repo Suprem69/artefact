@@ -4,7 +4,7 @@ suivez les étapes sans modifier les cases cochées par défaut
 
 
 
-2) configurer votre profil git :
+2) Pour configurer votre profil git :
 ouvrez l'invite de commande CMD, tapez :
 
 git config --global user.name "Prénom Nom"
@@ -15,7 +15,7 @@ git config --global user.email "prénom.nom@telecom-paris.fr"
 
 
 
-3) Récupérer le projet sur votre PC (Une seule fois):
+3) Pour récupérer le projet sur votre PC (Une seule fois):
 créez un dossier dédié à artefact sur votre PC, où vous voulez
 ouvrez ce dossier dans VS Code
 
@@ -26,9 +26,34 @@ Vous verrez apparaitre le dossier "team4" avec tous les fichiers enregistrés co
 
 LES ETAPES PRECEDENTES NE SONT A FAIRE QU'UNE SEULE FOIS
 
-4) Modifier les fichiers (la routine à partir de maintenant) :
+4) Pour modifier les fichiers (la routine à partir de maintenant) :
 
+Si moi et mon collègue veulent modifier en meme temps un fichier :
+Chacun fait ses modif de son côté DANS SA BRANCHE sur VS Code
 
+puis 2 solutions :
+solution 1 = commit dans VS Code
+1) dans VS Code, aller dans "Source control", "changes", appuie sur + pour "stage changes"
+2) entrer un message de modif puis appuie sur "commit"
+3) dans le terminal (ctrl+ù) : git pull origin main
+4) Cela affiche les modif de mon collègue
+5) Réglez les conflits avec "Resolve in Merge Editor" en bas à droite dans VS Code.
+6) Une fois fini, cliquer sur "Complete Merge" puis "Continue" dans le Source Control
+7) cliquer sur "Sync Changes" -> valider le push and pull
+
+solution 2 = commit dans gitlab
+1) Sur gitlab, ouvrir le fichier que l'on veut modifier
+2) bien vérifier qu'on est dans sa branche (en bas à gauche)
+3) faire 
+
+ Sur gitlab, dans "</> Code" -> "Merge requests" -> "New Merge request"
+"source branch" = la votre ; "target branch" = main
+ne rien modifier sauf en bas dans "Merge options" : décocher la 1ère case ("Delete source branch")
+8) cliquer sur "Merge"
+
+La branche main contient mtn vos modifs et tout le monde peut se mettre à jour sur ces modif en faisant :
+git pull origin main
+dans leur terminal
 
 
 
