@@ -49,7 +49,8 @@ solution 2 = push dans gitlab
 Sur gitlab, dans "</> Code" -> "Merge requests" -> "New Merge request"
 "source branch" = la votre ; "target branch" = main
 ne rien modifier sauf en bas dans "Merge options" : décocher la 1ère case ("Delete source branch")
-8) cliquer sur "Merge"
+1) cliquer sur "Create merge request"
+
 
 La branche 'main' contient mtn vos modifs et tout le monde peut se mettre à jour sur ces modif en faisant :
 git pull origin main
