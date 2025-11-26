@@ -418,6 +418,8 @@ Etude de la hauteur de positionnement de la caméra compte tenu des paramètres 
 -*- Tâches : 
 - Bilan du déroulé de l'épreuve intermédiaire
 - Configuration de la RasberryPi directement sur le GIT
-- Réunion
+- Réunion avec tous les membres du groupe pour discuter de la stratégie pour l'épreuve finale.
+- Préparation du diaporama de présentation de la stratégie aprouvée par tous les membres du groupe
+- Décision d'aide de chaque groupe sur la/les tâches qui leurs ont le plus posé problème.
 
 #### À prévoir pour la prochaine séance
