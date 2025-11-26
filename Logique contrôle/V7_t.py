@@ -6,7 +6,7 @@ import json
 import requests
 import math
 import os
-
+ 
 # ==============================================================================
 # 1. CONFIGURATION & ETAT
 # ==============================================================================
@@ -25,7 +25,7 @@ x = 200
 y = 40
 alpha = math.pi
 
-# État du mode (Sécurité)
+# État du mode
 current_mode = "manuel" # 'manuel' ou 'auto'
 current_targets = []    # Liste des drapeaux à trouver
 
@@ -37,7 +37,7 @@ robot_controller = None
 try:
     import controller
     import controle_deplacement
-    # On essaie d'importer ta classe de position si elle existe
+    # On essaie d'importer la classe de position si elle existe
     try:
         import position_class
     except ImportError:
@@ -457,7 +457,7 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path == '/' or self.path.startswith('/index'):
             try:
-                fname = 'index.html' if os.path.exists('index.html') else 'html_manuel_seul.html'
+                fname = 'team4/Web_Control/index.html' if os.path.exists('team4/Web_Control/index.html') else None
                 with open(fname, 'rb') as file:
                     self._set_headers(200)
                     self.wfile.write(file.read())
