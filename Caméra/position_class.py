@@ -5,6 +5,7 @@ import time
 
 #test branch 2
 
+
 class get_camera:
     def __init__(self):
         self.x = 0    
