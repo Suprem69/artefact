@@ -44,7 +44,7 @@ solution 1 = commit dans VS Code
 solution 2 = commit dans gitlab
 1) Sur gitlab, ouvrir le fichier que l'on veut modifier
 2) bien vérifier qu'on est dans sa branche (en bas à gauche)
-3) faire 
+3) cliquer "Commit and push to 'votre branche'
 
  Sur gitlab, dans "</> Code" -> "Merge requests" -> "New Merge request"
 "source branch" = la votre ; "target branch" = main
