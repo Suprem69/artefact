@@ -400,3 +400,24 @@ Etude de la hauteur de positionnement de la caméra compte tenu des paramètres 
 #### À prévoir pour la prochaine séance
 
 
+### Séance 9
+
+#### Pendant la séance
+
+-*- Présents : Tous
+-*- Tâches : 
+- Epreuve intermédiaire
+
+#### À prévoir pour la prochaine séance
+
+### Séance 10
+
+#### Pendant la séance
+
+-*- Présents : Tous
+-*- Tâches : 
+- Bilan du déroulé de l'épreuve intermédiaire
+- Configuration de la RasberryPi directement sur le GIT
+- Réunion
+
+#### À prévoir pour la prochaine séance
