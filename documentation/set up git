@@ -37,7 +37,10 @@ Si moi et mon collègue veulent modifier en meme temps un fichier :
 6) Réglez les conflits avec "Resolve in Merge Editor" en bas à droite dans VS Code.
 7) Une fois fini, cliquer sur "Complete Merge" puis "Continue" dans le Source Control
 5) cliquer sur "Sync Changes" -> valider le push and pull
-7) 
+7) aller sur gitlab, dans "</> Code" -> "Merge requests" -> "New Merge request"
+"source branch" = la votre ; "target branch" = main
+ne rien modifier sauf en bas dans "Merge options" : décocher la 1ère case ("Delete source branch")
+8) cliquer sur "Merge"
 
 
 
