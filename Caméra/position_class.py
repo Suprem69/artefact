@@ -38,7 +38,7 @@ class get_camera:
             return 10.0
         return 2.0
 
-
+#testeezfze
 
     def camera_open(self,name=0):
         # open capture on this instance
