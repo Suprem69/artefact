@@ -4,7 +4,7 @@ suivez les étapes sans modifier les cases cochées par défaut
 
 
 
-2) configurer votre profil git :
+2) Pour configurer votre profil git :
 ouvrez l'invite de commande CMD, tapez :
 
 git config --global user.name "Prénom Nom"
@@ -15,7 +15,7 @@ git config --global user.email "prénom.nom@telecom-paris.fr"
 
 
 
-3) Récupérer le projet sur votre PC (Une seule fois):
+3) Pour récupérer le projet sur votre PC (Une seule fois):
 créez un dossier dédié à artefact sur votre PC, où vous voulez
 ouvrez ce dossier dans VS Code
 
@@ -26,7 +26,7 @@ Vous verrez apparaitre le dossier "team4" avec tous les fichiers enregistrés co
 
 LES ETAPES PRECEDENTES NE SONT A FAIRE QU'UNE SEULE FOIS
 
-4) Modifier les fichiers (la routine à partir de maintenant) :
+4) Pour modifier les fichiers (la routine à partir de maintenant) :
 
 Si moi et mon collègue veulent modifier en meme temps un fichier :
 1) Chacun fait ses modif de son côté dans sa branche sur VS Code
