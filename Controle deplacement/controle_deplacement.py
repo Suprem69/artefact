@@ -12,6 +12,7 @@ class Controle_deplacement:
         self.ecart_roues = 0.305   # distance entre roues
         self.ticks_par_tour = 3800 # à ajuster
         self.vitesse_max = 100       # PWM max
+        self.Kp = 0.3
         ctrl.set_motor_shutdown_timeout(5)
 
     # API de mouvement
@@ -36,8 +37,6 @@ class Controle_deplacement:
             self.avancer(vitesse)
         else :
             self.reculer(vitesse)
-
-        Kp = 0.3
         
 
         while True:
@@ -47,7 +46,7 @@ class Controle_deplacement:
             time.sleep(0.01)
 
             erreur = gauche - droite
-            correction = Kp * erreur
+            correction = self.Kp * erreur
 
             vg = vitesse - correction
             vd = vitesse + correction
