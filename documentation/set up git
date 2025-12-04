@@ -29,22 +29,32 @@ LES ETAPES PRECEDENTES NE SONT A FAIRE QU'UNE SEULE FOIS
 4) Pour modifier les fichiers (la routine à partir de maintenant) :
 
 Si moi et mon collègue veulent modifier en meme temps un fichier :
-1) Chacun fait ses modif de son côté dans sa branche sur VS Code
-2) Chacun va dans "Source control", "changes", appuie sur + pour "stage changes"
-3) entre un message de modif puis appuie sur "commit"
-4) dans le terminal : git pull origin main
-5) Cela affiche les modif de mon collègue
-6) Réglez les conflits avec "Resolve in Merge Editor" en bas à droite dans VS Code.
-7) Une fois fini, cliquer sur "Complete Merge" puis "Continue" dans le Source Control
-5) cliquer sur "Sync Changes" -> valider le push and pull
-7) aller sur gitlab, dans "</> Code" -> "Merge requests" -> "New Merge request"
+Chacun fait ses modif de son côté DANS SA BRANCHE sur VS Code
+
+puis 2 solutions :
+solution 1 = push dans VS Code
+1) dans VS Code, aller dans "Source control", "changes", appuie sur + pour "stage changes"
+2) entrer un message de modif puis appuie sur "commit"
+3) dans le terminal (ctrl+ù) : git pull origin main
+4) Cela affiche les modif de mon collègue
+5) Réglez les conflits avec "Resolve in Merge Editor" en bas à droite dans VS Code.
+6) Une fois fini, cliquer sur "Complete Merge" puis "Continue" dans le Source Control
+7) cliquer sur "Sync Changes" -> valider le push and pull
+
+solution 2 = push dans gitlab
+1) Sur gitlab, ouvrir le fichier que l'on veut modifier
+2) bien vérifier qu'on est dans sa branche (en bas à gauche)
+3) cliquer "Commit and push to 'votre branche'
+
+Sur gitlab, dans "</> Code" -> "Merge requests" -> "New Merge request"
 "source branch" = la votre ; "target branch" = main
 ne rien modifier sauf en bas dans "Merge options" : décocher la 1ère case ("Delete source branch")
-8) cliquer sur "Merge"
+1) cliquer sur "Create merge request"
+2) s'il y a un conflit : attendre que "Resolve conflicts" apparaisse à droite de "Resolve locally", choisir quelle version garder en cliquant sur "Use ours" ou "Use theirs", en bas : "commit"
+3) cliquer sur "Merge"
 
-La branche main contient mtn vos modifs et tout le monde peut se mettre à jour sur ces modif en faisant :
+La branche 'main' contient mtn vos modifs et tout le monde peut se mettre à jour sur ces modif en faisant :
 git pull origin main
-dans leur terminal
-
+dans leur terminal dans le dossier team4
 
 
