@@ -41,17 +41,21 @@ class Controle_deplacement:
 
         while True:
             gauche, droite = self._get_relative_ticks(rel)
-            if abs(gauche) >= abs(nb_ticks) or abs(droite) >= abs(nb_ticks):
-                break
-            time.sleep(0.01)
-
+    
             erreur = gauche - droite
             correction = self.Kp * erreur
 
             vg = vitesse - correction
             vd = vitesse + correction
+            
+            vg = max(-100, min(100, vg))
+            vd = max(-100, min(100, vd))
 
             self.ctrl.set_raw_motor_speed(vg,vd)
+
+            if abs(gauche) >= abs(nb_ticks) or abs(droite) >= abs(nb_ticks):
+                break
+            time.sleep(0.01)
 
 
         
