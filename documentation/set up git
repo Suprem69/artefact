@@ -41,7 +41,7 @@ git checkout cyprien (votre branche personnelle)
 git merge main
 4) si un collègue a modifié le même fichier : cela affiche les modif de mon collègue, réglez les conflits avec "Resolve in Merge Editor" en bas à droite dans VS Code.
 6) cliquer sur "Complete Merge" puis "Continue" dans le Source Control
-7) cliquer sur "Sync Changes" -> valider le push and pull
+7) cliquer sur "Sync Changes" -> valider le push and pull (cela envoie vos modifs sur gitlab)
 
 
 Pour que vos modifs soient màj dans la branche main pour tt le monde :
