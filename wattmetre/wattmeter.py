@@ -74,7 +74,7 @@ def lire_tension() -> float:
     """
     _ensure_initialized()
     # Méthode DFRobot : nommée getBusVoltage_V() dans leur exemple
-    return _ina.getBusVoltage_V()
+    return _ina.get_bus_voltage_V()
 
 
 def lire_courant() -> float:
@@ -85,7 +85,7 @@ def lire_courant() -> float:
     """
     _ensure_initialized()
     # Méthode DFRobot : getCurrent_mA() dans leur exemple
-    return _ina.getCurrent_mA()
+    return _ina.get_current_mA()
 
 
 def lire_puissance() -> float:
@@ -96,4 +96,4 @@ def lire_puissance() -> float:
     """
     _ensure_initialized()
     # Méthode DFRobot : getPower_mW() dans leur exemple
-    return _ina.getPower_mW()
+    return _ina.get_power_mW()
