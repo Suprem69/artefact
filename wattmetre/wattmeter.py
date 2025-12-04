@@ -45,7 +45,7 @@ def init_wattmeter(bus: int = _DEFAULT_BUS,
     """
     global _ina
 
-    ina = INA219(busnum=bus, addr=addr)
+    ina = INA219(bus=bus, addr=addr)
 
     for attempt in range(max_tries):
         if ina.begin():
