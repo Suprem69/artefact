@@ -91,7 +91,7 @@ Notez en particulier:
 
 Le code principal importe les classes de fonctions des moteurs et de la caméra.
 
-Dans notre architecture, on utilise deux threads distincts. Le thread principal exécute le serveur HTTP : il gère les commandes reçues (manuel/auto, mouvements) et fournit l’état du robot. En parallèle, on lance un thread autonome dédié, qui tourne en continu et déclenche la séquence automatique dès que le mode passe à auto. C’est dans ce thread que le robot effectue toute la logique de navigation, de détection caméra et d’interaction avec l’API. Les deux threads partagent les mêmes variables globales (x, y, alpha, current_mode) : le serveur les lit, tandis que le thread autonome les met à jour.
+Dans notre architecture, on utilise deux threads. Le thread principal exécute le serveur HTTP : il gère les commandes reçues (manuel/auto, mouvements) et fournit l’état du robot. En parallèle, on lance un thread autonome dédié, qui tourne en continu et déclenche la séquence automatique dès que le mode passe à auto. C’est dans ce thread que le robot effectue toute la logique de navigation, de détection caméra et d’interaction avec l’API. Les deux threads partagent les mêmes variables globales (x, y, alpha, current_mode) : le serveur les lit, tandis que le thread autonome les met à jour.
 
 Sécurité: Une variable d'état (current_mode) verrouille le contrôle : en mode "Manuel", le serveur transmet les ordres directement aux moteurs, alors qu'en mode "Auto", il bloque toute intervention humaine pour laisser l'algorithme de stratégie piloter seul.
 
@@ -149,6 +149,11 @@ Navigation : Le robot se déplace principalement à l'aveugle en suivant un itin
                     | Variable globales        |
                     | x, y, alpha, mode, cibles |
                     +---------------------------+
+
+
+Retours et modifications à apporter : 
+
+
 
 
 
@@ -274,10 +279,12 @@ leurs avantages et inconvénients et les raisons de vos choix techniques (simpli
 
 #### Bibliographie
 
+Photos et vidéos des robots des années antérieures.
+Robots présents dans la salle d'artefact.
+
 - http://foo.com: tuto sur l'utilisation de _Inkscape_
 - Tutos youtube sur l'utilisation de Inkscape
-- https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Methods pour l'utilisation des méthodes de requêtes
-- Tuto Graven youtube sur le codage d'un premier site web en html/css
+
 
 #### Remarques & Fonctionnement
 
@@ -288,6 +295,8 @@ leurs avantages et inconvénients et les raisons de vos choix techniques (simpli
 #### Expertises
 
 #### Bibliographie
+
+
 
 #### Remarques & Fonctionnement
 
@@ -476,5 +485,26 @@ Etude de la hauteur de positionnement de la caméra compte tenu des paramètres 
 - Réunion avec tous les membres du groupe pour discuter de la stratégie pour l'épreuve finale.
 - Préparation du diaporama de présentation de la stratégie aprouvée par tous les membres du groupe
 - Décision d'aide de chaque groupe sur la/les tâches qui leurs ont le plus posé problème.
+
+#### À prévoir pour la prochaine séance
+
+
+### Séance 11
+
+#### Pendant la séance
+
+-*- Présents : Tous
+-*- Tâches : 
+- Configuration de la carte Wattmètre
+- Premiers tests de correction de dérive du robot (moteurs) liée à la batterie.
+- Configuration de git pour tous les membres de l'équipe
+- Présentation de la stratégie globale du groupe et feedback retenu
+- Décision d'abandonner l'idée d'un robot "chef" qui ferait les calculs seuls et enverrait de simpels instructions 
+aux autres robots.
+- Décision d'abandonner l'idée de fixer des balises de repérage sur les robots (pour éviter les collisions), car il 
+n'est pas possible pour toutes les équipes de se déplacer tout en utilisant la détection de la caméra.
+-On conserve tout de même la stratégie initiale qui est de réaliser un premier repérage de tous les drapeaux 
+initialement, et de faire se déplacer tous les robots en même temps (efficacité).
+
 
 #### À prévoir pour la prochaine séance
