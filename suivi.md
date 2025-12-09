@@ -516,3 +516,10 @@ initialement, et de faire se déplacer tous les robots en même temps (efficacit
 
 
 #### À prévoir pour la prochaine séance
+
+### Séance 12
+
+#### Pendant la séance
+
+
+#### À prévoir pour la prochaine séance
