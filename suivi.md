@@ -105,12 +105,12 @@ Navigation : Le robot se déplace principalement à l'aveugle en suivant un itin
                                         |
                                         | (Requètes HTTP GET/POST)
                                         v
-+---------------------------------------------------------------+
-|                   Serveur HTTP (thread principal)             |
-|  - Gestion des commandes manuel/auto                          |
-|  - Accès à la position (x,y,alpha)                            |
-|  - Renvoi le statut JSON                                      |
-+----------------------+----------------------------------------+
+    +---------------------------------------------------------------+
+    |                   Serveur HTTP (thread principal)             |
+    |  - Gestion des commandes manuel/auto                          |
+    |  - Accès à la position (x,y,alpha)                            |
+    |  - Renvoi le statut JSON                                      |
+    +----------------------+----------------------------------------+
                        | (écriture mode actuel,
                        |  lecture position)
                        v
@@ -123,16 +123,16 @@ Navigation : Le robot se déplace principalement à l'aveugle en suivant un itin
         +------------------+---------------+
                            |
                            v
-+----------------------------------------------------------------+
-|                   Séquence Autonome (code_auto)                |
-|  - Fonctions de repérage, détection balises (orientation vers  |
-|    l'intérieur du cercle ou extérieur en fonction du nombre de |
-|    drapeaux capturés )                                         |
-|  - Fonctions de déplacement / rotation                         |
-|  - capture image                                               |
-|  - requêtes API                                                |
-|  - Mises à jour position (x,y,alpha)                           |
-+-------------------+----------------------+---------------------+
+    +----------------------------------------------------------------+
+    |                   Séquence Autonome (code_auto)                |
+    |  - Fonctions de repérage, détection balises (orientation vers  |
+    |    l'intérieur du cercle ou extérieur en fonction du nombre de |
+    |    drapeaux capturés )                                         |
+    |  - Fonctions de déplacement / rotation                         |
+    |  - capture image                                               |
+    |  - requêtes API                                                |
+    |  - Mises à jour position (x,y,alpha)                           |
+    +-------------------+----------------------+---------------------+
                     |                      |
                     | (commandes moteurs)  | (acquisition)
                     v                      v
