@@ -279,8 +279,12 @@ leurs avantages et inconvénients et les raisons de vos choix techniques (simpli
 
 #### Bibliographie
 
-Photos et vidéos des robots des années antérieures.
-Robots présents dans la salle d'artefact.
+Inspiration visuelle : 
+
+- Photos et vidéos des robots des années antérieures.
+- Robots présents dans la salle d'artefact.
+
+Schémas de découpe : 
 
 - http://foo.com: tuto sur l'utilisation de _Inkscape_
 - Tutos youtube sur l'utilisation de Inkscape
@@ -318,6 +322,8 @@ Robots présents dans la salle d'artefact.
 
 #### Bibliographie
 
+- https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Methods pour l'utilisation des méthodes de requêtes
+
 #### Remarques & Fonctionnement
 
 --------------------
@@ -327,6 +333,8 @@ Robots présents dans la salle d'artefact.
 #### Expertises
 
 #### Bibliographie
+
+ - Tuto Graven youtube sur le codage d'un premier site web en html/css
 
 #### Remarques & Fonctionnement
 
