@@ -11,7 +11,7 @@ class Controle_deplacement:
         self.ecart_roues = 0.305   # distance entre roues
         self.ticks_par_tour = 3800 # à ajuster
         self.vitesse_max = 100       # PWM max
-        self.Kp = 0.3
+        self.Kp = 0.2
         ctrl.set_motor_shutdown_timeout(5)
 
     # API de mouvement
