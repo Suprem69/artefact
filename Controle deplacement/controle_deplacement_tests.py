@@ -32,41 +32,47 @@ class Controle_deplacement:
         nb_ticks = self._ticks_par_distance(abs(distance))
         print("nb ticks=", nb_ticks)
         rel = self._reset_encoders()
+        # get_relative_encoder_ticks() returns the delta since the last read,
+        # so we must accumulate deltas to get the total travelled ticks.
+        total_gauche = 0
+        total_droite = 0
 
         if distance > 0:
             self.avancer(vitesse)
         else :
             self.reculer(vitesse)
-        
 
         while True:
-            gauche, droite = self._get_relative_ticks(rel)
-            print("gauche = ", gauche)
-    
-#            erreur = gauche - droite
-#            correction = self.Kp * erreur
+            delta_g, delta_d = self._get_relative_ticks(rel)
+            total_gauche += delta_g
+            total_droite += delta_d
+            print("gauche = ", total_gauche)
+
+            # erreur = total_gauche - total_droite
+            # correction = self.Kp * erreur
             correction = 0
 
             vg = vitesse - correction
             vd = vitesse + correction
-            
+
             vg = max(-100, min(100, vg))
             vd = max(-100, min(100, vd))
 
             self.ctrl.set_raw_motor_speed(vg,vd)
 
-            if abs(gauche) >= abs(nb_ticks) or abs(droite) >= abs(nb_ticks):
+            if abs(total_gauche) >= abs(nb_ticks) or abs(total_droite) >= abs(nb_ticks):
                 break
             time.sleep(0.01)
 
-
-        
         self.stop()
 
 
     def tourner(self, angle,vitesse):
         nb_ticks = self._ticks_par_angle(angle)
         rel = self._reset_encoders()
+        # idem: accumulate deltas to obtain total ticks for rotation
+        total_gauche = 0
+        total_droite = 0
 
         if angle > 0:
             self.tourner_gauche(vitesse)
@@ -74,11 +80,13 @@ class Controle_deplacement:
             self.tourner_droite(vitesse)
 
         while True:
-            gauche, droite = self._get_relative_ticks(rel)
-            if abs(gauche) >= abs(nb_ticks) or abs(droite) >= abs(nb_ticks):
+            delta_g, delta_d = self._get_relative_ticks(rel)
+            total_gauche += delta_g
+            total_droite += delta_d
+            if abs(total_gauche) >= abs(nb_ticks) or abs(total_droite) >= abs(nb_ticks):
                 break
             time.sleep(0.01)
-        
+
         self.stop()
 
     def danser(self, vitesse):
