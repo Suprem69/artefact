@@ -41,8 +41,9 @@ class Controle_deplacement:
         while True:
             gauche, droite = self._get_relative_ticks(rel)
     
-            erreur = gauche - droite
-            correction = self.Kp * erreur
+#            erreur = gauche - droite
+#            correction = self.Kp * erreur
+            correction = 0
 
             vg = vitesse - correction
             vd = vitesse + correction
