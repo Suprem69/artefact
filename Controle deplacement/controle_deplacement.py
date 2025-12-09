@@ -59,7 +59,7 @@ class Controle_deplacement:
 
 
         
-        self.ctrl.standby()
+        self.stop()
 
 
     def tourner(self, angle,vitesse):
@@ -77,7 +77,7 @@ class Controle_deplacement:
                 break
             time.sleep(0.01)
         
-        self.stop
+        self.stop()
 
     def danser(self, vitesse):
         self.tourner(360, vitesse)
