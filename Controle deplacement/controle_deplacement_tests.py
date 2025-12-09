@@ -30,6 +30,7 @@ class Controle_deplacement:
 
     def deplacer(self, distance, vitesse):
         nb_ticks = self._ticks_par_distance(abs(distance))
+        print("nb ticks=", nb_ticks)
         rel = self._reset_encoders()
 
         if distance > 0:
@@ -40,6 +41,7 @@ class Controle_deplacement:
 
         while True:
             gauche, droite = self._get_relative_ticks(rel)
+            print("gauche = ", gauche)
     
 #            erreur = gauche - droite
 #            correction = self.Kp * erreur
