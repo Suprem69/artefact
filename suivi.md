@@ -89,13 +89,68 @@ Notez en particulier:
 
 ### Architecture évaluation intermédiaire
 
-Cerveau Central Multi-tâches : Un script Python unique (e_i.py) exécute en parallèle un serveur Web (pour l'interface de contrôle) et des threads d'arrière-plan qui gèrent l'automatisation et le calcul de position en temps réel sans bloquer le système.
-
 Le code principal importe les classes de fonctions des moteurs et de la caméra.
 
-Sécurité: Une variable d'état (current_mode) verrouille le contrôle : en mode "Manuel", le serveur transmet les ordres directement aux moteurs, alors qu'en mode "Auto", il bloque toute intervention humaine pour laisser l'algorithme de stratégie (code_auto) piloter seul.
+Dans notre architecture, on utilise deux threads distincts. Le thread principal exécute le serveur HTTP : il gère les commandes reçues (manuel/auto, mouvements) et fournit l’état du robot. En parallèle, on lance un thread autonome dédié, qui tourne en continu et déclenche la séquence automatique dès que le mode passe à auto. C’est dans ce thread que le robot effectue toute la logique de navigation, de détection caméra et d’interaction avec l’API. Les deux threads partagent les mêmes variables globales (x, y, alpha, current_mode) : le serveur les lit, tandis que le thread autonome les met à jour.
 
-Navigation : Le robot se déplace principalement à l'aveugle en suivant un itinéraire prédéfini (odométrie calculée avec les moteurs).
+Sécurité: Une variable d'état (current_mode) verrouille le contrôle : en mode "Manuel", le serveur transmet les ordres directement aux moteurs, alors qu'en mode "Auto", il bloque toute intervention humaine pour laisser l'algorithme de stratégie piloter seul.
+
+Navigation : Le robot se déplace principalement à l'aveugle en suivant un itinéraire prédéfini (odométrie calculée avec les ticks des moteurs).
+
+
+                          +----------------------------+
+                          |       Interface Web        |
+                          |         (client)           |
+                          +-------------+--------------+
+                                        |
+                                        | (Requètes HTTP GET/POST)
+                                        v
++---------------------------------------------------------------+
+|                   Serveur HTTP (thread principal)             |
+|  - Gestion des commandes manuel/auto                          |
+|  - Accès à la position (x,y,alpha)                            |
+|  - Renvoi le statut JSON                                      |
++----------------------+----------------------------------------+
+                       | (écriture mode actuel,
+                       |  lecture position)
+                       v
+        +----------------------------------+
+        |  Thread Auto                     |
+        |  - Surveille dans quel mode on   |
+        |    est (manuel/auto)             |
+        |  - Lance code_auto() dès qu'on   |
+        |    passe en mode automatique     |
+        +------------------+---------------+
+                           |
+                           v
++----------------------------------------------------------------+
+|                   Séquence Autonome (code_auto)                |
+|  - Fonctions de repérage, détection balises (orientation vers  |
+|    l'intérieur du cercle ou extérieur en fonction du nombre de |
+|    drapeaux capturés )                                         |
+|  - Fonctions de déplacement / rotation                         |
+|  - capture image                                               |
+|  - requêtes API                                                |
+|  - Mises à jour position (x,y,alpha)                           |
++-------------------+----------------------+---------------------+
+                    |                      |
+                    | (commandes moteurs)  | (acquisition)
+                    v                      v
+       +---------------------+      +------------------------+
+       |   Module Moteurs    |      |   Module Caméra        |
+       |                     |      |                        |
+       +---------------------+      +------------------------+
+                    |                      |
+                    | (odométrie)          | (x,y,alpha, id)
+                    +-----------+----------+
+                                |
+                                v
+                    +---------------------------+
+                    | Variable globales        |
+                    | x, y, alpha, mode, cibles |
+                    +---------------------------+
+
+
 
 ### Architecture évaluation finale
 
