@@ -284,6 +284,34 @@
             }
         }, 100); // 10 fois par seconde
 
+         // --- MISE À JOUR POSITION (NOUVEAU) ---
+        // Cette boucle demande l'état du robot toutes les secondes
+        setInterval(function() {
+            fetch('/status/robot')
+                .then(response => response.json())
+                .then(data => {
+                    // On remplit les balises HTML
+                    document.getElementById('posX').innerText = "X: " + data.x;
+                    document.getElementById('posY').innerText = "Y: " + data.y;
+                    document.getElementById('alpha').innerText = "Angle: " + data.angle + "°";
+                    document.getElementById('secteur').innerText = "Secteur: " + data.secteur;
+
+                    // Mise à jour mode si changé par le serveur
+                    if (data.mode !== currentMode) {
+                        currentMode = data.mode;
+                        if(currentMode === 'auto') {
+                            btnAuto.classList.add('mode-active');
+                            btnManuel.classList.remove('mode-active');
+                        } else {
+                            btnManuel.classList.add('mode-active');
+                            btnAuto.classList.remove('mode-active');
+                        }
+                    }
+                })
+                .catch(err => console.log("Erreur status:", err));
+        }, 1000);
+
+
     </script>
 </body>
 </html>
