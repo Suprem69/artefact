@@ -154,7 +154,7 @@ Navigation : Le robot se déplace principalement à l'aveugle en suivant un itin
 Retours et modifications à apporter : 
 
 
-
+La nouvelle stratégie est explicitée dans le document architecture.md commun au groupe.
 
 
 ### Architecture évaluation finale
@@ -187,6 +187,8 @@ Chaque tâche identifiée dans le planning initial **doit avoir** des tests asso
 On teste ici la capacité à avancer de `N` cm et à tourner de `K` degrés.
 
 Lancement du test:
+
+
 
 ```bash
 python3 test_deplacement.py N K
