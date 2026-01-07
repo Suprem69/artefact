@@ -94,73 +94,73 @@ def update_targets():
         print(f"Erreur API List: {e}")
     return False
 
+"""
+    # turn_to_angle() fonctionne bien
+    def turn_to_angle(target_angle):
+        print("[TURN TO ANGLE] début turn to angle vers target =", target_angle)
+        # Tourne vers un angle absolu (radians) 
+        global x, y, alpha
+        theta = target_angle - alpha
 
-# turn_to_angle() fonctionne bien
-def turn_to_angle(target_angle):
-    print("[TURN TO ANGLE] début turn to angle vers target =", target_angle)
-    """ Tourne vers un angle absolu (radians) """
-    global x, y, alpha
-    theta = target_angle - alpha
+        if not robot_motors: return # Simulation
 
-    if not robot_motors: return # Simulation
+        nb_ticks = robot_motors._ticks_par_angle(math.degrees(theta))
+        rel = robot_motors._reset_encoders()
 
-    nb_ticks = robot_motors._ticks_par_angle(math.degrees(theta))
-    rel = robot_motors._reset_encoders()
+        if theta > 0:
+            robot_motors.tourner_gauche(DEFAULT_MOTOR_SPEED_TURN)
+            d_angle = 0.48
+        else:
+            robot_motors.tourner_droite(DEFAULT_MOTOR_SPEED_TURN)
+            d_angle = -0.48
 
-    if theta > 0:
-        robot_motors.tourner_gauche(DEFAULT_MOTOR_SPEED_TURN)
-        d_angle = 0.48
-    else:
-        robot_motors.tourner_droite(DEFAULT_MOTOR_SPEED_TURN)
-        d_angle = -0.48
+        c_t = 0
+        while True:
+            if c_t >= 1:
+    #            envoyer_requette(x, y, alpha + d_angle)
+                alpha = alpha + d_angle
+                c_t = 0
 
-    c_t = 0
-    while True:
-        if c_t >= 1:
-#            envoyer_requette(x, y, alpha + d_angle)
-            alpha = alpha + d_angle
-            c_t = 0
+            gauche, droite = robot_motors._get_relative_ticks(rel)
+            if abs(gauche) >= abs(nb_ticks) or abs(droite) >= abs(nb_ticks):
+                break
+            time.sleep(0.05)
+            c_t += 0.05
+        alpha = target_angle
+        robot_motors.stop()
 
-        gauche, droite = robot_motors._get_relative_ticks(rel)
-        if abs(gauche) >= abs(nb_ticks) or abs(droite) >= abs(nb_ticks):
-            break
-        time.sleep(0.05)
-        c_t += 0.05
-    alpha = target_angle
-    robot_motors.stop()
-
-def deplacer(distance, vitesse):
-    print("[DEPLACER] début deplacer de", distance, "cm")
-    global x, y, alpha
-    
-    nb_ticks = robot_motors._ticks_par_distance(abs(distance)/100)
-    rel = robot_motors._reset_encoders()
-
-    if distance > 0:
-        robot_motors.avancer(vitesse)
-    else :
-        robot_motors.reculer(vitesse)
+    def deplacer(distance, vitesse):
+        print("[DEPLACER] début deplacer de", distance, "cm")
+        global x, y, alpha
         
-    dx = 5.2 * math.cos(alpha)
-    dy = 5.2 * math.sin(alpha)
+        nb_ticks = robot_motors._ticks_par_distance(abs(distance)/100)
+        rel = robot_motors._reset_encoders()
 
-    c_t = 0
+        if distance > 0:
+            robot_motors.avancer(vitesse)
+        else :
+            robot_motors.reculer(vitesse)
+            
+        dx = 5.2 * math.cos(alpha)
+        dy = 5.2 * math.sin(alpha)
 
-    while True:
-        if c_t >= 1:
-#            envoyer_requette(x + dx*100, y + dy*100, alpha)
-            c_t = 0
-        gauche, droite = robot_motors._get_relative_ticks(rel)
-        if abs(gauche) >= abs(nb_ticks) or abs(droite) >= abs(nb_ticks):
-            break
-        time.sleep(0.05)
-        c_t += 0.05
-    x = x + distance * math.cos(alpha)
-    y = y + distance * math.sin(alpha)
-    robot_motors.stop()
+        c_t = 0
+
+        while True:
+            if c_t >= 1:
+    #            envoyer_requette(x + dx*100, y + dy*100, alpha)
+                c_t = 0
+            gauche, droite = robot_motors._get_relative_ticks(rel)
+            if abs(gauche) >= abs(nb_ticks) or abs(droite) >= abs(nb_ticks):
+                break
+            time.sleep(0.05)
+            c_t += 0.05
+        x = x + distance * math.cos(alpha)
+        y = y + distance * math.sin(alpha)
+        robot_motors.stop()
 
     
-
+"""
 
 # goto fonctionne bien
 def goto(a, b):
@@ -184,29 +184,20 @@ def goto(a, b):
     print("[GOTO] target_angle =",target_angle)
         
     # 1. Rotation
-    if target_angle != alpha:
-        turn_to_angle(target_angle)
-    
-    time.sleep(0.2)
-    
+    theta = target_angle - alpha
+    t1 = threading.Thread(target=robot_motors.tourner, args=(theta, DEFAULT_MOTOR_SPEED_TURN))
+
+    t1.start()
+
+
     # 2. Avance
     d_liste = [d]
     while d_liste[0]>100:
         d_liste[0] = d_liste[0] - 100
         d_liste.append(100)
     for l in d_liste :
-        nb_ticks = robot_motors._ticks_par_distance(l/100.0) # d en cm
-        
-        rel = robot_motors._reset_encoders()
-        print("[GOTO] appel de avancer()")
-        robot_motors.avancer(DEFAULT_MOTOR_SPEED_MOVE)
-
-        while True:
-    #            envoyer_requette(x,y,alpha)
-            gauche, droite = robot_motors._get_relative_ticks(rel)
-            if abs(gauche) >= abs(nb_ticks) or abs(droite) >= abs(nb_ticks):
-                break
-            time.sleep(0.05)
+        t2 = threading.Thread(target=robot_motors.avancer, args=(l, DEFAULT_MOTOR_SPEED_MOVE))
+        t2.start()
 
     x = a
     y = b
@@ -220,10 +211,10 @@ def goto(a, b):
 # ==============================================================================
 # 3. REPÉRAGE & CAPTURE
 # ==============================================================================
-
+"""
 def reperage1():
     global x,y,alpha
-    """ Tourne sur soi-même pour se recaler sur une balise connue """
+    # Tourne sur soi-même pour se recaler sur une balise connue 
     print("[REPERAGE1] Recalage vers 1...")
     if not robot_motors: return
     start = time.time()
@@ -246,7 +237,7 @@ def reperage1():
 
 def reperage2():
     global x,y,alpha
-    """ Tourne sur soi-même pour se recaler sur une balise connue """
+    # Tourne sur soi-même pour se recaler sur une balise connue 
     print("[REPERAGE2] Recalage vers 2...")
     if not robot_motors: return
     start = time.time()
@@ -270,7 +261,7 @@ def reperage2():
 
 def reperage3():
     global x,y,alpha
-    """ Tourne sur soi-même pour se recaler sur une balise connue """
+    # Tourne sur soi-même pour se recaler sur une balise connue 
     print("[REPERAGE2] Recalage vers 3...")
     if not robot_motors: return
     start = time.time()
@@ -290,7 +281,7 @@ def reperage3():
     y = cy
     alpha = calpha
     return cx,cy,calpha
-
+"""
 
 def capture_drapeau(id_balise, zone, val):
     print(f"[Auto] Capture drapeau {id_balise}")
@@ -428,7 +419,7 @@ def code_auto():
             
     print("[Auto] Fin Séquence.")
 
-def thread_auto_loop():
+def auto_loop():
     """ Thread qui lance le code auto QUAND on passe en mode 'auto' """
     global current_mode
     last_run_mode = "manuel"
