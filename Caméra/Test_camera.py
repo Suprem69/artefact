@@ -2,7 +2,7 @@ import cv2
 import numpy as np
 import math
 from collections import deque
-
+import time
 
 
 
@@ -31,7 +31,7 @@ arucoDetector = cv2.aruco.ArucoDetector(arucoDict, arucoParams)
 
 def camera_open(name=0):
     global camera
-    camera = cv2.VideoCapture(name, cv2.CAP_DSHOW)
+    camera = cv2.VideoCapture(name)
     width = camera.get(cv2.CAP_PROP_FRAME_WIDTH)
     height = camera.get(cv2.CAP_PROP_FRAME_HEIGHT)
     fps = camera.get(cv2.CAP_PROP_FPS)
@@ -125,8 +125,6 @@ def draw_arena_map(x,y, alpha, map_size=400, arena_radius=150.0):
         ang = math.radians(ang_deg)
         lx = int(cx + (r_px * 0.6) * math.cos(ang))
         ly = int(cy - (r_px * 0.6) * math.sin(ang))
-        cv2.putText(img, lab, (lx - 8, ly + 6), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (200, 200, 200), 2)
-
     # draw known markers
     MARKER_WORLD = {
         1: (0.0, 150.0, -90.0),
@@ -137,7 +135,6 @@ def draw_arena_map(x,y, alpha, map_size=400, arena_radius=150.0):
         px = int(cx + mx * scale)
         py = int(cy - my * scale)
         cv2.rectangle(img, (px - 6, py - 6), (px + 6, py + 6), (0, 255, 255), -1)
-        cv2.putText(img, str(mid), (px + 8, py + 4), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1)
 
     rpx = int(cx + x * scale)
     rpy = int(cy - y * scale)
@@ -191,6 +188,8 @@ def main():
     x=0
     y=0
     alpha = 0
+    last_print_time = time.time()
+
     while True:
         if not grab():
             print("No frame")
@@ -200,26 +199,21 @@ def main():
 
 
         if ids is not None:
-            cv2.aruco.drawDetectedMarkers(last_frame, corners_list, ids)
 
             for corners, marker_id in zip(corners_list, ids.flatten()):
                 corners = corners.reshape((4, 2)).astype(np.float32)
                 cX, cY = corners.mean(axis=0).astype(int)
 
-                cv2.putText(last_frame, f"ID {marker_id}", (cX + 8, cY - 8),
-                            cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2)
 
                 W_cm = get_marker_size(marker_id)
                 W_px = edge_length_px(corners)
                 D_cm = estimate_distance_cm(FOCAL_PX, W_cm, W_px)
 
-                cv2.putText(last_frame, f"{D_cm:.1f} cm", (cX + 8, cY + 18),
-                            cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 255), 2)
+
 
                 # horizontal view angle (marker center vs image center)
                 angle_deg = view_angle_deg(corners, w, FOCAL_PX)
-                cv2.putText(last_frame, f"{angle_deg:.1f} deg", (cX + 8, cY + 38),
-                            cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 100, 0), 2)
+
 
                 # Estimate pose to get marker orientation (tilt between marker normal and camera axis)
                 # Build an approximate camera matrix from focal length and image center
@@ -250,8 +244,6 @@ def main():
                     if n_norm > 1e-6:
                         cosang = max(-1.0, min(1.0, nz / n_norm))
                         # display averaged horizontal inclination
-                        cv2.putText(last_frame, f"horiz {horiz_avg:.1f} deg", (cX + 8, cY + 58),
-                                    cv2.FONT_HERSHEY_SIMPLEX, 0.6, (200, 150, 20), 2)
                     
                     t = tvecs.reshape(3,1)
                     R_inv= R_mat.T
@@ -294,8 +286,13 @@ def main():
                         y_avg = sum(y_buffer) / len(y_buffer)
                     else:
                         y_avg = 0.0
-                    
+                    now = time.time()
+                    if now - last_print_time >= 2.0:
+                        print(f"[POS] x = {x_avg:.1f} cm | y = {y_avg:.1f} cm | alpha = {math.degrees(alpha):.1f} deg")
+                        last_print_time = now
 
+                    
+"""
                     current_sector = draw_arena_map(x_avg,y_avg, alpha)
                     # show current sector on camera frame (top-right)
                     sector_text = f"sector = {current_sector if current_sector is not None else 'None'}"
@@ -342,16 +339,7 @@ def main():
                                 cv2.aruco.drawAxis(last_frame, camera_matrix, dist_coeffs, rvec, tvec, axis_len)
                             except Exception:
                                 pass
-
-        camera_show_frame()
-
-        key = cv2.waitKey(1) & 0xFF
-        if key == ord("q"):
-            break
-
-    camera_close()
-    cv2.destroyAllWindows()
-
+"""
 
 if __name__ == "__main__":
     main()
