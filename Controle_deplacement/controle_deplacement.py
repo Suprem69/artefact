@@ -46,9 +46,10 @@ class Controle_deplacement:
             total_gauche += delta_g
             total_droite += delta_d
             print("gauche = ", total_gauche)
+            print("droite = ", total_droite)
 
-            # erreur = total_gauche - total_droite
-            # correction = self.Kp * erreur
+            erreur = total_gauche - total_droite
+            correction = self.Kp * erreur
             correction = 0
 
             vg = (direction * base_speed) - correction
