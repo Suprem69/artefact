@@ -262,8 +262,9 @@ def main():
                     theta_rad = math.radians(theta_deg)
                     x_b = float(t_inv[0])
                     y_b = float(t_inv[2])
+                    
                     if marker_id==1:
-                        x = x_b
+                        x = -x_b
                         y = 150 - y_b
                         alpha = (math.pi / 2) - math.radians(horiz_avg)
 
@@ -276,6 +277,11 @@ def main():
                         x = x_b 
                         y = y_b - 150
                         alpha = - (math.pi / 2) - math.radians(horiz_avg)
+                        
+                    if marker_id==4:
+                        x = y_b-150
+                        y = -x_b
+                        alpha = math.pi - math.radians(horiz_avg)   # ou -math.pi - ...
 
                     # append raw values to buffers and compute sliding averages
                     x_buffer.append(x)
