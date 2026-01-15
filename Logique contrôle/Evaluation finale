@@ -6,9 +6,9 @@ import json
 import requests
 import math
 import os
-import controller
-import controle_deplacement
-import position_class
+import Controle_deplacement.controller
+import Controle_deplacement.controle_deplacement
+import Caméra.position_class
 
 # ==============================================================================
 # 1. CONFIGURATION & ETAT
@@ -25,9 +25,9 @@ current_targets = []    # Liste des drapeaux à trouver
 # --- INITIALISATION MOTEURS & CAMÉRA ---
 
 i2c_bus = 8
-c = controller.Controller(i2c_bus)
-ctrl = controle_deplacement.Controle_deplacement(robot_controller)
-cam = position_class.get_camera()
+c = Controle_deplacement.controller.Controller(i2c_bus)
+ctrl = Controle_deplacement.controle_deplacement.Controle_deplacement(robot_controller)
+cam = Caméra.position_class.get_camera()
 
 # Vitesses
 DEFAULT_MOTOR_SPEED_MOVE = 30
