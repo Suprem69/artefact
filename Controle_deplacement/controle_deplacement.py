@@ -15,12 +15,6 @@ class Controle_deplacement:
         ctrl.set_motor_shutdown_timeout(5)
 
     # API de mouvement
-    def avancer(self, vitesse):
-        vitesse = max(0, min(vitesse, self.vitesse_max))
-        self.ctrl.set_raw_motor_speed(vitesse,vitesse)
-    def reculer(self, vitesse):
-        vitesse = -max(0, min(vitesse, self.vitesse_max))
-        self.ctrl.set_raw_motor_speed(vitesse,vitesse)
     def tourner_gauche(self, vitesse):
         self.ctrl.set_raw_motor_speed(-vitesse,vitesse)
     def tourner_droite(self, vitesse):
@@ -31,12 +25,20 @@ class Controle_deplacement:
     def deplacer(self, distance, vitesse):
         nb_ticks = self._ticks_par_distance(abs(distance))
         print("nb ticks=", nb_ticks)
+
+        if nb_ticks == 0:
+            self.stop()
+            return
+
         rel = self._reset_encoders()
 
-        if distance > 0:
-            self.avancer(vitesse)
-        else :
-            self.reculer(vitesse)
+        # accumulate total ticks from relative deltas
+        total_gauche = 0
+        total_droite = 0
+
+        direction = 1 if distance > 0 else -1
+        base_speed = max(0, min(abs(vitesse), self.vitesse_max))
+        self.ctrl.set_raw_motor_speed(direction * base_speed, direction * base_speed)
         
 
         while True:
@@ -49,11 +51,11 @@ class Controle_deplacement:
             # correction = self.Kp * erreur
             correction = 0
 
-            vg = vitesse - correction
-            vd = vitesse + correction
-            
-            vg = max(-100, min(100, vg))
-            vd = max(-100, min(100, vd))
+            vg = (direction * base_speed) - correction
+            vd = (direction * base_speed) + correction
+
+            vg = max(-self.vitesse_max, min(self.vitesse_max, vg))
+            vd = max(-self.vitesse_max, min(self.vitesse_max, vd))
 
             self.ctrl.set_raw_motor_speed(vg,vd)
 
