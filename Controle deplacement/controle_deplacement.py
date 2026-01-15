@@ -32,21 +32,12 @@ class Controle_deplacement:
         nb_ticks = self._ticks_par_distance(abs(distance))
         print("nb ticks=", nb_ticks)
         rel = self._reset_encoders()
-        # get_relative_encoder_ticks() returns the delta since the last read,
-        # so we must accumulate deltas to get the total travelled ticks.
-        total_gauche = 0
-        total_droite = 0
 
-        # Determine movement direction from distance sign.
-        # Treat `vitesse` as a magnitude; the sign is given by `distance`.
-        direction = 1 if distance >= 0 else -1
-        signed_vitesse = direction * abs(vitesse)
-
-        # Call helper to set initial motor command (optional, loop will update).
-        if direction > 0:
-            self.avancer(abs(vitesse))
-        else:
-            self.reculer(abs(vitesse))
+        if distance > 0:
+            self.avancer(vitesse)
+        else :
+            self.reculer(vitesse)
+        
 
         while True:
             delta_g, delta_d = self._get_relative_ticks(rel)
@@ -58,9 +49,9 @@ class Controle_deplacement:
             # correction = self.Kp * erreur
             correction = 0
 
-            vg = signed_vitesse - correction
-            vd = signed_vitesse + correction
-
+            vg = vitesse - correction
+            vd = vitesse + correction
+            
             vg = max(-100, min(100, vg))
             vd = max(-100, min(100, vd))
 
