@@ -60,3 +60,10 @@ git merge main
 dans leur terminal dans le dossier team4
 
 
+
+
+
+5) pour mettre à jour les fichiers sur la raspberry:
+cd team4
+git pull origin main
+
