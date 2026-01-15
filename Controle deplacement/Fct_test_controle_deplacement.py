@@ -8,8 +8,6 @@ import controle_deplacement2
 if __name__ == "__main__":
     c = controller.Controller()
     ctrl = controle_deplacement2.Controle_deplacement(c)
-    ctrl.deplacer(1, 50)
+#    ctrl.deplacer(1, 50)
     time.sleep(2)
     ctrl.tourner(360, 50)
-    time.sleep(2)
-    ctrl.deplacer(-1, 50)
