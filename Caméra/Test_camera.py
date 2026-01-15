@@ -27,7 +27,7 @@ y_buffer = deque(maxlen=SLIDING_WINDOW)
 horiz_buffer = deque(maxlen=SLIDING_WINDOW)
 arucoDict = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_6X6_50)
 arucoParams = cv2.aruco.DetectorParameters()
-arucoDetector = cv2.aruco.ArucoDetector(arucoDict, arucoParams)
+
 
 def camera_open(name=0):
     global camera
@@ -195,7 +195,9 @@ def main():
             print("No frame")
             break
         h, w = last_frame.shape[:2]
-        corners_list, ids, _ = arucoDetector.detectMarkers(last_frame)
+        corners_list, ids, _ = cv2.aruco.detectMarkers(
+            frame, arucoDict, parameters=arucoParams
+        )
 
 
         if ids is not None:
