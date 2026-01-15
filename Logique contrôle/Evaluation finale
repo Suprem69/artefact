@@ -6,6 +6,9 @@ import json
 import requests
 import math
 import os
+import controller
+import controle_deplacement
+import position_class
 
 # ==============================================================================
 # 1. CONFIGURATION & ETAT
@@ -20,40 +23,21 @@ current_mode = "manuel" # 'manuel' ou 'auto'
 current_targets = []    # Liste des drapeaux à trouver
 
 # --- INITIALISATION MOTEURS & CAMÉRA ---
-cam = None
-robot_motors = None
-robot_controller = None
 
-try:
-    import controller
-    import controle_deplacement
-    # On essaie d'importer ta classe de position si elle existe
-    try:
-        import position_class
-    except ImportError:
-        position_class = None
-
-    print("[Init] Chargement des drivers...")
-    try:
-        i2c_bus = 8
-        c = controller.Controller(i2c_bus)
-        ctrl = controle_deplacement.Controle_deplacement(robot_controller)
-        robot_motors.stop()
-
-        if position_class:
-            cam = position_class.get_camera()
-
-        print("[Init] Moteurs prêts.")
-    except Exception as e:
-        print(f"[Init] Erreur Matériel: {e}")
-        robot_motors = None
-except ImportError:
-    print("[Init] Drivers moteurs absents. Mode Simulation.")
-    robot_motors = None
+i2c_bus = 8
+c = controller.Controller(i2c_bus)
+ctrl = controle_deplacement.Controle_deplacement(robot_controller)
+cam = position_class.get_camera()
 
 # Vitesses
 DEFAULT_MOTOR_SPEED_MOVE = 30
 DEFAULT_MOTOR_SPEED_TURN = 20
+
+# Tes points de passage
+Points = { "A": (40, 90), "B": (90, 40), "C": (90, -40), "D": (40, -90) }
+
+# Balises (pour recalage éventuel)
+LANDMARKS = { 2: (150, 0), 1: (0, 150), 3: (0, -150), 4: (-150, 0) }
 
 # ==============================================================================
 # 2. FONCTIONS DE NAVIGATION
@@ -239,6 +223,6 @@ if __name__ == "__main__":
         server.serve_forever()
     except KeyboardInterrupt:
         print("Arrêt.")
-        if robot_motors: robot_motors.stop()
-        if cam: cam.camera_close()
+        ctrl.stop()
+        cam.camera_close()
         server.server_close()
