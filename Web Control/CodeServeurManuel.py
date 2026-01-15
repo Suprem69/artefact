@@ -98,9 +98,11 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
                 # --- C'est ici qu'on appelle les moteurs ---
                 
                 if cmd_type == "avancer":
-                    robot_motors.avancer(DEFAULT_MOTOR_SPEED_MOVE)
+                    speed = max(0, min(abs(DEFAULT_MOTOR_SPEED_MOVE), robot_motors.vitesse_max))
+                    robot_motors.ctrl.set_raw_motor_speed(speed, speed)
                 elif cmd_type == "reculer":
-                    robot_motors.reculer(DEFAULT_MOTOR_SPEED_MOVE)
+                    speed = max(0, min(abs(DEFAULT_MOTOR_SPEED_MOVE), robot_motors.vitesse_max))
+                    robot_motors.ctrl.set_raw_motor_speed(-speed, -speed)
                 elif cmd_type == "gauche":
                     robot_motors.tourner_gauche(DEFAULT_MOTOR_SPEED_TURN)
                 elif cmd_type == "droite":

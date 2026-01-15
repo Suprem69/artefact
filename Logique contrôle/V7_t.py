@@ -136,10 +136,9 @@ def update_targets():
         nb_ticks = robot_motors._ticks_par_distance(abs(distance)/100)
         rel = robot_motors._reset_encoders()
 
-        if distance > 0:
-            robot_motors.avancer(vitesse)
-        else :
-            robot_motors.reculer(vitesse)
+        direction = 1 if distance > 0 else -1
+        speed = max(0, min(abs(vitesse), robot_motors.vitesse_max))
+        robot_motors.ctrl.set_raw_motor_speed(direction * speed, direction * speed)
             
         dx = 5.2 * math.cos(alpha)
         dy = 5.2 * math.sin(alpha)
@@ -500,8 +499,12 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
                 try: speed = int(query.get('val', [DEFAULT_MOTOR_SPEED_MOVE])[0])
                 except: speed = DEFAULT_MOTOR_SPEED_MOVE
 
-                if cmd_type == "avancer": robot_motors.avancer(speed)
-                elif cmd_type == "reculer": robot_motors.reculer(speed)
+                if cmd_type == "avancer":
+                    s = max(0, min(abs(speed), robot_motors.vitesse_max))
+                    robot_motors.ctrl.set_raw_motor_speed(s, s)
+                elif cmd_type == "reculer":
+                    s = max(0, min(abs(speed), robot_motors.vitesse_max))
+                    robot_motors.ctrl.set_raw_motor_speed(-s, -s)
                 elif cmd_type == "gauche": robot_motors.tourner_gauche(DEFAULT_MOTOR_SPEED_TURN)
                 elif cmd_type == "droite": robot_motors.tourner_droite(DEFAULT_MOTOR_SPEED_TURN)
                 elif cmd_type == "stop": robot_motors.stop()
