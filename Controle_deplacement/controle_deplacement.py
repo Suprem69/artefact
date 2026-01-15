@@ -50,7 +50,7 @@ class Controle_deplacement:
 
             erreur = total_gauche - total_droite
             correction = self.Kp * erreur
-            correction = 0
+#            correction = 0
 
             vg = (direction * base_speed) - correction
             vd = (direction * base_speed) + correction
