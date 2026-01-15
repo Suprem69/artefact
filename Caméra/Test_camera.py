@@ -196,7 +196,7 @@ def main():
             break
         h, w = last_frame.shape[:2]
         corners_list, ids, _ = cv2.aruco.detectMarkers(
-            frame, arucoDict, parameters=arucoParams
+            last_frame, arucoDict, parameters=arucoParams
         )
 
 
