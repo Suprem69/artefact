@@ -31,7 +31,7 @@ arucoDetector = cv2.aruco.ArucoDetector(arucoDict, arucoParams)
 
 def camera_open(name=0):
     global camera
-    camera = cv2.VideoCapture(name, cv2.CAP_DSHOW)
+    camera = cv2.VideoCapture(name)
     width = camera.get(cv2.CAP_PROP_FRAME_WIDTH)
     height = camera.get(cv2.CAP_PROP_FRAME_HEIGHT)
     fps = camera.get(cv2.CAP_PROP_FPS)
@@ -202,7 +202,6 @@ def main():
 
 
         if ids is not None:
-            cv2.aruco.drawDetectedMarkers(last_frame, corners_list, ids)
 
             for corners, marker_id in zip(corners_list, ids.flatten()):
                 corners = corners.reshape((4, 2)).astype(np.float32)
@@ -350,11 +349,6 @@ def main():
                             except Exception:
                                 pass
 """
-        camera_show_frame()
-
-        key = cv2.waitKey(1) & 0xFF
-        if key == ord("q"):
-            break
 
     camera_close()
     cv2.destroyAllWindows()
