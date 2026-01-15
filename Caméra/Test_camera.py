@@ -2,7 +2,7 @@ import cv2
 import numpy as np
 import math
 from collections import deque
-
+import time
 
 
 
@@ -191,6 +191,8 @@ def main():
     x=0
     y=0
     alpha = 0
+    last_print_time = time.time()
+
     while True:
         if not grab():
             print("No frame")
@@ -294,6 +296,11 @@ def main():
                         y_avg = sum(y_buffer) / len(y_buffer)
                     else:
                         y_avg = 0.0
+                    now = time.time()
+                    if now - last_print_time >= 2.0:
+                        print(f"[POS] x = {x_avg:.1f} cm | y = {y_avg:.1f} cm | alpha = {math.degrees(alpha):.1f} deg")
+                        last_print_time = now
+
                     
 """
                     current_sector = draw_arena_map(x_avg,y_avg, alpha)
