@@ -26,7 +26,7 @@ y_buffer = deque(maxlen=SLIDING_WINDOW)
 # buffer for horizontal angle (degrees) sliding average
 horiz_buffer = deque(maxlen=SLIDING_WINDOW)
 arucoDict = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_6X6_50)
-arucoParams = cv2.aruco.DetectorParameters()
+arucoParams = cv2.aruco.DetectorParameters_create()
 
 
 def camera_open(name=0):
