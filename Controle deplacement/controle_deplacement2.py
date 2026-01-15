@@ -37,10 +37,16 @@ class Controle_deplacement:
         total_gauche = 0
         total_droite = 0
 
-        if distance > 0:
-            self.avancer(vitesse)
-        else :
-            self.reculer(vitesse)
+        # Determine movement direction from distance sign.
+        # Treat `vitesse` as a magnitude; the sign is given by `distance`.
+        direction = 1 if distance >= 0 else -1
+        signed_vitesse = direction * abs(vitesse)
+
+        # Call helper to set initial motor command (optional, loop will update).
+        if direction > 0:
+            self.avancer(abs(vitesse))
+        else:
+            self.reculer(abs(vitesse))
 
         while True:
             delta_g, delta_d = self._get_relative_ticks(rel)
@@ -52,8 +58,8 @@ class Controle_deplacement:
             # correction = self.Kp * erreur
             correction = 0
 
-            vg = vitesse - correction
-            vd = vitesse + correction
+            vg = signed_vitesse - correction
+            vd = signed_vitesse + correction
 
             vg = max(-100, min(100, vg))
             vd = max(-100, min(100, vd))
