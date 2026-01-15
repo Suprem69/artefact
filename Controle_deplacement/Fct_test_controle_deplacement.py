@@ -8,11 +8,14 @@ import controle_deplacement
 if __name__ == "__main__":
     c = controller.Controller()
     ctrl = controle_deplacement.Controle_deplacement(c)
-    
-    ctrl.deplacer(0.2, 50)   # Tester une commande pour avancer de 20 cm
+    dist = 3
+    ang = 360
+    ctrl.deplacer(dist, 50)   # Tester une commande pour avancer de dist m
     time.sleep(2)
-    ctrl.tourner(360, 50)    # Tester une commande pour tourner de 360 degré
+    ctrl.tourner(ang, 50)    # Tester une commande pour tourner de ang degré
     time.sleep(2)
-    ctrl.tourner(-360, 50)   # Tester un commande pour tourner de 360 degré mais dans l'autre sens
+    ctrl.tourner(-ang, 50)   # Tester un commande pour tourner de ang degré mais dans l'autre sens
     time.sleep(2)
-    ctrl.deplacer(-0.2, 50)  # Tester une commande pour reculer de 20 cm
+    ctrl.deplacer(-dist, 50)  # Tester une commande pour reculer de dist cm
+
+
