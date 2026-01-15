@@ -295,7 +295,7 @@ def main():
                     else:
                         y_avg = 0.0
                     
-
+"""
                     current_sector = draw_arena_map(x_avg,y_avg, alpha)
                     # show current sector on camera frame (top-right)
                     sector_text = f"sector = {current_sector if current_sector is not None else 'None'}"
@@ -342,7 +342,7 @@ def main():
                                 cv2.aruco.drawAxis(last_frame, camera_matrix, dist_coeffs, rvec, tvec, axis_len)
                             except Exception:
                                 pass
-
+"""
         camera_show_frame()
 
         key = cv2.waitKey(1) & 0xFF
