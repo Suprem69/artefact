@@ -78,9 +78,11 @@ class INA219:
       @return True (succeeded)/False (failed)
     '''
     if not self.scan():
-        return False
+      return False
     else:
-        self.cal_value = 4096
+      self.cal_value = 4096
+      # Write calibration register so INA219 computes current/power
+      self._write_register(self._INA219_REG_CALIBRATION, self.cal_value)
         self.set_bus_RNG(self.bus_vol_range_32V)
         self.set_PGA(self.PGA_bits_8)
         self.set_bus_ADC(self.adc_bits_12, self.adc_sample_8)
