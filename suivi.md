@@ -38,7 +38,7 @@ Le responsable de tâche doit s'assurer que les dates sont respectées. Il n'est
 | Config. Rasberry      | Mas           | 30/09      | 30/09        | 24/10      | 14/10        | 24/10      | 14/10        |
 | Contrôle déplacements | Coulet        | 14/10      | 14/10        | 12/11      | 12/11        | 19/12      | Date         |
 | Logique ctrl et suivi | Chmarkh       | 14/10      | 14/10        | 12/11      | 12/11        | 07/01      | Date         |
-| Interface. Web ctrl   | Al Moubarik   | 14/10      | 14/10        | 12/11      | 12/11        | 19/12      | Date         |
+| Interface. Web ctrl   | Al Moubarik   | 14/10      | 14/10        | 12/11      | 12/11        | 19/12      | 15/01         |
 | Détection balises     | Cornière      | 14/10      | 14/10        | 24/10      | 24/10        | 19/12      | Date         |
 
 **Attention**:
@@ -340,6 +340,8 @@ Schémas de découpe :
 
 #### Remarques & Fonctionnement
 
+-Codage d'un premier site web puis intégration du code javascript.
+
 --------------------
 
 ### Tâche: Détection des balises
@@ -509,8 +511,6 @@ Etude de la hauteur de positionnement de la caméra compte tenu des paramètres 
 - Premiers tests de correction de dérive du robot (moteurs) liée à la batterie.
 - Configuration de git pour tous les membres de l'équipe
 - Présentation de la stratégie globale du groupe et feedback retenu
-- Décision d'abandonner l'idée d'un robot "chef" qui ferait les calculs seuls et enverrait de simpels instructions 
-aux autres robots.
 - Décision d'abandonner l'idée de fixer des balises de repérage sur les robots (pour éviter les collisions), car il 
 n'est pas possible pour toutes les équipes de se déplacer tout en utilisant la détection de la caméra.
 -On conserve tout de même la stratégie initiale qui est de réaliser un premier repérage de tous les drapeaux 
