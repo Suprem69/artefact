@@ -221,7 +221,7 @@ Le script retourne la valeur 0 si succès ou 1 si échec.
 
 ### Tests client-serveur web (exemple)
 
-On teste ici la capacité à envoyer une requête "avance" de 30cm et récupérer la consommation de la carte.
+->On teste ici la capacité à envoyer une requête "avance" de 30cm et récupérer la consommation de la carte.
 
 Lancement du test:
 
@@ -230,6 +230,8 @@ python3 test_web.py "avance" 30
 ```
 
 Le script retourne la valeur 0 si échec ou la consommation de la carte sinon.
+
+->
 
 
 ## Performances
@@ -518,6 +520,8 @@ initialement, et de faire se déplacer tous les robots en même temps (efficacit
 
 
 #### À prévoir pour la prochaine séance
+
+
 
 ### Séance 12
 
