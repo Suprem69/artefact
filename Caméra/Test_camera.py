@@ -197,10 +197,8 @@ def main():
             print("No frame")
             break
         """
-        if not isinstance(last_frame, np.ndarray):
-            print("Frame invalid:", type(last_frame))
+        if not grab():
             continue
-
         h, w = last_frame.shape[:2]
         corners_list, ids, _ = cv2.aruco.detectMarkers(
             last_frame, arucoDict, parameters=arucoParams
