@@ -1,0 +1,5 @@
+supprimer fichier:
+rm *chemin du fichier*
+
+déplacer fichier:
+mv *chemin fichier actuel* *nouveau chemin fichier*
