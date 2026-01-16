@@ -6,7 +6,7 @@ import os
 import math
 import urllib
 
-SERVER_URL = "http://137.194.173.54:8000/update/robot"
+SERVER_URL = "http://137.194.173.54:8000/status/robot"
 TIMEOUT = 3
 
 
