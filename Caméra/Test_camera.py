@@ -31,7 +31,12 @@ arucoParams = cv2.aruco.DetectorParameters_create()
 
 def camera_open(name=0):
     global camera
-    camera = cv2.VideoCapture(name)
+    #camera = cv2.VideoCapture(name)
+    camera = cv2.VideoCapture("/dev/video0", cv2.CAP_V4L2)
+    camera.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*"MJPG"))
+    camera.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
+    camera.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
+    camera.set(cv2.CAP_PROP_FPS, 30)
     width = camera.get(cv2.CAP_PROP_FRAME_WIDTH)
     height = camera.get(cv2.CAP_PROP_FRAME_HEIGHT)
     fps = camera.get(cv2.CAP_PROP_FPS)
