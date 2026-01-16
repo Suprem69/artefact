@@ -207,17 +207,19 @@ python3 test_pos.py A B X Y N
 
 Le script retourne la valeur **0** si succès ou **1** si échec.
 
-### Tests serveur suivi (exemple)
+### Tests serveur suivi
 
-On teste ici la capacité à envoyer une requête de mise à jour de la position `X`, `Y` ainsi que de l'orientation `alpha` au serveur de suivi.
+On teste ici la capacité à envoyer une requête de mise à jour de la position `X`, `Y` ainsi que de l'orientation `alpha` au serveur de suivi et à l'afficher dans l'interface web.
 
 Lancement du test:
-
+-Lancer sur raspberry le serveur (fichier test_pos_serveur.py)
+-Lancer la mise à jour: 
 ```bash
 python3 test_pos.py X Y alpha
 ```
 
-Le script retourne la valeur 0 si succès ou 1 si échec.
+Le script retourne la valeur 0 si succès ou 1 si échec et met à jour l'interface web.
+
 
 
 ### Tests client-serveur web (exemple)
