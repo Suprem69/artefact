@@ -147,7 +147,7 @@ def main():
             last_frame, arucoDict, parameters=arucoParams
         )
 
-
+        print("No marker detected")
         if ids is not None:
 
             for corners, marker_id in zip(corners_list, ids.flatten()):
