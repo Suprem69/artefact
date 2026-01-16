@@ -12,8 +12,11 @@
 import time
 from DFRobot_INA219 import INA219
 
-# Bus I2C de la Raspberry Pi (en général /dev/i2c-1)
-_DEFAULT_BUS = 1
+# Bus I2C utilisé sur ce robot.
+# Remarque: sur votre configuration, le bus 1 (I2C matériel) peut tomber après
+# démarrage des moteurs (undervoltage/bruit), alors que le bus 8 (i2c-gpio)
+# continue de répondre. On choisit donc 8 par défaut.
+_DEFAULT_BUS = 8
 
 # Adresse I2C vue par i2cdetect (dans ton cas : 0x45)
 _DEFAULT_ADDR = 0x45
@@ -37,7 +40,7 @@ def init_wattmeter(bus: int = _DEFAULT_BUS,
 
     À appeler une seule fois au démarrage du robot, avant toute lecture.
 
-    :param bus: numéro de bus I2C (1 pour /dev/i2c-1)
+    :param bus: numéro de bus I2C (défaut: 8 sur ce robot)
     :param addr: adresse I2C de la carte (0x40, 0x41, 0x44 ou 0x45)
     :param max_tries: nombre de tentatives d'initialisation
     :param delay_s: délai en secondes entre deux tentatives
