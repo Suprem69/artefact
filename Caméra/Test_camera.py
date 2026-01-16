@@ -196,6 +196,9 @@ def main():
             print("No frame")
             break
         """
+        print(type(last_frame))
+        print(last_frame if isinstance(last_frame, (int, float, str)) else "")
+
         h, w = last_frame.shape[:2]
         corners_list, ids, _ = cv2.aruco.detectMarkers(
             last_frame, arucoDict, parameters=arucoParams
