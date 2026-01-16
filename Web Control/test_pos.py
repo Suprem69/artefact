@@ -1,10 +1,8 @@
-#!/usr/bin/env python3
+
 
 import sys
 import json
-import os
-import math
-import urllib
+from urllib import request, error
 
 SERVER_URL = "http://137.194.173.54:8000/status/robot"
 TIMEOUT = 3
@@ -32,26 +30,30 @@ def main():
 
     data = json.dumps(payload).encode("utf-8")
 
-    req = urllib.request.Request(
+    req = request.Request(
         SERVER_URL,
         data=data,
-        headers={"Content-Type": "application/json"},
+        headers={
+            "Content-Type": "application/json",
+            "Content-Length": str(len(data))
+        },
         method="POST"
     )
 
     try:
-        with urllib.request.urlopen(req, timeout=TIMEOUT) as response:
-            if response.status == 200:
-                sys.exit(0)
-            else:
-                sys.exit(1)
+        with request.urlopen(req, timeout=TIMEOUT) as response:
+            print("Réponse serveur:", response.read().decode())
+            sys.exit(0 if response.status == 200 else 1)
 
-    except urllib.error.URLError as e:
-        print(f"Erreur connexion: {e}")
+    except error.HTTPError as e:
+        print(f"Erreur HTTP {e.code}: {e.read().decode()}")
         sys.exit(1)
 
-    
+    except error.URLError as e:
+        print(f"Erreur connexion: {e}")
+        sys.exit(1)
 
 
 if __name__ == "__main__":
     main()
+
