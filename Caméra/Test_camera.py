@@ -102,73 +102,8 @@ def horizontal_inclination_from_rvec(rvec) -> float:
     return corrected
 
 
-def draw_arena_map(x,y, alpha, map_size=400, arena_radius=150.0):
-    """Draw a simple top-down map of the arena and the robot pose."""
-    # canvas
-    img = np.ones((map_size, map_size, 3), dtype=np.uint8) * 40
-    # map center corresponds to world (0,0)
-    cx = map_size // 2
-    cy = map_size // 2
 
-    # scale: pixels per world unit
-    scale = (map_size * 0.9) / (2.0 * arena_radius)  # leave margin
-    r_px = int(arena_radius * scale)
-
-    # draw arena circle
-    cv2.circle(img, (cx, cy), r_px, (0, 200, 0), 2)
-
-    # Draw sector boundaries and labels for the right semicircle (x>0)
-    # Right semicircle spans angles from -90..+90 degrees (atan2(y,x) for x>0)
-    # We'll split it into 4 equal angular sectors (45 deg each) and label them A,B,C,D from top->bottom.
-    boundary_angles_deg = [45.0, 0.0, -45.0]
-    for ang_deg in boundary_angles_deg:
-        ang = math.radians(ang_deg)
-        ex = int(cx + r_px * math.cos(ang))
-        ey = int(cy - r_px * math.sin(ang))
-        cv2.line(img, (cx, cy), (ex, ey), (180, 180, 180), 1)
-
-    # place sector labels at the mid-angle of each sector
-    mid_angles_deg = [67.5, 22.5, -22.5, -67.5]
-    labels = ["A", "B", "C", "D"]
-    for ang_deg, lab in zip(mid_angles_deg, labels):
-        ang = math.radians(ang_deg)
-        lx = int(cx + (r_px * 0.6) * math.cos(ang))
-        ly = int(cy - (r_px * 0.6) * math.sin(ang))
-    # draw known markers
-    MARKER_WORLD = {
-        1: (0.0, 150.0, -90.0),
-        2: (150.0, 0.0, 180.0),
-        3: (0.0, -150.0, 90.0)
-    }
-    for mid, (mx, my, _) in MARKER_WORLD.items():
-        px = int(cx + mx * scale)
-        py = int(cy - my * scale)
-        cv2.rectangle(img, (px - 6, py - 6), (px + 6, py + 6), (0, 255, 255), -1)
-
-    rpx = int(cx + x * scale)
-    rpy = int(cy - y * scale)
-    
-    cv2.circle(img, (rpx, rpy), 4, (0, 0, 255), -1)
-
-    # Draw a blue arrow indicating camera direction.
-    # alpha is expected as angle relative to +X (right) measured counter-clockwise.
-    # Accept either radians or degrees: if alpha magnitude looks large (> 2*pi) assume degrees.
-    try:
-        a = float(alpha)
-    except Exception:
-        a = 0.0
-    if abs(a) > 2.0 * math.pi:
-        a = math.radians(a)
-
-    # arrow length in pixels (scaled so it's visible regardless of map scale)
-    arrow_len = max(10, int(30 * scale))
-    ex = int(rpx + arrow_len * math.cos(a))
-    ey = int(rpy - arrow_len * math.sin(a))
-    # blue color in BGR, tipLength gives head size
-    cv2.arrowedLine(img, (rpx, rpy), (ex, ey), (0, 0, 255), 2, tipLength=0.3)
-
-    cv2.imshow("Map", img)
-    # determine current sector for (x,y) in world coords
+    """
     current_sector = None
     try:
         # only meaningful for the right half of the arena
@@ -188,7 +123,7 @@ def draw_arena_map(x,y, alpha, map_size=400, arena_radius=150.0):
         current_sector = None
 
     print(current_sector)
-
+    """
 
 
 def main():
