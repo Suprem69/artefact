@@ -54,7 +54,7 @@ def camera_show_frame():
 def grab():
     global camera, last_frame
     ret, frame = camera.read()
-    if not ret or frame is None:
+    if not ret and frame is None:
         return False
     last_frame = frame
     return True
