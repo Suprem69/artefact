@@ -69,46 +69,61 @@ def update_targets():
         print(f"Erreur API List: {e}")
     return False
 
+
+
 def goto(a,b):
     global x, y, alpha
-    
-    if not robot_motors:
-        print(f"[Simu] Goto {a},{b}")
-        x, y = a, b
-        time.sleep(1)
-        return
-    
-    d = math.sqrt((a-x)**2 + (b-y)**2)
-    print("[GOTO] d =",d)
 
-    if b - y < 0 :
-        target_angle = -(math.acos((a-x)/d))
-    else :  
-        target_angle = math.acos((a-x)/d)
+    while a - 5 < x < a + 5 and b - 5 < y < b + 5:
+        d = math.sqrt((a-x)**2 + (b-y)**2)
 
-    if target_angle != alpha:
-        t = threading.Thread(target = ctrl.tourner, args = (target_angle - alpha, DEFAULT_MOTOR_SPEED_TURN))
+        if b - y < 0 :
+            target_angle = -(math.acos((a-x)/d))
+        else :  
+            target_angle = math.acos((a-x)/d)
+
+        if target_angle != alpha:
+            t = threading.Thread(target = ctrl.tourner, args = (target_angle - alpha, DEFAULT_MOTOR_SPEED_TURN))
+            t.start()
+            while t.is_alive():
+                envoyer_requette(x, y)
+                time.sleep(1)
+            alpha = target_angle
+
+        dx = 5.2 * math.cos(alpha)
+        dy = 5.2 * math.sin(alpha)
+
+        t = threading.Thread(target = ctrl.deplacer, args = (d, DEFAULT_MOTOR_SPEED_MOVE))
         t.start()
+
         while t.is_alive():
             envoyer_requette(x, y)
             time.sleep(1)
-        alpha = target_angle
+            x = x + dx
+            y = y + dy
 
-    dx = 5.2 * math.cos(alpha)
-    dy = 5.2 * math.sin(alpha)
-
-    t = threading.Thread(target = ctrl.deplacer, args = (d, DEFAULT_MOTOR_SPEED_MOVE))
-    t.start()
-
-    while t.is_alive():
-        envoyer_requette(x, y)
-        time.sleep(1)
-        x = x + dx
-        y = y + dy
+        
     
-    x = a
-    y = b
-    envoyer_requette(x,y)
+def repairage():
+    global x, y, alpha, cam_on
+    cam_on = True
+    while cam_on :
+        id, x_t, y_t, alpha_t, _ = cam.detect_position()
+        if id == 1 or id == 2 or id == 3 or id == 4:
+            x, y, alpha = x_t, y_t, alpha_t
+        time.sleep(0.5)
+
+
+
+def code_auto():
+    global x, y, alpha, cam_on
+    cam_on = False
+    t_cam = threading.Thread(target = repairage, args = ())
+    t_cam.start()
+
+    
+
+    
 
 
 
