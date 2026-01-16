@@ -20,6 +20,7 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
         self.end_headers()
 
     def do_GET(self):
+        global x,y,alpha
         if self.path == '/' or self.path.startswith('/index'):
             try:
                 fname = 'index.html' if os.path.exists('index.html') else 'html_manuel_seul.html'
