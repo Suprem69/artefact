@@ -184,14 +184,15 @@ Chaque tâche identifiée dans le planning initial **doit avoir** des tests asso
 
 ### Tests déplacement (exemple)
 
-On teste ici la capacité à avancer de `N` cm et à tourner de `K` degrés.
+On teste ici la capacité à avancer et reculer de `dist` m et à tourner de `ang` degrés dans les deux sens. On cherche à avooir une erreur sur la distance réel parcouru et l'angle réel de la rotation inférieur à 3%. Pour cela en faisant le test on ajuste les différents paramètre du code pour vérifier ces conditions.
 
 Lancement du test:
+ 
 
 
 
 ```bash
-python3 test_deplacement.py N K
+python3 Fct_test_controle_deplacement.py
 ```
 
 ### Tests camera (exemple)
