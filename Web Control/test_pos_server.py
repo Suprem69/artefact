@@ -58,6 +58,10 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
                 y = data.get("y")
                 alpha = data.get("alpha")
                 
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(b'{"status":"ok"}')
 
             except Exception as e:
                 print(f"Erreur POST: {e}")
@@ -72,13 +76,13 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
     
 
 
-if __name__ == "__main__":
-    mon_gestionnaire = GestionnaireRequetes
-    server = http.server.HTTPServer(("", 8000), GestionnaireRequetes)
-    print(f"Serveur prêt sur port {8000}")
 
-    try:
-        server.serve_forever()
-    except KeyboardInterrupt:
-        print("Arrêt.")
-        server.server_close()
+mon_gestionnaire = GestionnaireRequetes
+server = http.server.HTTPServer(("", 8000), GestionnaireRequetes)
+print(f"Serveur prêt sur port {8000}")
+
+try:
+    server.serve_forever()
+except KeyboardInterrupt:
+    print("Arrêt.")
+    server.server_close()
