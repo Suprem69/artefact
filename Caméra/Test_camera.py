@@ -33,6 +33,9 @@ def camera_open(name=0):
     global camera
     #camera = cv2.VideoCapture(name)
     camera = cv2.VideoCapture("/dev/video0", cv2.CAP_V4L2)
+    print("isOpened:", camera.isOpened())
+    if not camera.isOpened():
+        raise RuntimeError("Cannot open /dev/video0")
     camera.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*"MJPG"))
     camera.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
     camera.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
