@@ -29,6 +29,8 @@ c = Controle_deplacement.controller.Controller(i2c_bus)
 ctrl = Controle_deplacement.controle_deplacement.Controle_deplacement(robot_controller)
 cam = Caméra.position_class.get_camera()
 
+Dico_com = {"coo" : (x,y), "balises_reperees" : {5 : (0,0), 6 : (0,0), 7 : (0,0), 8 : (0,0), 9 : (0,0), 10 : (0,0), 11 : (0,0), 12 : (0,0), 13 : (0,0), 14 : (0,0)}, "balise_valide" : False, "cycle_fini": False, "Chef" : False}
+
 # Vitesses
 DEFAULT_MOTOR_SPEED_MOVE = 30
 DEFAULT_MOTOR_SPEED_TURN = 20
@@ -121,7 +123,12 @@ def code_auto():
     t_cam = threading.Thread(target = repairage, args = ())
     t_cam.start()
 
+    while len(current_targets) == 0:
+        update_targets()
+        time.sleep(0.5)
     
+    goto(Points[current_targets[0]])
+
 
     
 
