@@ -291,10 +291,10 @@
                 .then(response => response.json())
                 .then(data => {
                     // On remplit les balises HTML
-                    document.getElementById('posX').innerText = "X: " + data.x;
-                    document.getElementById('posY').innerText = "Y: " + data.y;
-                    document.getElementById('alpha').innerText = "Angle: " + data.angle + "°";
-                    document.getElementById('secteur').innerText = "Secteur: " + data.secteur;
+                    document.getElementById('posX').innerText = "X: " + data.pos.x;
+                    document.getElementById('posY').innerText = "Y: " + data.pos.y;
+                    document.getElementById('alpha').innerText = "Angle: " + data.pos.angle + "°";
+                    //document.getElementById('secteur').innerText = "Secteur: " + data.secteur;
 
                     // Mise à jour mode si changé par le serveur
                     if (data.mode !== currentMode) {
