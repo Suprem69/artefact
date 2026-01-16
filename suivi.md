@@ -182,7 +182,7 @@ Chaque tâche identifiée dans le planning initial **doit avoir** des tests asso
 - pouvoir tourner sur n'importe quelle carte Raspberry, ne mettez aucun chemin de fichier en absolu dans votre code ou dans vos tests,
 - si l'installation de dépendances particulières (par pip ou apt) pensez à l'indiquer ou ajouter un script de configuration initiale.
 
-### Tests déplacement (exemple)
+### Tests déplacement
 
 On teste ici la capacité à avancer et reculer de `dist` m et à tourner de `ang` degrés dans les deux sens. On cherche à avooir une erreur sur la distance réel parcouru et l'angle réel de la rotation inférieur à 3%. Pour cela en faisant le test on ajuste les différents paramètre du code pour vérifier ces conditions.
 
