@@ -9,7 +9,7 @@ if __name__ == "__main__":
     c = controller.Controller()
     ctrl = controle_deplacement.Controle_deplacement(c)
     dist = 3
-    ang = 10
+    ang = 180
     #ctrl.deplacer(dist, 50)   # Tester une commande pour avancer de dist m
     time.sleep(2)
     ctrl.tourner(ang, 50)    # Tester une commande pour tourner de ang degré
