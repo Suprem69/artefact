@@ -191,9 +191,11 @@ def main():
     last_print_time = time.time()
 
     while True:
+        """
         if not grab():
             print("No frame")
             break
+        """
         h, w = last_frame.shape[:2]
         corners_list, ids, _ = cv2.aruco.detectMarkers(
             last_frame, arucoDict, parameters=arucoParams
