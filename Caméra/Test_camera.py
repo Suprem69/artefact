@@ -53,11 +53,12 @@ def camera_show_frame():
 
 def grab():
     global camera, last_frame
-    ret, last_frame = camera.read()
-    if not ret:
-        last_frame = []
+    ret, frame = camera.read()
+    if not ret or frame is None:
         return False
+    last_frame = frame
     return True
+
 
 
 def edge_length_px(corners4x2: np.ndarray) -> float:
