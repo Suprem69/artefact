@@ -13,3 +13,6 @@ pour enregistrer les modifs : ctrlO puis Entrer puis ctrlX
 
 pour installer un dossier
 scp -r "C:\chemin\vers\ton\dossier" g5e4@137.194.173.54:/home/g5e4/
+
+pour lancer le script eval finale (se mettre dans le dossier team4):
+python -m logique_controle.evaluation_finale
