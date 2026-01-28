@@ -250,7 +250,7 @@ def main():
                                 current_sector = None
                             # store on instance for later use
                             current_sector = current_sector
-                        except Exception:
+                    except Exception:
                             current_sector = None
 
                     now = time.time()
