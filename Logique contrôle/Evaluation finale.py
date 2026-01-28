@@ -7,6 +7,8 @@ import requests
 import math
 import os
 from urllib import request, error
+import sys
+print(sys.path)
 import Controle_deplacement.controller
 import Controle_deplacement.controle_deplacement
 import Caméra.position_class
