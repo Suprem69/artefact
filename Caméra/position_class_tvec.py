@@ -335,24 +335,24 @@ class get_camera:
                         x_b = float(t_inv[0])
                         y_b = float(t_inv[2])
                         if marker_id==1:
-                            x = x_b
-                            y = 150 - y_b
-                            alpha = (math.pi / 2) - math.radians(horiz_avg)
+                            self.x = x_b
+                            self.y = 150 - y_b
+                            self.alpha = (math.pi / 2) - math.radians(horiz_avg)
 
                         if marker_id==2:
-                            x = 150 - y_b
-                            y = -x_b  
-                            alpha = - math.radians(horiz_avg)                 
+                            self.x = 150 - y_b
+                            self.y = -x_b  
+                            self.alpha = - math.radians(horiz_avg)                 
 
                         if marker_id==3:
-                            x = -x_b 
-                            y = y_b - 150
-                            alpha = - (math.pi / 2) - math.radians(horiz_avg)
+                            self.x = -x_b 
+                            self.y = y_b - 150
+                            self.alpha = - (math.pi / 2) - math.radians(horiz_avg)
                         
                         if marker_id==4:
-                            x = y_b-150
-                            y = x_b
-                            alpha = math.pi - math.radians(horiz_avg)   # ou -math.pi - ...
+                            self.x = y_b-150
+                            self.y = x_b
+                            self.alpha = math.pi - math.radians(horiz_avg)   # ou -math.pi - ...
                         # append raw values to buffers and compute sliding averages
 
                         if len(self.x_buffer) > 0:
