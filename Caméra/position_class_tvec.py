@@ -366,29 +366,25 @@ class get_camera:
 
 
 
-                        # determine current sector for (x,y) in world coords
-                        try:
-                            if self.x > 0:
-                                ang_deg = math.degrees(math.atan2(self.y, self.x))
-                                if 90.0 >= ang_deg > 45.0:
-                                    current_sector = "A"
-                                elif 45.0 >= ang_deg > 0.0:
-                                    current_sector = "B"
-                                elif 0.0 >= ang_deg > -45.0:
-                                    current_sector = "C"
-                                elif -45.0 >= ang_deg > -90.0:
-                                    current_sector = "D"
-                            elif self.x<0 and self.y>0:
-                                current_sector = "A"
-                            elif self.x<0 and self.y<0:
-                                current_sector = "D"                        
-                            else:
-                                current_sector = None
-                            # store on instance for later use
-                            self.current_sector = current_sector
-                        except Exception:
-                            current_sector = None
-                            self.current_sector = None
+                        current_sector = 0
+                        if self.y>0 and self.x>0 and self.x<self.y: 
+                        current_sector = "A"
+                        elif self.y>0 and self.x>0 and self.x>self.y:
+                            current_sector = "B"
+                        elif self.y<0 and self.x>0 and abs(self.y)<self.x:
+                            current_sector = "C"
+                        elif self.y<0 and self.x>0 and abs(self.y)>self.x:
+                            current_sector = "D"   
+                        elif self.y<0 and abs(self.y)>abs(self.x):
+                            current_sector = "E"
+                        elif self.y<0 and abs(self.y)<abs(self.x):
+                            current_sector = "F"
+                        elif self.y>0 and abs(self.x)>self.y:
+                            current_sector = "G" 
+                        elif self.y>0 and abs(self.x)<self.y:
+                            current_sector = "H"    
+                        self.current_sector = current_sector
+
 
         return(marker_id,self.x,self.y,self.alpha,self.current_sector) # id=-1 si aucune balise détectée
 

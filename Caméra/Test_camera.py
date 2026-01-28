@@ -238,27 +238,24 @@ def main():
 
     #determine current sector for (x,y) in world coords
                     current_sector = 0
-                    try:
-                        ang_deg = math.degrees(math.atan2(y, x))
-                        if 180.0 >= ang_deg > 135.0:
-                            current_sector = "G" 
-                        elif 135.0 >= ang_deg > 90:
-                            current_sector = "H"
-                        elif 90.0 >= ang_deg > 45.0:
-                            current_sector = "A"
-                        elif 45.0 >= ang_deg > 0.0:
-                            current_sector = "B"
-                        elif 0.0 >= ang_deg > -45.0:
-                            current_sector = "C"
-                        elif -45.0 >= ang_deg > -90.0:
-                            current_sector = "D"                        
-                        elif -90.0 >= ang_deg > -135.0:
-                            current_sector = "E"
-                        elif -180.0 >= ang_deg > -135.0:
-                            current_sector = "F"
-                            # store on instance for later use
-                    except Exception:
-                            current_sector = 0
+                    if y>0 and x>0 and x<y: 
+                        current_sector = "A"
+                    elif y>0 and x>0 and x>y:
+                        current_sector = "B"
+                    elif y<0 and x>0 and abs(y)<x:
+                        current_sector = "C"
+                    elif y<0 and x>0 and abs(y)>x:
+                        current_sector = "D"   
+                    elif y<0 and abs(y)>abs(x):
+                        current_sector = "E"
+                    elif y<0 and abs(y)<abs(x):
+                        current_sector = "F"
+                    elif y>0 and abs(x)>y:
+                        current_sector = "G" 
+                    elif y>0 and abs(x)<y:
+                        current_sector = "H"                     
+
+                            # store on instance f
 
                     if now - last_print_time >= 2.0:
                         print(f"[POS] x = {x_avg:.1f} cm | y = {y_avg:.1f} cm | alpha = {math.degrees(alpha):.1f} deg ")
