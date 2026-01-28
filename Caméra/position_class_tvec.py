@@ -344,7 +344,7 @@ class get_camera:
                             y = x_b  
                             alpha = - math.radians(horiz_avg)                 
 
-                       if marker_id==3:
+                        if marker_id==3:
                             x = x_b 
                             y = y_b - 150
                             alpha = - (math.pi / 2) - math.radians(horiz_avg)
