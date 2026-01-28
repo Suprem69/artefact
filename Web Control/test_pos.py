@@ -1,5 +1,3 @@
-
-
 import sys
 import json
 from urllib import request, error

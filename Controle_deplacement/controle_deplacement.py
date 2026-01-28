@@ -8,7 +8,7 @@ class Controle_deplacement:
 
         # paramètres à ajuster plus tard sur le robot réel
         self.rayon = 0.0325             # en mètres
-        self.ecart_roues = 0.35       # distance entre roues
+        self.ecart_roues = 0.31       # distance entre roues
         self.ticks_par_tour = 3800      # à ajuster
         self.vitesse_max = 100          # PWM max
         self.Kp = 0.3                   # gain de correction de la vitesse des roues
@@ -73,24 +73,34 @@ class Controle_deplacement:
         # idem: accumulate deltas to obtain total ticks for rotation
         total_gauche = 0
         total_droite = 0
-        
-        while angle > 60 :
-            angle -= 60
-            self.tourner(60)
-
-        while angle < -60 :
-            angle += 60
-            self.tourner(-60)
 
         if angle > 0:
-            self.tourner_gauche(vitesse)
+            s_vg = -1
+            s_vd = 1
         else :
-            self.tourner_droite(vitesse)
+            s_vg = 1
+            s_vd = -1
+
+        self.ctrl.set_raw_motor_speed(s_vg * vitesse, s_vd * vitesse)
 
         while True:
             delta_g, delta_d = self._get_relative_ticks(rel)
             total_gauche += delta_g
             total_droite += delta_d
+            print("gauche = ", total_gauche)
+            print("droite = ", total_droite)
+
+            erreur = (s_vg * total_gauche) - (s_vd *total_droite)
+            correction = self.Kp * erreur
+            
+            vg = vitesse - correction
+            vd = vitesse + correction
+
+            vg = s_vg * max(-self.vitesse_max, min(self.vitesse_max, vg))
+            vd = s_vd * max(-self.vitesse_max, min(self.vitesse_max, vd))
+
+            self.ctrl.set_raw_motor_speed(vg, vd)
+            
             if abs(total_gauche) >= abs(nb_ticks) or abs(total_droite) >= abs(nb_ticks):
                 break
             time.sleep(0.01)
