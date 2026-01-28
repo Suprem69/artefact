@@ -8,7 +8,7 @@ class Controle_deplacement:
 
         # paramètres à ajuster plus tard sur le robot réel
         self.rayon = 0.0325             # en mètres
-        self.ecart_roues = 0.35       # distance entre roues
+        self.ecart_roues = 0.32       # distance entre roues
         self.ticks_par_tour = 3800      # à ajuster
         self.vitesse_max = 100          # PWM max
         self.Kp = 0.3                   # gain de correction de la vitesse des roues
@@ -76,11 +76,11 @@ class Controle_deplacement:
         
         while angle > 60 :
             angle -= 60
-            self.tourner(60)
+            self.tourner(60, vitesse)
 
         while angle < -60 :
             angle += 60
-            self.tourner(-60)
+            self.tourner(-60, vitesse)
 
         if angle > 0:
             self.tourner_gauche(vitesse)
