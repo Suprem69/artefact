@@ -3,12 +3,12 @@ import time
 import math
 import control_deplacement.controller
 import control_deplacement.controle_deplacement
-import Caméra.position_class_tvec
+import Caméra.position_class_tvec_copieV1
 
 i2c_bus = 8
 c = control_deplacement.controller.Controller(i2c_bus)
 ctrl = control_deplacement.controle_deplacement.Controle_deplacement(c)
-cam = Caméra.position_class_tvec.get_camera()
+cam = Caméra.position_class_tvec_copieV1.get_camera()
 
 
 # Vitesses
