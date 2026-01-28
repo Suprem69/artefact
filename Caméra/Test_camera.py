@@ -246,8 +246,8 @@ def main():
                                 current_sector = "C"
                             elif -45.0 >= ang_deg > -90.0:
                                 current_sector = "D"                        
-                            else:
-                                current_sector = None
+                        else:
+                            current_sector = None
                             # store on instance for later use
                             current_sector = current_sector
                     except Exception:
@@ -256,6 +256,7 @@ def main():
                     now = time.time()
                     if now - last_print_time >= 2.0:
                         print(f"[POS] x = {x_avg:.1f} cm | y = {y_avg:.1f} cm | alpha = {math.degrees(alpha):.1f} deg ")
+                        print(ang_deg)
                         print(current_sector)
                         last_print_time = now
 
