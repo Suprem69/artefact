@@ -255,7 +255,7 @@ def main():
                             current_sector = "F"
                             # store on instance for later use
                     except Exception:
-                            current_sector = None
+                            current_sector = 0
 
                     now = time.time()
                     if now - last_print_time >= 2.0:
