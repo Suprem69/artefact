@@ -5,7 +5,7 @@ import time
 import sys
 
 # Importation de votre interface existante
-from wattmeter import (
+from wattmetre.wattmeter import (
     init_wattmeter,
     lire_tension,
     WattmeterError,
