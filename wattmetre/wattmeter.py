@@ -10,7 +10,7 @@
 #   - puissance: milliwatts (mW)
 
 import time
-from DFRobot_INA219 import INA219
+from wattmetre.DFRobot_INA219 import INA219
 
 # Bus I2C utilisé sur ce robot.
 # Remarque: sur votre configuration, le bus 1 (I2C matériel) peut tomber après
