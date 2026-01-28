@@ -30,7 +30,7 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
             except: self.send_error(404)
 
         # API STATUS (C'est ici que l'interface récupère X et Y)
-        elif self.path == '/status/robot':
+        elif self.path.startswith('/status/robot'):
             status = {
                 "mode": "/",
                 # On envoie la position actuelle (mise à jour par le thread odométrie)
