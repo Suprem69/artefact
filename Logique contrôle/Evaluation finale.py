@@ -25,8 +25,8 @@ current_targets = []    # Liste des drapeaux à trouver
 # --- INITIALISATION MOTEURS & CAMÉRA ---
 
 i2c_bus = 8
-c = Controle_deplacement.controller.Controller(i2c_bus)
-ctrl = Controle_deplacement.controle_deplacement.Controle_deplacement(robot_controller)
+c = Controle_deplacement.controller(i2c_bus)
+ctrl = Controle_deplacement.controle_deplacement(c)
 cam = Caméra.position_class.get_camera()
 
 Dico_com = {"coo" : (x,y), "balises_reperees" : {}, "balise_valide" : False, "cycle_fini": False, "Chef" : False}
@@ -106,15 +106,28 @@ def goto(a,b):
 
         
     
-def repairage():
-    global x, y, alpha, cam_on
-    cam_on = True
-    while cam_on :
-        id, x_t, y_t, alpha_t, _ = cam.detect_position()
-        if id == 1 or id == 2 or id == 3 or id == 4:
-            x, y, alpha = x_t, y_t, alpha_t
-        time.sleep(0.5)
+def reperage():
+    global x,y,alpha
+    """ Tourne sur soi-même pour se recaler sur une balise connue """
+    print("[REPERAGE1] Recalage vers 1...")
+    if not robot_motors: return
+    start = time.time()
 
+    while time.time() - start < 50: # Max 10s de recherche
+        mid, cx, cy, calpha, _ = cam.detect_position() # (id, x, y, alpha, zone)
+        print(mid)
+        if mid == 1:
+            print(f"[REPERAGE1] Recalé sur balise {mid}")
+            print(f"[REPERAGE1] x={cx} y={cy} alpha={calpha}")
+            envoyer_requette(cx, cy) # Mise à jour officielle
+            break
+        ctrl.tourner_droite(DEFAULT_MOTOR_SPEED_TURN)
+
+    ctrl.stop()
+    x = cx
+    y = cy
+    alpha = calpha
+    return cx,cy,calpha
 
 
 def code_auto():
