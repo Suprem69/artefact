@@ -234,7 +234,10 @@ def main():
                         y_avg = sum(y_buffer) / len(y_buffer)
                     else:
                         y_avg = 0.0
-   
+                    now = time.time()
+                    if now - last_print_time >= 2.0:
+                        print(f"[POS] x = {x_avg:.1f} cm | y = {y_avg:.1f} cm | alpha = {math.degrees(alpha):.1f} deg ")
+                        last_print_time = now
 """                                         
     #determine current sector for (x,y) in world coords
                     try:
@@ -259,11 +262,7 @@ def main():
                     except Exception:
                             current_sector = 0
 """
-                    now = time.time()
-                    if now - last_print_time >= 2.0:
-                        print(f"[POS] x = {x_avg:.1f} cm | y = {y_avg:.1f} cm | alpha = {math.degrees(alpha):.1f} deg ")
-                        #print(current_sector)
-                        last_print_time = now
+
 
                     
 """
