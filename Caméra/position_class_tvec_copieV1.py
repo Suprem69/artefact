@@ -354,7 +354,8 @@ class get_camera:
                             self.y = x_b
                             self.alpha = math.pi - math.radians(horiz_avg)   # ou -math.pi - ...
                         # append raw values to buffers and compute sliding averages
-
+                        self.x_buffer.append(self.x)
+                        self.y_buffer.append(self.y)
                         if len(self.x_buffer) > 0:
                             self.x = sum(self.x_buffer) / len(self.x_buffer)
                         else:
