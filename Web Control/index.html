@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta charset="utf-8"/>
-    <title>Web Server</title>
+    <title>Interface web g5e4</title>
     <!-- Empêcher le zoom et le comportement tactile par défaut sur mobile -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 
@@ -71,65 +71,98 @@
             text-align: center;
             font-family: sans-serif;
             color: #333;
-            margin-bottom: -30px;
+            margin-bottom: -50px;
         }
         div.typecontrol input{
                 border: solid 3px black;
         }
+        div.interface {
+            display: flex;
+            justify-content: center; /* centre horizontalement */
+            align-items: center;     /* centre verticalement */
+            gap: 30vh;              /* espace entre menu et position */
+            height: 100vh;           /* centre dans toute la hauteur de l’écran */
+        }
+        div.position{
+            border-style: solid;
+            border-width: 3px;
+            border-color: purple;
+            border-radius: 10px;
+            padding:20px
+        }
+        div.menu{
+            border-style: solid;
+            border-width: 2px;
+            border-color: black;
+            border-radius: 5px;
+        }
+        
     </style>
 </head>
 
 <body oncontextmenu="return false;"> <!-- Empêche le clic droit -->
-
-    <div class="info">
-        <div class="typecontrol">
-            <div class="auto">
-                <p> <input class="auto_button" id="auto" type="button" value="Auto"/> </p>
+    <div class="interface">
+        <div class="gauche">
+            <div class="titre">
+                <p>G5E4</p>
             </div>
-            <div class="manuel">
-                <p> <input class="manuel_button" id="manuel" type="button" value="Manuel"/> </p>
+            <div class="position">
+                
+                <p id="posX">X: __</p>
+                <p id="posY">Y: __</p>
+                <p id="alpha">Angle: __</p>
+                <p id="secteur">Secteur: __</p>
                 
             </div>
         </div>
-        <h2>Pilotage Manuel</h2>
-        <p>Maintenez le bouton ou Z,Q,S,D pour bouger.</p>
-    </div>
-
-    <section class="panneau">
-        <section class="commandes">
-
-            <!-- HAUT : AVANCER -->
-            <div class="haut">
-                <div class="btnA">
-                    <p> <input id="forward" type="button" value="Avancer"/> </p>
+            
+        <div class="menu">
+            <div class="info">
+                <div class="typecontrol">
+                    <div class="auto">
+                        <p> <input class="auto_button" id="auto" type="button" value="Auto"/> </p>
+                    </div>
+                    <div class="manuel">
+                        <p> <input class="manuel_button" id="manuel" type="button" value="Manuel"/> </p>
+                        
+                    </div>
                 </div>
+                <h2>Pilotage Manuel</h2>
+                <p>Maintenez le bouton ou Z,Q,S,D pour bouger.</p>
             </div>
 
-            <!-- MILIEU : GAUCHE / STOP / DROITE -->
-            <div class="milieu">
-                <div class="btnB">
-                    <p> <input class="gauche" id="gauche" type="button" value="Gauche"/> </p>
-                </div>
-                <div class="btnB">
-                    <p> <input id="droite" type="button" value="Droite"/> </p>
-                </div>
-            </div>
+            <section class="panneau">
+                <section class="commandes">
 
-            <!-- BAS : RECULER -->
-            <div class="bas">
-                <div class="btnA">
-                    <p> <input id="back" type="button" value="Reculer"/> </p>
-                </div>
-            </div>
+                    <!-- HAUT : AVANCER -->
+                    <div class="haut">
+                        <div class="btnA">
+                            <p> <input id="forward" type="button" value="Avancer"/> </p>
+                        </div>
+                    </div>
 
-        </section>
-    </section>
+                    <!-- MILIEU : GAUCHE / STOP / DROITE -->
+                    <div class="milieu">
+                        <div class="btnB">
+                            <p> <input class="gauche" id="gauche" type="button" value="Gauche"/> </p>
+                        </div>
+                        <div class="btnB">
+                            <p> <input id="droite" type="button" value="Droite"/> </p>
+                        </div>
+                    </div>
 
-    <div class="position">
-        <p id="posX">X:</p>
-        <p id="posY">Y:</p>
-        <p id="alpha">Angle:</p>
-        <p id="secteur">Secteur:</p>
+                    <!-- BAS : RECULER -->
+                    <div class="bas">
+                        <div class="btnA">
+                            <p> <input id="back" type="button" value="Reculer"/> </p>
+                        </div>
+                    </div>
+
+                </section>
+            </section>
+        </div>
+
+        
     </div>
 
     <section class="consommation">
