@@ -73,6 +73,14 @@ class Controle_deplacement:
         # idem: accumulate deltas to obtain total ticks for rotation
         total_gauche = 0
         total_droite = 0
+        
+        while angle > 60 :
+            angle -= 60
+            self.tourner(60)
+
+        while angle < -60 :
+            angle += 60
+            self.tourner(-60)
 
         if angle > 0:
             self.tourner_gauche(vitesse)
