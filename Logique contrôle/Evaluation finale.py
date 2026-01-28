@@ -10,6 +10,7 @@ from urllib import request, error
 import Controle_deplacement.controller
 import Controle_deplacement.controle_deplacement
 import Caméra.position_class
+from wattmetre.charge_repos import BatteryChargeEstimator
 
 # ==============================================================================
 # 1. CONFIGURATION & ETAT
@@ -24,6 +25,10 @@ TIMEOUT = 3
 # État du mode (Sécurité)
 current_mode = "manuel" # 'manuel' ou 'auto'
 current_targets = []    # Liste des drapeaux à trouver
+
+# État batterie (SoC)
+battery_estimator = None
+soc_pourcent = None
 
 # --- INITIALISATION MOTEURS & CAMÉRA ---
 
@@ -113,7 +118,8 @@ def reperage():
     global x,y,alpha
     """ Tourne sur soi-même pour se recaler sur une balise connue """
     print("[REPERAGE1] Recalage vers 1...")
-    if not robot_motors: return
+    if not robot_motors: 
+        return
     start = time.time()
 
     while time.time() - start < 50: # Max 10s de recherche
@@ -207,7 +213,7 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
         self.end_headers()
 
     def do_GET(self):
-        global x,y,alpha
+        global x,y,alpha, soc_pourcent
         if self.path == '/' or self.path.startswith('/index'):
             try:
                 fname = 'index.html' if os.path.exists('index.html') else 'html_manuel_seul.html'
@@ -221,7 +227,8 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
             status = {
                 "mode": current_mode,
                 # On envoie la position actuelle (mise à jour par le thread odométrie)
-                "pos": {"x": int(x), "y": int(y), "angle": int(math.degrees(alpha))%360}
+                "pos": {"x": int(x), "y": int(y), "angle": int(math.degrees(alpha))%360},
+                "soc_pourcent": soc_pourcent,
             }
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
@@ -303,6 +310,10 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
             self.send_error(404)
 
 if __name__ == "__main__":
+    # 0. Initialisation SoC batterie
+    battery_estimator = BatteryChargeEstimator()
+    soc_pourcent = battery_estimator.estimation_charge()
+
     # 1. Lancer le thread Auto
     t = threading.Thread(target=thread_auto_loop, daemon=True)
     t.start()
