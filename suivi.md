@@ -218,7 +218,7 @@ Lancement du test:
 python3 test_pos.py X Y alpha
 ```
 
-Le script retourne la valeur 0 si succès ou 1 si échec et met à jour l'interface web.
+Le script affiche un status "ok" si la rasp récupère bien la position. Ce test fonctionne, on peut modifer la position en temps réel sur l'interface par une requête.
 
 
 
