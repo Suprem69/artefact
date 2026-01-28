@@ -237,6 +237,7 @@ def main():
                     now = time.time()
 
     #determine current sector for (x,y) in world coords
+                    current_sector = 0
                     try:
                         ang_deg = math.degrees(math.atan2(y, x))
                         if 180.0 >= ang_deg > 135.0:
