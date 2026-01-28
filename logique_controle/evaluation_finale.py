@@ -120,19 +120,19 @@ def reperage():
     global x,y,alpha
     """ Tourne sur soi-même pour se recaler sur une balise connue """
     print("[REPERAGE1] Recalage vers 1...")
-    if not robot_motors: 
-        return
+    if not ctrl: 
+        return 
     start = time.time()
 
-    while time.time() - start < 50: # Max 10s de recherche
+    while time.time() - start < 50: # Max 50s de recherche
         mid, cx, cy, calpha, _ = cam.detect_position() # (id, x, y, alpha, zone)
-        print(mid)
-        if mid == 1:
+        print(f"[REPERAGE1] id detecte : {mid}") # id=-1 si aucune balise detectee
+        if mid in [1,2,3,4]:
             print(f"[REPERAGE1] Recalé sur balise {mid}")
             print(f"[REPERAGE1] x={cx} y={cy} alpha={calpha}")
             envoyer_requette(cx, cy) # Mise à jour officielle
             break
-        ctrl.tourner_droite(DEFAULT_MOTOR_SPEED_TURN)
+        ctrl.ctrl.tourner(DEFAULT_MOTOR_SPEED_TURN, 30)
 
     ctrl.stop()
     x = cx
@@ -183,8 +183,8 @@ def code_auto():
 
 
 def race_mode():
-    t = threading.Thread(target = ctrl.deplacer, args = (20, DEFAULT_MOTOR_SPEED_MOVE))
-    t.start()
+    r = threading.Thread(target = ctrl.deplacer, args = (20, 100))  # avancer de 20 metres a vitesse 100
+    r.start()
 
 
 
@@ -282,7 +282,7 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
                 if cmd_type == "manuel":
                     current_mode = "manuel"
                     print(">>> PASSAGE MANUEL <<<")
-                    if robot_motors: robot_motors.stop()
+                    if ctrl: ctrl.stop()
                     self._set_headers(200)
                     return
 
@@ -292,18 +292,18 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
                     return
 
                 # --- EXECUTION MOTEUR (Seulement en Manuel) ---
-                if not robot_motors:
+                if not ctrl:
                     self._set_headers(200); return
 
                 # Lecture vitesse
                 try: speed = int(query.get('val', [DEFAULT_MOTOR_SPEED_MOVE])[0])
                 except: speed = DEFAULT_MOTOR_SPEED_MOVE
 
-                if cmd_type == "avancer": robot_motors.avancer(speed)
-                elif cmd_type == "reculer": robot_motors.reculer(speed)
-                elif cmd_type == "gauche": robot_motors.tourner_gauche(DEFAULT_MOTOR_SPEED_TURN)
-                elif cmd_type == "droite": robot_motors.tourner_droite(DEFAULT_MOTOR_SPEED_TURN)
-                elif cmd_type == "stop": robot_motors.stop()
+                if cmd_type == "avancer": ctrl.avancer(speed)
+                elif cmd_type == "reculer": ctrl.reculer(speed)
+                elif cmd_type == "gauche": ctrl.tourner_gauche(DEFAULT_MOTOR_SPEED_TURN)
+                elif cmd_type == "droite": ctrl.tourner_droite(DEFAULT_MOTOR_SPEED_TURN)
+                elif cmd_type == "stop": ctrl.stop()
 
                 self._set_headers(200)
 
