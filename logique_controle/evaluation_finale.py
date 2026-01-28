@@ -37,8 +37,10 @@ c = control_deplacement.controller.Controller(i2c_bus)
 ctrl = control_deplacement.controle_deplacement.Controle_deplacement(c)
 cam = Caméra.position_class.get_camera()
 
+################################INITIALISATION POSITION DEPART
 x=0
 y=0
+alpha=0
 
 Dico_com = {"coo" : (x,y), "balises_reperees" : {}, "balise_valide" : False, "cycle_fini": False, "Chef" : False}
 
