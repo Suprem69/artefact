@@ -238,7 +238,7 @@ def main():
 
     #determine current sector for (x,y) in world coords
                     current_sector = 0
-                    elif y>0 and x>0 and x<y: 
+                    if y>0 and x>0 and x<y: 
                         current_sector = "A"
                     elif y>0 and x>0 and x>y:
                         current_sector = "B"
@@ -250,7 +250,7 @@ def main():
                         current_sector = "E"
                     elif y<0 and abs(y)<abs(x):
                         current_sector = "F"
-                    if y>0 and abs(x)>y:
+                    elif y>0 and abs(x)>y:
                         current_sector = "G" 
                     elif y>0 and abs(x)<y:
                         current_sector = "H"                     
