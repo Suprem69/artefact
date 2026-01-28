@@ -1,9 +1,9 @@
-import controller
+import control_deplacement.controller
 import time
 
 
 class Controle_deplacement:
-    def __init__(self, ctrl : controller.Controller):
+    def __init__(self, ctrl : control_deplacement.controller.Controller):
         self.ctrl = ctrl
 
         # paramètres à ajuster plus tard sur le robot réel
