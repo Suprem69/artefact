@@ -32,7 +32,7 @@ arucoParams = cv2.aruco.DetectorParameters_create()
 def camera_open(name=0):
     global camera
     #camera = cv2.VideoCapture(name)
-    camera = cv2.VideoCapture("/dev/video0", cv2.CAP_V4L2)
+    camera = cv2.VideoCapture("/dev/video10", cv2.CAP_V4L2)
     print("isOpened:", camera.isOpened())
     if not camera.isOpened():
         raise RuntimeError("Cannot open /dev/video0")
