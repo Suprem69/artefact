@@ -247,7 +247,7 @@ def main():
                             elif -45.0 >= ang_deg > -90.0:
                                 current_sector = "D"                        
                         if x<0:
-                            if -45.0 >= ang_deg > -90.0:
+                            if 90.0 >= ang_deg > 45.0:
                                 current_sector = "E"   
                             current_sector = None
                             # store on instance for later use
