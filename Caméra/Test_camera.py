@@ -235,7 +235,8 @@ def main():
                     else:
                         y_avg = 0.0
    
-   """                                         # determine current sector for (x,y) in world coords
+"""                                         
+    #determine current sector for (x,y) in world coords
                     try:
                         ang_deg = math.degrees(math.atan2(y, x))
                         if 180.0 >= ang_deg > 135.0:
