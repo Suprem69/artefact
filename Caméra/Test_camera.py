@@ -32,7 +32,7 @@ arucoParams = cv2.aruco.DetectorParameters_create()
 def camera_open(name=0):
     global camera
     #camera = cv2.VideoCapture(name)
-    camera = cv2.VideoCapture("/dev/video1", cv2.CAP_V4L2)
+    camera = cv2.VideoCapture("/dev/video0", cv2.CAP_V4L2)
     print("isOpened:", camera.isOpened())
     if not camera.isOpened():
         raise RuntimeError("Cannot open /dev/video0")
@@ -235,26 +235,8 @@ def main():
                     else:
                         y_avg = 0.0
                     now = time.time()
-                    try:
-                        if x > 0:
-                            ang_deg = math.degrees(math.atan2(y, x))
-                            if 90.0 >= ang_deg > 45.0:
-                                current_sector = "A"
-                            elif 45.0 >= ang_deg > 0.0:
-                                current_sector = "B"
-                            elif 0.0 >= ang_deg > -45.0:
-                                current_sector = "C"
-                            elif -45.0 >= ang_deg > -90.0:
-                                current_sector = "D"                     
-                        else:
-                            current_sector = None
-                            # store on instance for later use
-                            current_sector = current_sector
-                    except Exception:
-                        current_sector = None
-                        current_sector = None
                     if now - last_print_time >= 2.0:
-                        print(f"[POS] x = {x_avg:.1f} cm | y = {y_avg:.1f} cm | alpha = {math.degrees(alpha):.1f} deg | sector = {current_sector:.1f}")
+                        print(f"[POS] x = {x_avg:.1f} cm | y = {y_avg:.1f} cm | alpha = {math.degrees(alpha):.1f} deg")
                         last_print_time = now
 
                     
