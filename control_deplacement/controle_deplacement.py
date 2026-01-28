@@ -22,6 +22,12 @@ class Controle_deplacement:
     def stop(self):
         self.ctrl.standby()
 
+    def avancer(self, speed=30):
+        self.ctrl.set_raw_motor_speed(speed,speed)
+
+    def reculer(self, speed=30):
+        self.ctrl.set_raw_motor_speed(-speed,-speed)
+
     def deplacer(self, distance, vitesse):
         nb_ticks = self._ticks_par_distance(abs(distance))
         print("nb ticks=", nb_ticks)

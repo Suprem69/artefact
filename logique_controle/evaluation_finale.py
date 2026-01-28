@@ -184,7 +184,7 @@ def code_auto():
 
 
 def race_mode():
-    r = threading.Thread(target = ctrl.deplacer, args = (20, 100))  # avancer de 20 metres a vitesse 100
+    r = threading.Thread(target = ctrl.avancer, args = (100))  # avancer a vitesse 100
     r.start()
 
 
