@@ -246,9 +246,9 @@ def main():
                         current_sector = "A"
                     elif y>0 and x>0 and x>y:
                         current_sector = "B"
-                    elif y<0 and abs(y)<x:
+                    elif y<0 and x>0 and abs(y)<x:
                         current_sector = "C"
-                    elif y<0 and abs(y)>x:
+                    elif y<0 and x>0 abs(y)>x:
                         current_sector = "D"                        
                     elif y<0 and abs(y)>abs(x):
                         current_sector = "E"
