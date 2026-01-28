@@ -6,6 +6,7 @@ import json
 import requests
 import math
 import os
+from urllib import request, error
 import Controle_deplacement.controller
 import Controle_deplacement.controle_deplacement
 import Caméra.position_class
@@ -17,6 +18,8 @@ import Caméra.position_class
 SERVER_PORT = 8000
 API_URL = "http://proj103.r2.enst.fr/api"
 
+SERVER_URL = "http://137.194.173.54:8000/status/robot"
+TIMEOUT = 3
 
 # État du mode (Sécurité)
 current_mode = "manuel" # 'manuel' ou 'auto'
@@ -127,13 +130,41 @@ def reperage():
     x = cx
     y = cy
     alpha = calpha
+    #envoi de la position au serveur
+
+    payload = {
+        "x": x,
+        "y": y,
+        "alpha": alpha
+    }
+
+    data = json.dumps(payload).encode("utf-8")
+
+    req = request.Request(
+        SERVER_URL,
+        data=data,
+        headers={
+            "Content-Type": "application/json",
+            "Content-Length": str(len(data))
+        },
+        method="POST"
+    )
+
+    try:
+        with request.urlopen(req, timeout=TIMEOUT) as response:
+            pass
+    except error.HTTPError as e:
+        pass
+    except error.URLError as e:
+        pass
+        
     return cx,cy,calpha
 
 
 def code_auto():
     global x, y, alpha, cam_on
     cam_on = False
-    t_cam = threading.Thread(target = repairage, args = ())
+    t_cam = threading.Thread(target = reperage, args = ())
     t_cam.start()
 
     while len(current_targets) == 0:
@@ -176,6 +207,7 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
         self.end_headers()
 
     def do_GET(self):
+        global x,y,alpha
         if self.path == '/' or self.path.startswith('/index'):
             try:
                 fname = 'index.html' if os.path.exists('index.html') else 'html_manuel_seul.html'
@@ -185,19 +217,45 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
             except: self.send_error(404)
 
         # API STATUS (C'est ici que l'interface récupère X et Y)
-        elif self.path == '/status/robot':
+        elif self.path.startswith('/status/robot'):
             status = {
                 "mode": current_mode,
                 # On envoie la position actuelle (mise à jour par le thread odométrie)
-                "pos": {"x": int(x), "y": int(y), "angle": int(math.degrees(alpha))},
-                "msg": "En cours" if current_mode == 'auto' else "Prêt"
+                "pos": {"x": int(x), "y": int(y), "angle": int(math.degrees(alpha))%360}
             }
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
             self.wfile.write(json.dumps(status).encode('utf-8'))
         else:
             self.send_error(404)
 
     def do_POST(self):
         global current_mode
+        global x,y,alpha
+
+        if self.path.startswith('/status/robot'):
+
+            try:
+                content_length = int(self.headers.get('Content-Length', 0))
+                body = self.rfile.read(content_length)
+                data = json.loads(body.decode('utf-8'))
+
+                x = data.get("x")
+                y = data.get("y")
+                alpha = data.get("alpha")
+                
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(b'{"status":"ok"}')
+
+            except Exception as e:
+                print(f"Erreur POST: {e}")
+                self.send_error(500)
+        else:
+            self.send_error(404)
+
         if self.path.startswith('/commandes'):
             try:
                 query = parse_qs(urlparse(self.path).query)

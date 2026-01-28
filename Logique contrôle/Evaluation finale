@@ -7,12 +7,14 @@ import requests
 import math
 import os
 
+
 # ==============================================================================
 # 1. CONFIGURATION & ETAT
 # ==============================================================================
 
 SERVER_PORT = 8000
 API_URL = "http://proj103.r2.enst.fr/api"
+
 
 
 # État du mode (Sécurité)
