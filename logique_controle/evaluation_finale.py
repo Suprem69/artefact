@@ -37,6 +37,7 @@ c = control_deplacement.controller.Controller(i2c_bus)
 ctrl = control_deplacement.controle_deplacement.Controle_deplacement(c)
 cam = Caméra.position_class.get_camera()
 
+global x,y
 Dico_com = {"coo" : (x,y), "balises_reperees" : {}, "balise_valide" : False, "cycle_fini": False, "Chef" : False}
 
 # Vitesses
