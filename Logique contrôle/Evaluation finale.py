@@ -103,7 +103,7 @@ def goto(a,b):
         dx = 5.2 * math.cos(alpha)
         dy = 5.2 * math.sin(alpha)
 
-        t = threading.Thread(target = ctrl.deplacer, args = (d, DEFAULT_MOTOR_SPEED_MOVE))
+        t = threading.Thread(target = ctrl.deplacer, args = (d, 100))
         t.start()
 
         while t.is_alive():
@@ -180,7 +180,9 @@ def code_auto():
     goto(Points[current_targets[0]])
 
 
-    
+def race_mode():
+    t = threading.Thread(target = ctrl.deplacer, args = (20, DEFAULT_MOTOR_SPEED_MOVE))
+    t.start()
 
 
 
