@@ -249,9 +249,7 @@ def main():
                         if x<0:
                             if 90.0 >= ang_deg > 45.0:
                                 current_sector = "E"   
-                            current_sector = None
                             # store on instance for later use
-                            current_sector = current_sector
                     except Exception:
                             current_sector = None
 
