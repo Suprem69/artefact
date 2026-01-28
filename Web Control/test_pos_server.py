@@ -36,6 +36,9 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
                 # On envoie la position actuelle (mise à jour par le thread odométrie)
                 "pos": {"x": int(x), "y": int(y), "angle": int(math.degrees(alpha))},
             }
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
             self.wfile.write(json.dumps(status).encode('utf-8'))
         else:
             self.send_error(404)
