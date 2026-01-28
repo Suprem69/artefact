@@ -221,7 +221,7 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
         global x,y,alpha, soc_pourcent
         if self.path == '/' or self.path.startswith('/index'):
             try:
-                fname = 'index.html' if os.path.exists('logique_controle/index.html') else 'html_manuel_seul.html'
+                fname = 'logique_controle/index.html' if os.path.exists('logique_controle/index.html') else 'html_manuel_seul.html'
                 with open(fname, 'rb') as file:
                     self._set_headers(200)
                     self.wfile.write(file.read())
