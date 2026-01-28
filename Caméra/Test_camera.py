@@ -256,7 +256,6 @@ def main():
                     now = time.time()
                     if now - last_print_time >= 2.0:
                         print(f"[POS] x = {x_avg:.1f} cm | y = {y_avg:.1f} cm | alpha = {math.degrees(alpha):.1f} deg ")
-                        print(ang_deg)
                         print(current_sector)
                         last_print_time = now
 
