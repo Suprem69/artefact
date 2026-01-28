@@ -238,10 +238,6 @@ def main():
 
     #determine current sector for (x,y) in world coords
                     current_sector = 0
-                    if y>0 and abs(x)>y:
-                        current_sector = "G" 
-                    elif y>0 and abs(x)<y:
-                        current_sector = "H"
                     elif y>0 and x>0 and x<y: 
                         current_sector = "A"
                     elif y>0 and x>0 and x>y:
@@ -249,11 +245,16 @@ def main():
                     elif y<0 and x>0 and abs(y)<x:
                         current_sector = "C"
                     elif y<0 and x>0 abs(y)>x:
-                        current_sector = "D"                        
+                        current_sector = "D"   
                     elif y<0 and abs(y)>abs(x):
                         current_sector = "E"
                     elif y<0 and abs(y)<abs(x):
                         current_sector = "F"
+                    if y>0 and abs(x)>y:
+                        current_sector = "G" 
+                    elif y>0 and abs(x)<y:
+                        current_sector = "H"                     
+
                             # store on instance f
 
                     if now - last_print_time >= 2.0:
