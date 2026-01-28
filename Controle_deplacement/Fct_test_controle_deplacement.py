@@ -18,7 +18,7 @@ if __name__ == "__main__":
     time.sleep(0.5)
     ctrl.tourner(ang, 30)    # Tester une commande pour tourner de ang degré
     time.sleep(0.5)
-    ctrl.tourner(-(3*ang), 30)    # Tester une commande pour tourner de ang degré
+    ctrl.tourner(-180, 30)    # Tester une commande pour tourner de ang degré
     time.sleep(0.5)
     #ctrl.tourner(-ang, 50)   # Tester un commande pour tourner de ang degré mais dans l'autre sens
     time.sleep(2)
