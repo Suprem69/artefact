@@ -29,7 +29,7 @@ arucoDict = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_6X6_50)
 arucoParams = cv2.aruco.DetectorParameters_create()
 
 
-def camera_open(name=0):
+def camera_open(name=10):
     global camera
     #camera = cv2.VideoCapture(name)
     camera = cv2.VideoCapture("/dev/video10", cv2.CAP_V4L2)
