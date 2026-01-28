@@ -234,9 +234,28 @@ def main():
                         y_avg = sum(y_buffer) / len(y_buffer)
                     else:
                         y_avg = 0.0
+                                            # determine current sector for (x,y) in world coords
+                    try:
+                        if x > 0:
+                            ang_deg = math.degrees(math.atan2(y, x))
+                            if 90.0 >= ang_deg > 45.0:
+                                current_sector = "A"
+                            elif 45.0 >= ang_deg > 0.0:
+                                current_sector = "B"
+                            elif 0.0 >= ang_deg > -45.0:
+                                current_sector = "C"
+                            elif -45.0 >= ang_deg > -90.0:
+                                current_sector = "D"                        
+                            else:
+                                current_sector = None
+                            # store on instance for later use
+                            current_sector = current_sector
+                        except Exception:
+                            current_sector = None
+
                     now = time.time()
                     if now - last_print_time >= 2.0:
-                        print(f"[POS] x = {x_avg:.1f} cm | y = {y_avg:.1f} cm | alpha = {math.degrees(alpha):.1f} deg")
+                        print(f"[POS] x = {x_avg:.1f} cm | y = {y_avg:.1f} cm | alpha = {math.degrees(alpha):.1f} deg | current sector = {current_sector:.1f}")
                         last_print_time = now
 
                     
