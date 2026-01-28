@@ -235,8 +235,26 @@ def main():
                     else:
                         y_avg = 0.0
                     now = time.time()
+                    try:
+                        if self.x > 0:
+                            ang_deg = math.degrees(math.atan2(self.y, self.x))
+                            if 90.0 >= ang_deg > 45.0:
+                                current_sector = "A"
+                            elif 45.0 >= ang_deg > 0.0:
+                                current_sector = "B"
+                            elif 0.0 >= ang_deg > -45.0:
+                                current_sector = "C"
+                            elif -45.0 >= ang_deg > -90.0:
+                                current_sector = "D"                     
+                        else:
+                            current_sector = None
+                            # store on instance for later use
+                            self.current_sector = current_sector
+                    except Exception:
+                        current_sector = None
+                        self.current_sector = None
                     if now - last_print_time >= 2.0:
-                        print(f"[POS] x = {x_avg:.1f} cm | y = {y_avg:.1f} cm | alpha = {math.degrees(alpha):.1f} deg")
+                        print(f"[POS] x = {x_avg:.1f} cm | y = {y_avg:.1f} cm | alpha = {math.degrees(alpha):.1f} deg | sector = {current_sector:.1f}")
                         last_print_time = now
 
                     

@@ -368,16 +368,15 @@ class get_camera:
 
                         # determine current sector for (x,y) in world coords
                         try:
-                            # only meaningful for the right half of the arena
                             if self.x > 0:
                                 ang_deg = math.degrees(math.atan2(self.y, self.x))
-                                if ang_deg > 45.0:
+                                if 90.0 >= ang_deg > 45.0:
                                     current_sector = "A"
-                                elif ang_deg > 0.0:
+                                elif 45.0 >= ang_deg > 0.0:
                                     current_sector = "B"
-                                elif ang_deg > -45.0:
+                                elif 0.0 >= ang_deg > -45.0:
                                     current_sector = "C"
-                                else:
+                                elif -45.0 >= ang_deg > -90.0:
                                     current_sector = "D"
                             elif self.x<0 and self.y>0:
                                 current_sector = "A"
