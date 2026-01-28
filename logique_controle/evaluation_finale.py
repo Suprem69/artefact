@@ -7,8 +7,10 @@ import requests
 import math
 import os
 from urllib import request, error
-import Controle_deplacement.controller
-import Controle_deplacement.controle_deplacement
+import sys
+print(sys.path)
+import controle_deplacement.controller
+import controle_deplacement.controle_deplacement
 import Caméra.position_class
 from wattmetre.charge_repos import BatteryChargeEstimator
 
@@ -33,8 +35,8 @@ soc_pourcent = None
 # --- INITIALISATION MOTEURS & CAMÉRA ---
 
 i2c_bus = 8
-c = Controle_deplacement.controller(i2c_bus)
-ctrl = Controle_deplacement.controle_deplacement(c)
+c = controle_deplacement.controller(i2c_bus)
+ctrl = controle_deplacement.controle_deplacement(c)
 cam = Caméra.position_class.get_camera()
 
 Dico_com = {"coo" : (x,y), "balises_reperees" : {}, "balise_valide" : False, "cycle_fini": False, "Chef" : False}
