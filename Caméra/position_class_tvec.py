@@ -367,8 +367,8 @@ class get_camera:
 
 
                         current_sector = 0
-                        if self.y>0 and self.x>0 and self.x<self.y: 
-                        current_sector = "A"
+                        if self.y>0 and self.x>0 and self.x<self.y:
+                            current_sector = "A"
                         elif self.y>0 and self.x>0 and self.x>self.y:
                             current_sector = "B"
                         elif self.y<0 and self.x>0 and abs(self.y)<self.x:
