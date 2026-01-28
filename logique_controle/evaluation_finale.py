@@ -7,8 +7,6 @@ import requests
 import math
 import os
 from urllib import request, error
-import sys
-print(sys.path)
 import control_deplacement.controller
 import control_deplacement.controle_deplacement
 import Caméra.position_class
@@ -35,8 +33,8 @@ soc_pourcent = None
 # --- INITIALISATION MOTEURS & CAMÉRA ---
 
 i2c_bus = 8
-c = control_deplacement.controller(i2c_bus)
-ctrl = control_deplacement.controle_deplacement(c)
+c = control_deplacement.controller.Controller(i2c_bus)
+ctrl = control_deplacement.controle_deplacement.Controle_deplacement(c)
 cam = Caméra.position_class.get_camera()
 
 Dico_com = {"coo" : (x,y), "balises_reperees" : {}, "balise_valide" : False, "cycle_fini": False, "Chef" : False}
