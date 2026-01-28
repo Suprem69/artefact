@@ -36,7 +36,7 @@ Dico_com = {"coo" : (x,y), "balises_reperees" : {}, "balise_valide" : False, "cy
 
 # Vitesses
 DEFAULT_MOTOR_SPEED_MOVE = 30
-DEFAULT_MOTOR_SPEED_TURN = 20
+DEFAULT_MOTOR_SPEED_TURN = 30
 
 # Tes points de passage
 Points = { "A": (40, 90), "B": (90, 40), "C": (90, -40), "D": (40, -90) }
