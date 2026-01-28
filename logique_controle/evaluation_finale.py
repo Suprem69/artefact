@@ -49,7 +49,7 @@ DEFAULT_MOTOR_SPEED_MOVE = 30
 DEFAULT_MOTOR_SPEED_TURN = 30
 
 # Tes points de passage
-Points = { "A": (40, 90), "B": (90, 40), "C": (90, -40), "D": (40, -90) }
+Points = { "A": (40, 90), "B": (90, 40), "C": (90, -40), "D": (40, -90), "D": (-40, -90), "E": (-90, -40), "F": (-90, 40), "G": (-40, 90)}
 
 # Balises (pour recalage éventuel)
 LANDMARKS = { 2: (150, 0), 1: (0, 150), 3: (0, -150), 4: (-150, 0) }
