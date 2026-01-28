@@ -75,14 +75,32 @@ class Controle_deplacement:
         total_droite = 0
 
         if angle > 0:
-            self.tourner_gauche(vitesse)
+            s_vg = -1
+            s_vd = 1
         else :
-            self.tourner_droite(vitesse)
+            s_vg = 1
+            s_vd = -1
+
+        self.ctrl.set_raw_motor_speed(s_vg * vitesse, s_vd * vitesse)
 
         while True:
             delta_g, delta_d = self._get_relative_ticks(rel)
             total_gauche += delta_g
             total_droite += delta_d
+            print("gauche = ", total_gauche)
+            print("droite = ", total_droite)
+
+            erreur = (s_vg * total_gauche) - (s_vd *total_droite)
+            correction = self.Kp * erreur
+            
+            vg = vitesse - correction
+            vd = vitesse + correction
+
+            vg = s_vg * max(-self.vitesse_max, min(self.vitesse_max, vg))
+            vd = s_vd * max(-self.vitesse_max, min(self.vitesse_max, vd))
+
+            self.ctrl.set_raw_motor_speed(vg, vd)
+            
             if abs(total_gauche) >= abs(nb_ticks) or abs(total_droite) >= abs(nb_ticks):
                 break
             time.sleep(0.01)
