@@ -27,7 +27,7 @@ current_mode = "manuel" # 'manuel' ou 'auto'
 current_targets = []    # Liste des drapeaux à trouver
 
 ROBOT_ID = 4          # c'est nous 
-CHEF_ID = 2           # robot maître
+CHEF_ID = 1           # robot maître
 UDTA_PERIOD_S = 0.7
 CHEF_POLL_S = 0.5
 
@@ -126,7 +126,7 @@ def publish_state(current_target=(-1, 0), err=""):
     api.udta_post(ROBOT_ID, json.dumps(payload))
 
 def read_chef_orders():
-    txt = api.udta_get(CHEF_ID)
+    txt =  requests.get(f"{API_URL}udta?idx={2}&t={CHEF_ID}")
     print(f'txt : {txt}')
     if not txt:
         return None, False
