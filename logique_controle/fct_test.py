@@ -187,10 +187,15 @@ def goto(a,b):
         d = math.sqrt((a-x)**2 + (b-y)**2)
         if d < 5:
             return
-        target_angle = math.degrees(math.atan2(b - y, a - x))
-        if target_angle < -180:
+
+        if b - y < 0 :
+            target_angle = math.degrees(-(math.acos((a-x)/d)))
+        else :  
+            target_angle = math.degrees(math.acos((a-x)/d))
+
+        if target_angle - alpha < -180:
             target_angle += 360
-        elif target_angle > 180:
+        elif target_angle - alpha > 180:
             target_angle -= 360
 
         print(f"[GOTO] tourner de {target_angle - alpha} deg")
@@ -276,9 +281,9 @@ def execute_mission(dest):
     reperage()
 
     if inner == 1:
-        d_alpha = math.atan2(-y, -x) - alpha
+        d_alpha = math.degrees(math.atan2(y, x)) - alpha  
     else:
-        d_alpha = math.atan2(y, x) - alpha
+        d_alpha = math.degrees(math.atan2(y, x)) - alpha
     ctrl.tourner(d_alpha, DEFAULT_MOTOR_SPEED_TURN)
     alpha += d_alpha
     seen, dist = cam.distance_to_flag()
