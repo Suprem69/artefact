@@ -261,10 +261,78 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
                 current_mode = "manuel"
                 ctrl.stop()
 
+<<<<<<< HEAD
             self.send_response(200)
             self.end_headers()
             return
         self.send_error(404)
+=======
+            try:
+                content_length = int(self.headers.get('Content-Length', 0))
+                body = self.rfile.read(content_length)
+                data = json.loads(body.decode('utf-8'))
+
+                x = data.get("x")
+                y = data.get("y")
+                alpha = data.get("alpha")
+                
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(b'{"status":"ok"}')
+
+            except Exception as e:
+                print(f"Erreur POST: {e}")
+                self.send_error(500)
+        else:
+            self.send_error(404)
+
+        if self.path.startswith('/commandes'):
+            try:
+                query = parse_qs(urlparse(self.path).query)
+                cmd_type = query.get('type', [''])[0]
+
+                # --- CHANGEMENT DE MODE ---
+                if cmd_type == "auto":
+                    current_mode = "auto"
+                    print(">>> PASSAGE AUTO <<<")
+                    self._set_headers(200)
+                    return
+
+                if cmd_type == "manuel":
+                    current_mode = "manuel"
+                    print(">>> PASSAGE MANUEL <<<")
+                    if ctrl: ctrl.stop()
+                    self._set_headers(200)
+                    return
+
+                # --- SECURITE : Si Auto actif, on ignore les commandes manuelles ---
+                if current_mode == "auto":
+                    self._set_headers(200)
+                    return
+
+                # --- EXECUTION MOTEUR (Seulement en Manuel) ---
+                if not ctrl:
+                    self._set_headers(200); return
+
+                # Lecture vitesse
+                try: speed = 100
+                except: speed = DEFAULT_MOTOR_SPEED_MOVE
+
+                if cmd_type == "avancer": ctrl.avancer(speed)
+                elif cmd_type == "reculer": ctrl.reculer(speed)
+                elif cmd_type == "gauche": ctrl.tourner_gauche(DEFAULT_MOTOR_SPEED_TURN)
+                elif cmd_type == "droite": ctrl.tourner_droite(DEFAULT_MOTOR_SPEED_TURN)
+                elif cmd_type == "stop": ctrl.stop()
+
+                self._set_headers(200)
+
+            except Exception as e:
+                print(f"Erreur POST: {e}")
+                self.send_error(500)
+        else:
+            self.send_error(404)
+>>>>>>> 01f6cd2c7e6e0e37626ca461a361673d862aee1a
 
 if __name__ == "__main__":
     t = threading.Thread(target=thread_auto_loop, daemon=True)
