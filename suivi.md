@@ -3,7 +3,7 @@
 ## Descriptif
 
 - Groupe 5 Équipe 4
-- Nom d'équipe: (optionnel)
+- Nom d'équipe: CPASSORCIER
 
 ### Membres:
 
