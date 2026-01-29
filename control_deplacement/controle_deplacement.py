@@ -108,7 +108,19 @@ class Controle_deplacement:
         self.stop()
 
     def danser(self, vitesse):
-        self.tourner(360, vitesse)
+        ang = 60
+        self.tourner(ang, vitesse)    # Tester une commande pour tourner de ang degré
+        time.sleep(0.5)
+        self.tourner(ang, vitesse)    # Tester une commande pour tourner de ang degré
+        time.sleep(0.5)
+        self.tourner(ang, vitesse)    # Tester une commande pour tourner de ang degré
+        time.sleep(0.5)
+        self.tourner(ang, vitesse)    # Tester une commande pour tourner de ang degré
+        time.sleep(0.5)
+        self.tourner(ang, vitesse)    # Tester une commande pour tourner de ang degré
+        time.sleep(0.5)
+        self.tourner(ang, vitesse)    # Tester une commande pour tourner de ang degré
+        time.sleep(0.5)
     # Fonctions utilitaires internes
     
     def _ticks_par_distance(self, d):
