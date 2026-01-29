@@ -188,9 +188,9 @@ def goto(a,b):
         if d < 5:
             return
         target_angle = math.degrees(math.atan2(b - y, a - x))
-        if target_angle < -180:
+        if target_angle - alpha < -180:
             target_angle += 360
-        elif target_angle > 180:
+        elif target_angle - alpha > 180:
             target_angle -= 360
 
         print(f"[GOTO] tourner de {target_angle - alpha} deg")
