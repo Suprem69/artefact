@@ -18,7 +18,7 @@ from wattmetre.charge_repos import BatteryChargeEstimator
 
 SERVER_PORT = 8000
 API_URL = "http://proj103.r2.enst.fr/api/"
-URL_R = API_URL + "udta.idx=" + str(1) + "&all=false"
+URL_R = API_URL + "udta?idx=1&t=4"
 
 SERVER_URL = "http://137.194.173.54:8000/status/robot"
 TIMEOUT = 3
@@ -54,7 +54,7 @@ Dico_com = {
     "balises_reperees": {},
     "balise_validee": False,
     "cycle_fini": False,
-    "Chef": False
+    "chef": False
 }
 
 
@@ -145,7 +145,7 @@ def envoyer_pos_serveur_web():
         print("URLError:", e.reason)
     
 
-def publish_state(current_target=(-1, 0), err=""):
+def publish_state():
     global x,y
     print(f"[PUBLISH STATE]")
     requests.post(URL_R, json=Dico_com)
@@ -346,7 +346,7 @@ def code_auto():
         ok = execute_mission(dest)
 
         Dico_com["cycle_fini"] = True
-        publish_state(current_target=dest, err="" if ok else "mission failed")
+        publish_state()
 
         reperage()
 
