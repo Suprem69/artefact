@@ -293,6 +293,21 @@
         // 3. BOUCLE PRINCIPALE (POLLING)
         // ============================================================
         // Envoie la commande en continu tant qu'on appuie (pour le watchdog)
+            function releaseAll() {
+            inputState.forward = false;
+            inputState.backward = false;
+            inputState.left = false;
+            inputState.right = false;
+            inputState.source = null;
+        }
+
+        // Souris
+        document.addEventListener('mouseup', releaseAll);
+        document.addEventListener('mouseleave', releaseAll);
+
+        // Tactile
+        document.addEventListener('touchend', releaseAll);
+        document.addEventListener('touchcancel', releaseAll);
 
         setInterval(function() {
             if (currentMode !== 'manuel') return;
