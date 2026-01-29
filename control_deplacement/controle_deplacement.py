@@ -76,6 +76,15 @@ class Controle_deplacement:
         total_gauche = 0
         total_droite = 0
 
+        if angle > 60:
+            self.tourner(60, vitesse)
+            angle = angle - 60
+            time.sleep(0.5)
+        if angle < -60:
+            self.tourner(-60, vitesse)
+            angle = angle + 60
+            time.sleep(0.5)
+
         if angle > 0:
             s_vg = -1
             s_vd = 1
