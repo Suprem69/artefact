@@ -204,9 +204,7 @@ class get_camera:
             corners_list, ids, _ = cv2.aruco.detectMarkers(self.last_frame, self.arucoDict, parameters=self.arucoParams)
 
             if ids is not None:
-                print("detectee")
                 for corners, marker_id in zip(corners_list, ids.flatten()):
-                    print("marker_id =",marker_id)
                     corners = corners.reshape((4, 2)).astype(np.float32)
 
                     W_cm = self.get_marker_size(marker_id)
@@ -240,7 +238,6 @@ class get_camera:
                         # rotation matrix from Rodrigues
                         R_mat, _ = cv2.Rodrigues(rvec)
                         horiz_deg = self.horizontal_inclination_from_rvec(rvec)
-                        print("horiz_deg =",horiz_deg)
                         # append to sliding buffer and compute average for horiz_deg
                         self.horiz_buffer.append(horiz_deg)
                         if len(self.horiz_buffer) > 0:
