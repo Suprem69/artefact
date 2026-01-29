@@ -472,14 +472,16 @@ if __name__ == "__main__":
     battery_estimator = BatteryChargeEstimator()
     soc_pourcent = battery_estimator.estimation_charge()
 
+    mon_gestionnaire = GestionnaireRequetes
+    server = http.server.HTTPServer(("", SERVER_PORT), GestionnaireRequetes)
+    print(f"Serveur prêt sur port {SERVER_PORT}")
+
     # 1. Lancer le thread Auto
     t = threading.Thread(target=thread_auto_loop, daemon=True)
     t.start()
 
     # 2. Lancer le serveur
-    mon_gestionnaire = GestionnaireRequetes
-    server = http.server.HTTPServer(("", SERVER_PORT), GestionnaireRequetes)
-    print(f"Serveur prêt sur port {SERVER_PORT}")
+    
     code_auto()
     try:
         server.serve_forever()

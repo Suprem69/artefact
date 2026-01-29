@@ -484,7 +484,6 @@ Tuto et ressouurces en ligne, notamment sur l'installation de la caméra
 
 #### Pendant la séance
 
--*- Absent : Moncef
 -*-Taches: 
 - Présentation de chaque tâche par leurs responsables.
 - Confirmation du langage retenu et utilisé par le groupe (Python).
@@ -593,5 +592,17 @@ Préparation d'une version V3 d'un diagramme d'architecture du groupe.
 
 #### Pendant la séance
 
+- Présentation du diagramme d'architecture aux autres groupes et au tuteur.
+- Discussion avec les autres groupes d'un potentiel threading pour la caméra, suite à laquelle nous avons décidé d'essayer de le rendre fonctionnel. Nous avons finalement chosi de ne pas le faire, car la caméra devenait capricieuse pour la plupart des groupes lorsque deux threading étaient actifs en même temps. 
+- Nous avons avancé sur le design du robot (dessiné les plans pour la seconde découpe : murs + toit).
+- Réflexion sur le code des moteurs, notamment avancée sur l'asservissement des moteurs en fonction de la différence de ticks.
+
+#### À prévoir pour la prochaine séance
+
+### Séance 13
+
+#### Pendant la séance
+
+- Développement de tests pour les moteurs et recalibration des coefficients pour la version post-asservissement. 
 
 #### À prévoir pour la prochaine séance
