@@ -43,27 +43,26 @@ class get_camera:
 
 #testeezfze
 
-    def camera_open(self,name=0):
-        global camera
-            #camera = cv2.VideoCapture(name)
-        camera = cv2.VideoCapture("/dev/video0", cv2.CAP_V4L2)
-        print("isOpened:", camera.isOpened())
-        if not camera.isOpened():
+    def camera_open(self, name=0):
+        capture = cv2.VideoCapture("/dev/video0", cv2.CAP_V4L2)
+        print("isOpened:", capture.isOpened())
+        if not capture.isOpened():
             raise RuntimeError("Cannot open /dev/video0")
-        camera.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*"MJPG"))
-        camera.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
-        camera.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
-        camera.set(cv2.CAP_PROP_FPS, 30)
-        width = camera.get(cv2.CAP_PROP_FRAME_WIDTH)
-        height = camera.get(cv2.CAP_PROP_FRAME_HEIGHT)
-        fps = camera.get(cv2.CAP_PROP_FPS)
+        capture.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*"MJPG"))
+        capture.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
+        capture.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
+        capture.set(cv2.CAP_PROP_FPS, 30)
+        width = capture.get(cv2.CAP_PROP_FRAME_WIDTH)
+        height = capture.get(cv2.CAP_PROP_FRAME_HEIGHT)
+        fps = capture.get(cv2.CAP_PROP_FPS)
         print(f"Camera {name} opened {width}x{height}@{fps}")
+        self.camera = capture
 
 
     def camera_close(self):
-        global camera
         if self.camera is not None:
             self.camera.release()
+            self.camera = None
 
 
 
@@ -93,7 +92,8 @@ class get_camera:
 
 
     def grab(self):
-        global camera, last_frame
+        if self.camera is None:
+            return False
         ret, frame = self.camera.read()
         if not ret:
             self.last_frame = []
