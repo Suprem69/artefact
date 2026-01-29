@@ -9,7 +9,7 @@ import os
 from urllib import request, error
 import control_deplacement.controller
 import control_deplacement.controle_deplacement
-import Caméra.position_class
+import Caméra.position_class_tvec
 from wattmetre.charge_repos import BatteryChargeEstimator
 
 # ==============================================================================
@@ -41,7 +41,7 @@ current_mode = "manuel"   # 'manuel' | 'auto'
 i2c_bus = 8
 c = control_deplacement.controller.Controller(i2c_bus)
 ctrl = control_deplacement.controle_deplacement.Controle_deplacement(c)
-cam = Caméra.position_class.get_camera()
+cam = Caméra.position_class_tvec.get_camera()
 
 
 ################################INITIALISATION POSITION DEPART
@@ -103,6 +103,8 @@ class APIClient:
         return ""
 
     def send_capture(self, mid, sector, inner):
+        print(f'drapeau {mid} capturé')
+        '''
         try:
             self.session.post(
                 f"{API_URL}/marker",
@@ -111,6 +113,7 @@ class APIClient:
             )
         except:
             pass
+        '''
 
 api = APIClient()
 
@@ -173,10 +176,12 @@ def site_to_sector_inner(site):
         0:"A", 2:"B", 4:"C", 6:"D",
         8:"E", 10:"F", 12:"G", 14:"H"
     }
+    print(f'[Site_to_sector] : {mapping.get(base, "A")}, {inner}')
     return mapping.get(base, "A"), inner
 
 
 def goto(a,b):
+    print(f'[GOTO] je goto {a},{b}')
     global x, y, alpha
     while not (a - 5 < x < a + 5 and b - 5 < y < b + 5):
         d = math.sqrt((a-x)**2 + (b-y)**2)
@@ -188,6 +193,7 @@ def goto(a,b):
 
         dx = 7.5 * math.cos(alpha)
         dy = 7.5 * math.sin(alpha)
+        print("[GOTO] lancement de deplacer() par thread")
         t = threading.Thread(target=ctrl.deplacer, args=(d/100, DEFAULT_MOTOR_SPEED_MOVE))
         t.start()
         while t.is_alive():

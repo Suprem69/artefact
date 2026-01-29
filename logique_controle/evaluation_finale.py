@@ -9,7 +9,7 @@ import os
 from urllib import request, error
 import control_deplacement.controller
 import control_deplacement.controle_deplacement
-import Caméra.position_class
+import Caméra.position_class_tvec
 from wattmetre.charge_repos import BatteryChargeEstimator
 
 # ==============================================================================
@@ -41,7 +41,7 @@ current_mode = "manuel"   # 'manuel' | 'auto'
 i2c_bus = 8
 c = control_deplacement.controller.Controller(i2c_bus)
 ctrl = control_deplacement.controle_deplacement.Controle_deplacement(c)
-cam = Caméra.position_class.get_camera()
+cam = Caméra.position_class_tvec.get_camera()
 
 ################################INITIALISATION POSITION DEPART
 x=0
