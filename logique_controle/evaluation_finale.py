@@ -127,9 +127,9 @@ def publish_state(current_target=(-1, 0), err=""):
 
 def read_chef_orders():
     dictionnaire_status =  requests.get(f"{API_URL}udta?idx={2}&t={CHEF_ID}").json()
-    print(f"[READ CHEF ORDERS] dictio_status={dictionnaire_status}")
     id_attrib = dictionnaire_status["attribution"][4]
     reset = dictionnaire_status["reinitialisez_vous"]
+    print(f"[READ CHEF ORDERS] dictio_status={dictionnaire_status}")
     print(f"[READ CHEF ORDERS] id attrib={id_attrib}, reset={reset}")
     return id_attrib, reset
     '''

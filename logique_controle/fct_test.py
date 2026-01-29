@@ -300,6 +300,7 @@ def code_auto():
     ctrl.deplacer(0.75, DEFAULT_MOTOR_SPEED_MOVE)
     reperage()  # Il faudra aussi que l'on repère les balises à cette étapes pour les envoyers au robot maître
     
+    
     '''
     while current_mode == "auto":
         Dico_com["cycle_fini"] = False
@@ -315,7 +316,8 @@ def code_auto():
 
         reperage()
     '''
-    execute_mission((10,7))
+
+    #execute_mission((10,7))
     
 
 

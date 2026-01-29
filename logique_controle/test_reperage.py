@@ -44,7 +44,12 @@ def reperage():
     print(f"[REPERAGE] x={x:.1f} y={y:.1f} alpha={math.degrees(calpha):.1f}")
     
     
+def cartographie():
+    global x,y,alpha
+    mid, mx, my = cam.position_flag()
+    print(f"mid={mid}, mx={mx}, my={my}")
 
 
 if __name__ == "__main__":
-    reperage()
+    #reperage()
+    cartographie()
