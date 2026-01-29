@@ -253,18 +253,30 @@ def reperage():
         return 
     dict_reperages = {}
 
+
     for i in range(24): # Max 50s de recherche
         mid, cx, cy, calpha, _, distance = cam.detect_position() # (id, x, y, alpha, zone)
         print(f"[REPERAGE] id detecte : {mid}") # id=-1 si aucune balise detectee
         if mid in [1,2,3,4]:
-            dict_reperages[i] = (cx,cy,calpha,distance)
+            dict_reperages[i] = (cx,cy,calpha,distance,mid)
         ctrl.tourner(15,30)
     
     
     ctrl.stop()
+    print(f"REPERAGE] dict = {dict_reperages}")
     position = min(dict_reperages.values(), key=lambda t: t[3])
-    x, y, alpha = position[0], position[1], position[2]
-    
+    best_id = position[4]
+    print(f"best id ={best_id}")
+    mid, cx1, cy1, calpha1, _, distance = cam.detect_position() # (id, x, y, alpha, zone)
+    while mid != best_id:
+        ctrl.tourner(15,30)
+        mid, cx1, cy1, calpha1, _, distance = cam.detect_position() # (id, x, y, alpha, zone)
+        print(f"[REPERAGE pour retourner vers best id] id detecte : {mid}") # id=-1 si aucune balise detectee
+
+    x = (position[0]+cx1)/2
+    y = (position[1]+cy1)/2
+    alpha = calpha1
+    ctrl.stop()
     #envoyer_requette(x, y)
     #envoyer_pos_serveur_web()
     print(f"[REPERAGE] x={x:.1f} y={y:.1f} alpha={math.degrees(calpha):.1f}")
@@ -327,13 +339,13 @@ def code_auto():
         Dico_com["cycle_fini"] = True
         publish_state()
         dest, reset = read_chef_orders()
-        '''
+        
         while not dest or dest[0] == -1:
             print("j'attends une destination")
             time.sleep(CHEF_POLL_S)
             dest, reset = read_chef_orders()
-        '''
-        dest = (7,10)
+        
+        #dest = (7,10)
         print(f"destination reçue : {dest}")
         ok = execute_mission(dest)
 
