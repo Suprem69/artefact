@@ -183,11 +183,16 @@ def site_to_sector_inner(site):
 def goto(a,b):
     print(f'[GOTO] je goto {a},{b}')
     global x, y, alpha
-    while not (a - 5 < x < a + 5 and b - 5 < y < b + 5):
+    while not (a - 20 < x < a + 20 and b - 20 < y < b + 20):
         d = math.sqrt((a-x)**2 + (b-y)**2)
         if d < 5:
             return
-        target_angle = math.atan2(b - y, a - x)
+        target_angle = math.degrees(math.atan2(b - y, a - x))
+        if target_angle < -180:
+            target_angle += 360
+        elif target_angle > 180:
+            target_angle -= 360
+
         print(f"[GOTO] tourner de {math.degrees(target_angle - alpha)} deg")
         ctrl.tourner(math.degrees(target_angle - alpha), DEFAULT_MOTOR_SPEED_TURN)
         alpha = target_angle
