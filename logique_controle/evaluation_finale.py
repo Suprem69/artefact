@@ -300,7 +300,6 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
                 x = data.get("x")
                 y = data.get("y")
                 alpha = data.get("alpha")
-                soc_pourcent = data.get("batterie")
                 
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json")
