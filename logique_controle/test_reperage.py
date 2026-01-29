@@ -3,12 +3,12 @@ import time
 import math
 import control_deplacement.controller
 import control_deplacement.controle_deplacement
-import Caméra.position_class_tvec_copieV1
+import Caméra.position_class_tvec
 
 i2c_bus = 8
 c = control_deplacement.controller.Controller(i2c_bus)
 ctrl = control_deplacement.controle_deplacement.Controle_deplacement(c)
-cam = Caméra.position_class_tvec_copieV1.get_camera()
+cam = Caméra.position_class_tvec.get_camera()
 
 
 # Vitesses
@@ -25,18 +25,19 @@ LANDMARKS = { 2: (150, 0), 1: (0, 150), 3: (0, -150), 4: (-150, 0) }
 def reperage():
     global x,y,alpha
     """ Tourne sur soi-même pour se recaler sur une balise connue """
-    print("[REPERAGE1] Recalage vers 1...")
     if not ctrl: 
         return 
     start = time.time()
 
-    mid, cx, cy, calpha, _ = cam.detect_position() # (id, x, y, alpha, zone)
-    ctrl.tourner_droite(15)
+    #mid, cx, cy, calpha, _ = cam.detect_position() # (id, x, y, alpha, zone)
+    ctrl.tourner_droite(30)
     while time.time() - start < 50: # Max 50s de recherche
-        print(f"[REPERAGE1] id detecte : {mid}") # id=-1 si aucune balise detectee
+        print(time.time() - start)
+        '''
+        print(f"[REPERAGE] id detecte : {mid}") # id=-1 si aucune balise detectee
         if mid in [1,2,3,4]:
-            print(f"[REPERAGE1] Recalé sur balise {mid}")
-            print(f"[REPERAGE1] x={cx} y={cy} alpha={calpha}")
+            print(f"[REPERAGE] Recalé sur balise {mid}")
+            print(f"[REPERAGE] x={cx} y={cy} alpha={calpha}")
             break
 
     ctrl.stop()
@@ -44,8 +45,10 @@ def reperage():
     y = cy
     alpha = calpha
 
-        
+    
     return cx,cy,calpha
+    '''
+    return 0
 
 
 if __name__ == "__main__":
