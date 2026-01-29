@@ -183,7 +183,7 @@ def code_auto():
     Dico_com["cycle_fini"] = True
 
     while current_mode == "auto":
-        dest = # Une valeur entre 0 et 15 donnant la zone où se trouve la balise à capturer
+        dest = []# Une valeur entre 0 et 15 donnant la zone où se trouve la balise à capturer
         Dico_com["cycle_fini"] = False
 
         zone = dest[1] // 2
