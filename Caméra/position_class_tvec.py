@@ -145,37 +145,37 @@ class get_camera:
             h, w = self.last_frame.shape[:2]
             corners_list, ids, _ = cv2.aruco.detectMarkers(self.last_frame, self.arucoDict, parameters=self.arucoParams)
 
-            if ids > 4:
+            if ids is not None:
                 print("detectee")
                 for corners, marker_id in zip(corners_list, ids.flatten()):
                     print("marker_id =",marker_id)
-                    corners = corners.reshape((4, 2)).astype(np.float32)
+                    marker_id = int(marker_id)
+                    if marker_id > 4:
+                        corners = corners.reshape((4, 2)).astype(np.float32)
 
-                    W_cm = self.get_marker_size(marker_id)
-                    W_px = self.edge_length_px(corners)
+                        W_cm = self.get_marker_size(marker_id)
 
                     # Calcul de la matrice
                     
-                    camera_matrix = np.array([[self.FOCAL_PX, 0.0, w / 2.0],
-                                            [0.0, self.FOCAL_PX, h / 2.0],
-                                            [0.0, 0.0, 1.0]], dtype=np.float64)
-                    dist_coeffs = np.zeros((5, 1))
+                        camera_matrix = np.array([[self.FOCAL_PX, 0.0, w / 2.0],
+                                                [0.0, self.FOCAL_PX, h / 2.0],
+                                                [0.0, 0.0, 1.0]], dtype=np.float64)
+                        dist_coeffs = np.zeros((5, 1))
 
                     #Calcul de tvec pour les coordonnées puis la distance
                     
-                    rvecs, tvecs, _ = cv2.aruco.estimatePoseSingleMarkers(np.array([corners]), W_cm, camera_matrix, dist_coeffs)
-                    if rvecs is not None and len(rvecs) > 0:
-                        rvec = rvecs[0][0]
-                        # rotation matrix from Rodrigues
-                        R_mat, _ = cv2.Rodrigues(rvec)
-                        t = tvecs.reshape(3,1)
-                        tx, ty, tz = t
-                        self.dist = sqrt(tx*tx+tz*tz)
-                        self.dist_buffer.append(self.dist)
-                        if len(self.dist_buffer)>0:
-                            self.dist = sum(self.dist_buffer)/len(self.dist_buffer)
-                        else:
-                            self.dist = 0                       
+                        rvecs, tvecs, _ = cv2.aruco.estimatePoseSingleMarkers(np.array([corners]), W_cm, camera_matrix, dist_coeffs)
+                        if rvecs is not None and len(rvecs) > 0:
+                            rvec = rvecs[0][0]
+                            # rotation matrix from Rodrigues
+                            R_mat, _ = cv2.Rodrigues(rvec)
+                            tx, ty, tz = tvecs[0][0]
+                            self.dist = math.sqrt(tx*tx+tz*tz)
+                            self.dist_buffer.append(self.dist)
+                            if len(self.dist_buffer)>0:
+                                self.dist = sum(self.dist_buffer)/len(self.dist_buffer)
+                            else:
+                                self.dist = 0                       
 
         return(marker_id, self.dist) # id=-1 si aucune balise détectée
 
@@ -198,7 +198,7 @@ class get_camera:
             h, w = self.last_frame.shape[:2]
             corners_list, ids, _ = cv2.aruco.detectMarkers(self.last_frame, self.arucoDict, parameters=self.arucoParams)
 
-            if ids <= 4:
+            if ids is not None:
                 print("detectee")
                 for corners, marker_id in zip(corners_list, ids.flatten()):
                     print("marker_id =",marker_id)
