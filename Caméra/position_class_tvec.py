@@ -318,8 +318,10 @@ class get_camera:
 
 
     def position_flag(self):
-
         marker_id = -1
+        xw = 0
+        yw = 0
+
         mesurex=[]
         mesurey=[]
         # Quick flush using helper to ensure fresh frames
@@ -386,6 +388,4 @@ class get_camera:
                                 yw = sum(mesurey) / len(mesurey)
                             else:
                                 yw = 0.0
-
-
-        return(marker_id, xw, yw) # id=-1 si aucune balise détectée
+            return(marker_id, xw, yw) # id=-1 si aucune balise détectée
