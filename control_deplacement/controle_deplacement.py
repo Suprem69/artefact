@@ -19,6 +19,10 @@ class Controle_deplacement:
         self.ctrl.set_raw_motor_speed(-vitesse,vitesse)
     def tourner_droite(self, vitesse):
         self.ctrl.set_raw_motor_speed(vitesse,-vitesse)
+    def avancer(self, vitesse):
+        self.ctrl.set_raw_motor_speed(vitesse,vitesse)
+    def reculer(self, vitesse):
+        self.ctrl.set_raw_motor_speed(-vitesse,-vitesse)
     def stop(self):
         self.ctrl.standby()
 
