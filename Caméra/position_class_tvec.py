@@ -44,6 +44,7 @@ class get_camera:
 #testeezfze
 
     def camera_open(self,name=0):
+        global camera
             #camera = cv2.VideoCapture(name)
         camera = cv2.VideoCapture("/dev/video0", cv2.CAP_V4L2)
         print("isOpened:", camera.isOpened())
@@ -60,12 +61,14 @@ class get_camera:
 
 
     def camera_close(self):
+        global camera
         if self.camera is not None:
             self.camera.release()
 
 
 
     def camera_show_frame(self):
+        global last_frame
         if len(self.last_frame) > 0:
             cv2.imshow("Live", self.last_frame)
             self.last_frame = []
@@ -90,6 +93,7 @@ class get_camera:
 
 
     def grab(self):
+        global camera, last_frame
         ret, frame = self.camera.read()
         if not ret:
             self.last_frame = []
