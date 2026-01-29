@@ -247,6 +247,9 @@ class get_camera:
                         else:
                             horiz_avg = 0.0
 
+                        dx, _ , dy = tvecs[0][0]
+
+                        d = math.sqrt(dx*dx+dy*dy)
 
                         # use averaged horiz angle for theta calculation
                         theta_deg = horiz_avg - angle_deg_avg
@@ -311,8 +314,6 @@ class get_camera:
                         elif self.y>0 and abs(self.x)<self.y:
                             current_sector = "H"    
                         self.current_sector = current_sector
-
-                d = math.sqrt(self.x*self.x+self.y*self.y)
 
         return(marker_id, self.x, self.y, self.alpha, self.current_sector, d) # id=-1 si aucune balise détectée
 
