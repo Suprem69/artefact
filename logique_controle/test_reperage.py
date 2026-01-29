@@ -29,18 +29,18 @@ def reperage():
         return 
     start = time.time()
 
-    #mid, cx, cy, calpha, _ = cam.detect_position() # (id, x, y, alpha, zone)
-    t = threading.Thread(target = ctrl.tourner_droite, args = (30))
-    t.start()
     while time.time() - start < 50: # Max 50s de recherche
-        print(time.time() - start)
+        ctrl.tourner(15,30)
         '''
+        mid, cx, cy, calpha, _ = cam.detect_position() # (id, x, y, alpha, zone)
         print(f"[REPERAGE] id detecte : {mid}") # id=-1 si aucune balise detectee
         if mid in [1,2,3,4]:
             print(f"[REPERAGE] Recalé sur balise {mid}")
             print(f"[REPERAGE] x={cx} y={cy} alpha={calpha}")
             break
-
+        '''
+        time.sleep(2)
+    '''
     ctrl.stop()
     x = cx
     y = cy
