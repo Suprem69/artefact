@@ -230,7 +230,7 @@ def reperage():
         if mid in [1,2,3,4]:
             print(f"[REPERAGE] Balise {mid} detectee")
             print(f"[REPERAGE] x={cx:.1f} y={cy:.1f} alpha={math.degrees(calpha):.1f}")
-            dict[i] = (cx,cy,calpha,distance)
+            dict_reperages[i] = (cx,cy,calpha,distance)
         ctrl.tourner(15,30)
     
     
