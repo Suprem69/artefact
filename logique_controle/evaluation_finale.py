@@ -54,7 +54,7 @@ Dico_com = {
     "balises_reperees": {},
     "balise_validee": False,
     "cycle_fini": False,
-    "Chef": False
+    "chef": False
 }
 
 
@@ -145,7 +145,7 @@ def envoyer_pos_serveur_web():
         print("URLError:", e.reason)
     
 
-def publish_state(current_target=(-1, 0), err=""):
+def publish_state():
     global x,y
     print(f"[PUBLISH STATE]")
     requests.post(URL_R, json=Dico_com)
@@ -346,7 +346,7 @@ def code_auto():
         ok = execute_mission(dest)
 
         Dico_com["cycle_fini"] = True
-        publish_state(current_target=dest, err="" if ok else "mission failed")
+        publish_state()
 
         reperage()
 
