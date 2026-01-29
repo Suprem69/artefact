@@ -221,9 +221,9 @@ class get_camera:
                     else:
                         angle_deg_avg = 0.0
                     
-                    #if abs(angle_deg_avg) <= 1 and marker_id in (1,2,3):
-                        #print("angle de vue supérieur à 1 en valeur abs")
-                        #marker_id = -1
+                    if abs(angle_deg_avg) <= 1 and marker_id in (1,2,3):
+                        print("angle de vue supérieur à 1 en valeur abs")
+                        marker_id = -1
 
                         
                     # Estimate pose to get marker orientation (tilt between marker normal and camera axis)
