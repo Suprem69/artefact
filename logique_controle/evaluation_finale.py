@@ -314,7 +314,7 @@ def code_auto():
     #while current_mode == "auto":
     while True:
         Dico_com["cycle_fini"] = True
-        publish_state()
+        #publish_state()
         dest, reset = read_chef_orders()
         if reset or not dest or dest[0] == -1:
             time.sleep(CHEF_POLL_S)
