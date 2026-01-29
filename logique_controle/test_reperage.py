@@ -51,5 +51,5 @@ def cartographie():
 
 
 if __name__ == "__main__":
-    #reperage()
+    reperage()
     cartographie()
