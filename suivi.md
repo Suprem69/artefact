@@ -604,5 +604,7 @@ Préparation d'une version V3 d'un diagramme d'architecture du groupe.
 #### Pendant la séance
 
 - Développement de tests pour les moteurs et recalibration des coefficients pour la version post-asservissement. 
+- Optimisation des fonctions de déplacements, et des angles (fonction de rotation), pour améliorer la précision angulaire et distancielle.
+- Première installation de la carte moteur et compréhension de son fonctionnement
 
 #### À prévoir pour la prochaine séance
