@@ -159,7 +159,45 @@ La nouvelle stratégie est explicitée dans le document architecture.md commun a
 
 ### Architecture évaluation finale
 
-**À compléter le moment venu**
+┌────────────────────────────────────────────────────────────┐
+│                        PROCESSUS PYTHON                    │
+│                                                            │
+│  ┌──────────────┐        ┌──────────────────────────────┐ │
+│  │ Serveur HTTP │◄──────►│     Gestion des états         │ │
+│  │ (UI / API)   │        │  (mode, position, batterie)  │ │
+│  └──────────────┘        └──────────────┬───────────────┘ │
+│                                         │                 │
+│                          ┌──────────────▼──────────────┐ │
+│                          │    Superviseur Autonome      │ │
+│                          │   (thread_auto_loop)         │ │
+│                          └──────────────┬──────────────┘ │
+│                                         │                 │
+│                 ┌───────────────────────▼──────────────┐ │
+│                 │        Logique Mission Auto           │ │
+│                 │           (code_auto)                 │ │
+│                 └──────────────┬───────────────┬───────┘ │
+│                                │               │         │
+│              ┌─────────────────▼───┐     ┌─────▼──────┐ │
+│              │   Navigation        │     │ Vision     │ │
+│              │ (goto, reperage)    │     │ (Caméra)   │ │
+│              └──────────┬──────────┘     └─────┬──────┘ │
+│                         │                      │        │
+│            ┌────────────▼────────────┐   ┌─────▼──────┐ │
+│            │ Contrôle déplacement     │   │ Capture    │ │
+│            │ (moteurs, I2C)           │   │ drapeau    │ │
+│            └────────────┬────────────┘   └────────────┘ │
+│                         │                               │
+│                   ┌─────▼─────┐                         │
+│                   │ Batterie  │                         │
+│                   │ Estimator │                         │
+│                   └───────────┘                         │
+│                                                            │
+│          ┌────────────────────────────────────────────┐  │
+│          │          Communication API distante         │  │
+│          │   (Chef, attribution, publication état)    │  │
+│          └────────────────────────────────────────────┘  │
+└────────────────────────────────────────────────────────────┘
+
 
 ## Tests
 
@@ -187,25 +225,10 @@ Chaque tâche identifiée dans le planning initial **doit avoir** des tests asso
 On teste ici la capacité à avancer et reculer de `dist` m et à tourner de `ang` degrés dans les deux sens. On cherche à avooir une erreur sur la distance réel parcouru et l'angle réel de la rotation inférieur à 3%. Pour cela en faisant le test on ajuste les différents paramètre du code pour vérifier ces conditions.
 
 Lancement du test:
- 
-
-
 
 ```bash
 python3 Fct_test_controle_deplacement.py
 ```
-
-### Tests camera (exemple)
-
-On teste ici la capacité à calculer la position du robot à partir de deux images `A` et `B`, pour un résultat attendu `X`, `Y` avec une précision de `N` cm.
-
-Lancement du test:
-
-```bash
-python3 test_pos.py A B X Y N
-```
-
-Le script retourne la valeur **0** si succès ou **1** si échec.
 
 ### Tests serveur suivi
 
@@ -222,24 +245,31 @@ Le script affiche un status "ok" si la rasp récupère bien la position. Ce test
 
 
 
-### Tests client-serveur web (exemple)
 
-->On teste ici la capacité à envoyer une requête "avance" de 30cm et récupérer la consommation de la carte.
+### Tests camera (exemple)
+
+On teste ici la capacité à calculer la position du robot à partir de deux images `A` et `B`, pour un résultat attendu `X`, `Y` avec une précision de `N` cm.
 
 Lancement du test:
 
 ```bash
-python3 test_web.py "avance" 30
+python3 test_pos.py A B X Y N
 ```
 
-Le script retourne la valeur 0 si échec ou la consommation de la carte sinon.
+Le script retourne la valeur **0** si succès ou **1** si échec.
 
-->
+
+
+
+
+
 
 
 ## Performances
 
-*À compléter après l'évaluation intermédiaire, au plus tard pour l'évaluation finale*
+Vitesse max = 7.5 cm/s
+Temps envoi et reçu requête = 0.1 s
+Temps de latence communication serveur web/robot = 0.2 s
 
 **Par exemple:**
 
