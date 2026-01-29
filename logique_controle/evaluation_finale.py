@@ -137,11 +137,11 @@ def envoyer_pos_serveur_web():
 
     try:
         with request.urlopen(req, timeout=TIMEOUT) as response:
-            pass
+            print("OK:", response.status)
     except error.HTTPError as e:
-        pass
+        print("HTTPError:", e.code, e.read())
     except error.URLError as e:
-        pass
+        print("URLError:", e.reason)
     
 
 def publish_state(current_target=(-1, 0), err=""):
