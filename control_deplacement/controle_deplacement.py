@@ -28,7 +28,7 @@ class Controle_deplacement:
 
     def deplacer(self, distance, vitesse):
         nb_ticks = self._ticks_par_distance(abs(distance))
-        print("nb ticks=", nb_ticks)
+        print(f"[DEPLACER] de {distance} cm")
 
         if nb_ticks == 0:
             self.stop()
