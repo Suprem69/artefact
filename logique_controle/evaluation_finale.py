@@ -114,6 +114,36 @@ class APIClient:
 
 api = APIClient()
 
+def envoyer_pos_serveur_web():
+    global x, y, alpha
+    #envoi de la position au serveur
+    payload = {
+        "x": x,
+        "y": y,
+        "alpha": alpha
+    }
+    
+    data = json.dumps(payload).encode("utf-8")
+    
+    req = request.Request(
+        SERVER_URL,
+        data=data,
+        headers={
+            "Content-Type": "application/json",
+            "Content-Length": str(len(data))
+        },
+        method="POST"
+    )
+
+    try:
+        with request.urlopen(req, timeout=TIMEOUT) as response:
+            pass
+    except error.HTTPError as e:
+        pass
+    except error.URLError as e:
+        pass
+    
+
 def publish_state(current_target=(-1, 0), err=""):
     print(f"[PUBLISH STATE]")
     Dico_com["coo"] = (x, y)
@@ -249,35 +279,8 @@ def reperage():
     
     
     print(f"[REPERAGE] x={x:.1f} y={y:.1f} alpha={math.degrees(calpha):.1f}")
+    envoyer_pos_serveur_web()
     
-    
-    #envoi de la position au serveur
-    payload = {
-        "x": x,
-        "y": y,
-        "alpha": alpha
-    }
-    '''
-    data = json.dumps(payload).encode("utf-8")
-    
-    req = request.Request(
-        SERVER_URL,
-        data=data,
-        headers={
-            "Content-Type": "application/json",
-            "Content-Length": str(len(data))
-        },
-        method="POST"
-    )
-
-    try:
-        with request.urlopen(req, timeout=TIMEOUT) as response:
-            pass
-    except error.HTTPError as e:
-        pass
-    except error.URLError as e:
-        pass
-    '''
     return x,y,alpha
 
 
