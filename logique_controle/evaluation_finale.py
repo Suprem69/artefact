@@ -467,7 +467,7 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
                     self._set_headers(200); return
 
                 # Lecture vitesse
-                try: speed = 100
+                try: speed = 50
                 except: speed = DEFAULT_MOTOR_SPEED_MOVE
 
                 if cmd_type == "avancer": ctrl.avancer(speed)
