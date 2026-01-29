@@ -175,8 +175,6 @@ def reperage():
 def code_auto():
     global x, y, alpha, current_mode
 
-    x, y, alpha = 0,0,0
-
     ctrl.deplacer(0.75, DEFAULT_MOTOR_SPEED_MOVE)
     reperage()  # Il faudra aussi que l'on repère les balises à cette étapes pour les envoyers au robot maître
     Dico_com["coo"] = (x, y)
