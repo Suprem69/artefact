@@ -75,11 +75,11 @@ class Controle_deplacement:
         reste = abs(angle) % 60 
 
         if angle > 0:
-            s_vg = 1
-            s_vd = -1
-        else :
             s_vg = -1
             s_vd = 1
+        else :
+            s_vg = 1
+            s_vd = -1
 
         for i in range(n):
             nb_ticks = self._ticks_par_angle(60)
