@@ -3,12 +3,12 @@ import time
 import math
 import control_deplacement.controller
 import control_deplacement.controle_deplacement
-import Caméra.position_class_tvec
+import Caméra.position_class_tvec_copieV1
 
 i2c_bus = 8
 c = control_deplacement.controller.Controller(i2c_bus)
 ctrl = control_deplacement.controle_deplacement.Controle_deplacement(c)
-cam = Caméra.position_class_tvec.get_camera()
+cam = Caméra.position_class_tvec_copieV1.get_camera()
 
 
 # Vitesses
@@ -30,7 +30,8 @@ def reperage():
     start = time.time()
 
     #mid, cx, cy, calpha, _ = cam.detect_position() # (id, x, y, alpha, zone)
-    ctrl.tourner_droite(30)
+    t = threading.Thread(target = ctrl.tourner_droite, args = (30))
+    t.start()
     while time.time() - start < 50: # Max 50s de recherche
         print(time.time() - start)
         '''
