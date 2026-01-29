@@ -298,7 +298,7 @@ Schémas de découpe :
 - http://foo.com: tuto sur l'utilisation de _Inkscape_
 - Tutos youtube sur l'utilisation de Inkscape
 
-
+- Youtube : C'est pas sorcier
 #### Remarques & Fonctionnement
 
 --------------------
