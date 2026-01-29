@@ -292,7 +292,6 @@ def code_auto():
         Dico_com["cycle_fini"] = True
         publish_state(current_target=dest, err="" if ok else "mission failed")
 
-        goto(0, 0)
         reperage()
 
 
