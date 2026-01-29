@@ -30,7 +30,7 @@ def reperage():
     start = time.time()
 
     #mid, cx, cy, calpha, _ = cam.detect_position() # (id, x, y, alpha, zone)
-    ctrl.tourner_droite(15)
+    ctrl.tourner_droite(30)
     while time.time() - start < 50: # Max 50s de recherche
         '''
         print(f"[REPERAGE] id detecte : {mid}") # id=-1 si aucune balise detectee
