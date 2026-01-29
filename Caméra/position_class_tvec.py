@@ -11,6 +11,7 @@ class get_camera:
         self.y = 0    
         self.alpha = 0
         self.current_sector = 0
+        self.dist = 0
 
         self.FOCAL_PX = 1100.0
         self.SLIDING_WINDOW = 30
@@ -19,11 +20,12 @@ class get_camera:
         self.last_frame = []
 
         # buffers for sliding average (will keep up to SLIDING_WINDOW most recent values)
-        self.x_buffer = []
-        self.y_buffer = []
+        self.x_buffer = deque(maxlen=SLIDING_WINDOW)
+        self.y_buffer = deque(maxlen=SLIDING_WINDOW)
         # buffer for horizontal angle (degrees) sliding average
-        self.horiz_buffer = []
-        self.angle_deg_buffer = []
+        self.horiz_buffer = deque(maxlen=SLIDING_WINDOW)
+        self.angle_deg_buffer = deque(maxlen=SLIDING_WINDOW)
+        self.dist_buffer = deque(maxlen=SLIDING_WINDOW)
         self.arucoDict = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_6X6_50)
         self.arucoParams = cv2.aruco.DetectorParameters_create()
 
@@ -41,23 +43,25 @@ class get_camera:
 #testeezfze
 
     def camera_open(self,name=0):
-        # open capture on this instance
-        self.camera = cv2.VideoCapture(name)
-        try:
-            # try to limit internal driver buffer to 1 frame (not supported by all backends)
-            self.camera.set(cv2.CAP_PROP_BUFFERSIZE, 1)
-        except Exception:
-            pass
-        width = self.camera.get(cv2.CAP_PROP_FRAME_WIDTH)
-        height = self.camera.get(cv2.CAP_PROP_FRAME_HEIGHT)
-        fps = self.camera.get(cv2.CAP_PROP_FPS)
+            #camera = cv2.VideoCapture(name)
+        camera = cv2.VideoCapture("/dev/video0", cv2.CAP_V4L2)
+        print("isOpened:", camera.isOpened())
+        if not camera.isOpened():
+            raise RuntimeError("Cannot open /dev/video0")
+        camera.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*"MJPG"))
+        camera.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
+        camera.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
+        camera.set(cv2.CAP_PROP_FPS, 30)
+        width = camera.get(cv2.CAP_PROP_FRAME_WIDTH)
+        height = camera.get(cv2.CAP_PROP_FRAME_HEIGHT)
+        fps = camera.get(cv2.CAP_PROP_FPS)
         print(f"Camera {name} opened {width}x{height}@{fps}")
 
 
     def camera_close(self):
         if self.camera is not None:
             self.camera.release()
-            self.camera = None
+
 
 
     def camera_show_frame(self):
@@ -85,8 +89,6 @@ class get_camera:
 
 
     def grab(self):
-        if self.camera is None:
-            return False
         ret, frame = self.camera.read()
         if not ret:
             self.last_frame = []
@@ -105,137 +107,6 @@ class get_camera:
     def estimate_distance_cm(self,focal_px: float, rscm: float, pspx: float) -> float:
         return (rscm * focal_px) / pspx
     
-
-
-    def distance_and_id_balise_inner_1(self):
-        # Ensure we work on a fresh frame
-        self.nettoyer_flush()
-        self.grab()
-        h, w = self.last_frame.shape[:2]
-        corners_list, ids, _ = cv2.aruco.detectMarkers(self.last_frame, self.arucoDict, parameters=self.arucoParams)
-        if ids is None:
-            return -1, -1, -1
-
-        print("balise inner detectee")
-        cv2.aruco.drawDetectedMarkers(self.last_frame, corners_list, ids)
-
-        for corners, marker_id in zip(corners_list, ids.flatten()):
-            marker_id = int(marker_id)
-            print("id inner detectee : ", marker_id)
-            if marker_id > 3:
-                print("marker_id_inner =", marker_id)
-                corners = corners.reshape((4, 2)).astype(np.float32)
-
-                W_cm = self.get_marker_size(marker_id)
-                W_px = self.edge_length_px(corners)
-                D_cm = self.estimate_distance_cm(self.FOCAL_PX, W_cm, W_px)
-                print("distance to balise inner =", D_cm)
-
-
-                camera_matrix = np.array([[self.FOCAL_PX, 0.0, w / 2.0],
-                                        [0.0, self.FOCAL_PX, h / 2.0],
-                                        [0.0, 0.0, 1.0]], dtype=np.float64)
-                dist_coeffs = np.zeros((5, 1))
-
-                # estimatePoseSingleMarkers accepts a list/array of corners and a marker length
-                rvecs, tvecs, _ = cv2.aruco.estimatePoseSingleMarkers(np.array([corners]), W_cm, camera_matrix, dist_coeffs)
-                if rvecs is not None and len(rvecs) > 0:
-                    rvec = rvecs[0][0]
-                    # rotation matrix from Rodrigues
-
-                    horiz_deg = self.horizontal_inclination_from_rvec(rvec)
-                    print("horiz_deg =",horiz_deg)
-                    # append to sliding buffer and compute average for horiz_deg
-                    self.horiz_buffer.append(horiz_deg)
-                    if len(self.horiz_buffer) > 0:
-                        horiz_avg = sum(self.horiz_buffer) / len(self.horiz_buffer)
-                    else:
-                        horiz_avg = 0.0
-                    print(f"balise {marker_id} detectee, horiz_avg={horiz_avg}")
-                    
-                print(f"D_cm={D_cm}")
-                return D_cm, marker_id, horiz_avg
-
-        return -1, -1, -1
-    
-    def distance_and_id_balise_inner(self):
-        mesures = []
-        angles = []
-        for _ in range(5):
-            d, seen_id, horiz = self.distance_and_id_balise_inner_1()
-            if d != -1:
-                mesures.append(d)
-                angles.append(horiz)
-                correct_seen_id = seen_id
-        if not mesures:          # aucune mesure valide : renvoie distance=-1, seen_id=-1
-            return -1, -1
-        if abs(sum(angles)/len(angles)) > 30:
-            print(f"innner balise {correct_seen_id} vue avec horiz trop grand ")
-            return -1,-1
-        return sum(mesures) / len(mesures) , correct_seen_id
-
-
-    def distance_to_balise_id_1(self,id):
-        # Ensure we work on a fresh frame
-        self.nettoyer_flush()
-        self.grab()
-        h, w = self.last_frame.shape[:2]
-        corners_list, ids, _ = cv2.aruco.detectMarkers(self.last_frame, self.arucoDict, parameters=self.arucoParams)
-        if ids is None:
-            return -1, -1
-
-        print("balise detectee")
-        cv2.aruco.drawDetectedMarkers(self.last_frame, corners_list, ids)
-
-        for corners, marker_id in zip(corners_list, ids.flatten()):
-            marker_id = int(marker_id)
-            print("id outer detectee : ", marker_id)           
-            if marker_id == int(id):
-                print("marker_id_outer =", marker_id, "c'est bien celle qu'on cherchait")
-                corners = corners.reshape((4, 2)).astype(np.float32)
-
-                W_cm = self.get_marker_size(marker_id)
-                W_px = self.edge_length_px(corners)
-                D_cm = self.estimate_distance_cm(self.FOCAL_PX, W_cm, W_px)
-                print("distance to balise outer =", D_cm)
-
-
-                camera_matrix = np.array([[self.FOCAL_PX, 0.0, w / 2.0],
-                                        [0.0, self.FOCAL_PX, h / 2.0],
-                                        [0.0, 0.0, 1.0]], dtype=np.float64)
-                dist_coeffs = np.zeros((5, 1))
-
-                # estimatePoseSingleMarkers accepts a list/array of corners and a marker length
-                rvecs, tvecs, _ = cv2.aruco.estimatePoseSingleMarkers(np.array([corners]), W_cm, camera_matrix, dist_coeffs)
-                if rvecs is not None and len(rvecs) > 0:
-                    rvec = rvecs[0][0]
-                    # rotation matrix from Rodrigues
-
-                    horiz_deg = self.horizontal_inclination_from_rvec(rvec)
-                    print("horiz_deg =",horiz_deg)
-                    # append to sliding buffer and compute average for horiz_deg
-                    self.horiz_buffer.append(horiz_deg)
-                    if len(self.horiz_buffer) > 0:
-                        horiz_avg = sum(self.horiz_buffer) / len(self.horiz_buffer)
-                    else:
-                        horiz_avg = 0.0
-                    print(f"balise {marker_id} detectee, horiz_avg={horiz_avg}")
-                return D_cm, marker_id
-
-        return -1, -1
-
-    def distance_to_balise_id(self,id):
-        mesures = []
-        for _ in range(5):
-            d, seen_id = self.distance_to_balise_id_1(id)
-            if d != -1:
-                mesures.append(d)
-                correct_seen_id = seen_id
-        if not mesures:          # aucune mesure valide : renvoie distance=-1, seen_id=-1
-            return -1, -1
-        return sum(mesures) / len(mesures) , correct_seen_id
-
-
     def view_angle_deg(self,corners4x2: np.ndarray, frame_width: float, focal_px: float) -> float:
 
         cX = corners4x2[:, 0].mean()
@@ -258,7 +129,59 @@ class get_camera:
         # normalize to [-180, 180)
         corrected = ((corrected + 180.0) % 360.0) - 180.0
         return corrected
-        
+  
+
+    def distance_to_flag(self):
+        marker_id = -1
+        # Quick flush using helper to ensure fresh frames
+        self.nettoyer_flush()
+
+        for _ in range(self.SLIDING_WINDOW):
+            # grab a new frame for this iteration (use latest image)
+            if not self.grab():
+                # no new frame available, skip this iteration
+                continue
+            # get frame dimensions from the newly grabbed frame
+            h, w = self.last_frame.shape[:2]
+            corners_list, ids, _ = cv2.aruco.detectMarkers(self.last_frame, self.arucoDict, parameters=self.arucoParams)
+
+            if ids is not None:
+                print("detectee")
+                for corners, marker_id in zip(corners_list, ids.flatten()):
+                    print("marker_id =",marker_id)
+                    marker_id = int(marker_id)
+                    if marker_id > 4:
+                        corners = corners.reshape((4, 2)).astype(np.float32)
+
+                        W_cm = self.get_marker_size(marker_id)
+
+                    # Calcul de la matrice
+                    
+                        camera_matrix = np.array([[self.FOCAL_PX, 0.0, w / 2.0],
+                                                [0.0, self.FOCAL_PX, h / 2.0],
+                                                [0.0, 0.0, 1.0]], dtype=np.float64)
+                        dist_coeffs = np.zeros((5, 1))
+
+                    #Calcul de tvec pour les coordonnées puis la distance
+                    
+                        rvecs, tvecs, _ = cv2.aruco.estimatePoseSingleMarkers(np.array([corners]), W_cm, camera_matrix, dist_coeffs)
+                        if rvecs is not None and len(rvecs) > 0:
+                            rvec = rvecs[0][0]
+                            # rotation matrix from Rodrigues
+                            R_mat, _ = cv2.Rodrigues(rvec)
+                            tx, ty, tz = tvecs[0][0]
+                            self.dist = math.sqrt(tx*tx+tz*tz)
+                            self.dist_buffer.append(self.dist)
+                            if len(self.dist_buffer)>0:
+                                self.dist = sum(self.dist_buffer)/len(self.dist_buffer)
+                            else:
+                                self.dist = 0                       
+
+        return(marker_id, self.dist) # id=-1 si aucune balise détectée
+
+
+
+      
 
 
     def detect_position(self):
@@ -277,15 +200,12 @@ class get_camera:
 
             if ids is not None:
                 print("detectee")
-                cv2.aruco.drawDetectedMarkers(self.last_frame, corners_list, ids)
-
                 for corners, marker_id in zip(corners_list, ids.flatten()):
                     print("marker_id =",marker_id)
                     corners = corners.reshape((4, 2)).astype(np.float32)
 
                     W_cm = self.get_marker_size(marker_id)
                     W_px = self.edge_length_px(corners)
-                    D_cm = self.estimate_distance_cm(self.FOCAL_PX, W_cm, W_px)
 
 
                     # horizontal view angle (marker center vs image center)
@@ -354,7 +274,10 @@ class get_camera:
                             self.y = x_b
                             self.alpha = math.pi - math.radians(horiz_avg)   # ou -math.pi - ...
                         # append raw values to buffers and compute sliding averages
-
+                        
+                        self.x_buffer.append(self.x)
+                        self.y_buffer.append(self.y)
+                        
                         if len(self.x_buffer) > 0:
                             self.x = sum(self.x_buffer) / len(self.x_buffer)
                         else:

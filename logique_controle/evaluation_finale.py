@@ -26,12 +26,18 @@ TIMEOUT = 3
 current_mode = "manuel" # 'manuel' ou 'auto'
 current_targets = []    # Liste des drapeaux à trouver
 
+ROBOT_ID = 4          # c'est nous 
+CHEF_ID = 1           # robot maître
+UDTA_PERIOD_S = 0.7
+CHEF_POLL_S = 0.5
+
+
 # État batterie (SoC)
 battery_estimator = None
 soc_pourcent = None
 
 # --- INITIALISATION MOTEURS & CAMÉRA ---
-
+current_mode = "manuel"   # 'manuel' | 'auto'
 i2c_bus = 8
 c = control_deplacement.controller.Controller(i2c_bus)
 ctrl = control_deplacement.controle_deplacement.Controle_deplacement(c)
@@ -42,14 +48,23 @@ x=0
 y=0
 alpha=0
 
-Dico_com = {"coo" : (x,y), "balises_reperees" : {}, "balise_valide" : False, "cycle_fini": False, "Chef" : False}
+Dico_com = {
+    "coo": (x, y),
+    "balises_reperees": {},
+    "balise_valide": False,
+    "cycle_fini": True,
+    "Chef": False
+}
+
 
 # Vitesses
 DEFAULT_MOTOR_SPEED_MOVE = 30
 DEFAULT_MOTOR_SPEED_TURN = 30
 
 # Tes points de passage
-Points = { "A": (40, 90), "B": (90, 40), "C": (90, -40), "D": (40, -90), "E": (-40, -90), "F": (-90, -40), "G": (-90, 40), "H": (-40, 90)}
+Points = {
+    "A": (40, 90), "B": (90, 40), "C": (90, -40), "D": (40, -90), "E": (-40, -90), "F": (-90, -40), "G": (-90, 40), "H": (-40, 90)
+}
 
 # Balises (pour recalage éventuel)
 LANDMARKS = { 2: (150, 0), 1: (0, 150), 3: (0, -150), 4: (-150, 0) }
@@ -57,6 +72,71 @@ LANDMARKS = { 2: (150, 0), 1: (0, 150), 3: (0, -150), 4: (-150, 0) }
 # ==============================================================================
 # 2. FONCTIONS DE NAVIGATION
 # ==============================================================================
+
+class APIClient:
+    def __init__(self):
+        self.session = requests.Session()
+
+    def udta_post(self, idx, text):
+        try:
+            self.session.post(
+                f"{API_URL}/udta",
+                params={"idx": idx},
+                data=text.encode("utf-8"),
+                timeout=1.0
+            )
+        except:
+            pass
+
+    def udta_get(self, idx):
+        try:
+            r = self.session.get(
+                f"{API_URL}/udta",
+                params={"idx": idx},
+                timeout=1.0
+            )
+            if r.status_code == 200:
+                return r.text
+        except:
+            pass
+        return ""
+
+    def send_capture(self, mid, sector, inner):
+        try:
+            self.session.post(
+                f"{API_URL}/marker",
+                params={"id": mid, "sector": sector, "inner": inner},
+                timeout=1.0
+            )
+        except:
+            pass
+
+api = APIClient()
+
+def publish_state(current_target=(-1, 0), err=""):
+    Dico_com["coo"] = (x, y)
+    payload = {
+        "coo": [x, y],
+        "cycle_fini": Dico_com["cycle_fini"],
+        "current_target": list(current_target),
+        "err": err
+    }
+    api.udta_post(ROBOT_ID, json.dumps(payload))
+
+def read_chef_orders():
+    txt = api.udta_get(CHEF_ID)
+    if not txt:
+        return None, False
+    try:
+        data = json.loads(txt)
+    except:
+        return None, False
+    reset = data.get("reinitialisez_vous", False)
+    attrib = data.get("attribution", {})
+
+    if str(ROBOT_ID) in attrib:
+        return tuple(attrib[str(ROBOT_ID)]), reset
+    return None, reset
 
 # send_post() fonctionne bien mais le serveur n'est pas encore ouvert
 def send_post(url):
@@ -84,180 +164,158 @@ def update_targets():
         print(f"Erreur API List: {e}")
     return False
 
+def site_to_sector_inner(site):
+    inner = 1 if site % 2 == 0 else 0
+    base = site - (site % 2)
+    mapping = {
+        0:"A", 2:"B", 4:"C", 6:"D",
+        8:"E", 10:"F", 12:"G", 14:"H"
+    }
+    return mapping.get(base, "A"), inner
 
 
 def goto(a,b):
     global x, y, alpha
-
-    while a - 5 < x < a + 5 and b - 5 < y < b + 5:
+    while not (a - 5 < x < a + 5 and b - 5 < y < b + 5):
         d = math.sqrt((a-x)**2 + (b-y)**2)
-
-        if b - y < 0 :
-            target_angle = -(math.acos((a-x)/d))
-        else :  
-            target_angle = math.acos((a-x)/d)
-
-        if target_angle != alpha:
-            t = threading.Thread(target = ctrl.tourner, args = (target_angle - alpha, DEFAULT_MOTOR_SPEED_TURN))
-            t.start()
-            while t.is_alive():
-                envoyer_requette(x, y)
-                time.sleep(1)
-            alpha = target_angle
+        if d < 5:
+            return
+        target_angle = math.atan2(b - y, a - x)
+        ctrl.tourner(target_angle - alpha, DEFAULT_MOTOR_SPEED_TURN)
+        alpha = target_angle
 
         dx = 7.5 * math.cos(alpha)
         dy = 7.5 * math.sin(alpha)
-
-        t = threading.Thread(target = ctrl.deplacer, args = (d, 100))
+        t = threading.Thread(target=ctrl.deplacer, args=(d/100, DEFAULT_MOTOR_SPEED_MOVE))
         t.start()
-
         while t.is_alive():
+            x += dx
+            y += dy
             envoyer_requette(x, y)
-            time.sleep(1)
-            x = x + dx
-            y = y + dy
+            time.sleep(0.5)
 
         
     
 def reperage():
     global x,y,alpha
     """ Tourne sur soi-même pour se recaler sur une balise connue """
-    print("[REPERAGE1] Recalage vers 1...")
-    if not ctrl: 
-        return 
+    
     start = time.time()
 
-    mid, cx, cy, calpha, _ = cam.detect_position() # (id, x, y, alpha, zone)
     ctrl.tourner_droite(20)
     while time.time() - start < 50: # Max 50s de recherche
+        mid, cx, cy, calpha, _ = cam.detect_position() # (id, x, y, alpha, zone)
+
         print(f"[REPERAGE1] id detecte : {mid}") # id=-1 si aucune balise detectee
         if mid in [1,2,3,4]:
             print(f"[REPERAGE1] Recalé sur balise {mid}")
             print(f"[REPERAGE1] x={cx} y={cy} alpha={calpha}")
             envoyer_requette(cx, cy) # Mise à jour officielle
-            break
+            ctrl.stop()
+            x = cx
+            y = cy
+            alpha = calpha
+            #envoi de la position au serveur
 
+            payload = {
+                "x": x,
+                "y": y,
+                "alpha": alpha
+            }
+
+            data = json.dumps(payload).encode("utf-8")
+
+            req = request.Request(
+                SERVER_URL,
+                data=data,
+                headers={
+                    "Content-Type": "application/json",
+                    "Content-Length": str(len(data))
+                },
+                method="POST"
+            )
+
+            try:
+                with request.urlopen(req, timeout=TIMEOUT) as response:
+                    pass
+            except error.HTTPError as e:
+                pass
+            except error.URLError as e:
+                pass
+                
+            return True
     ctrl.stop()
-    x = cx
-    y = cy
-    alpha = calpha
-    #envoi de la position au serveur
+    return False
 
-    payload = {
-        "x": x,
-        "y": y,
-        "alpha": alpha
-    }
 
-    data = json.dumps(payload).encode("utf-8")
+def Capture_drapeau(dist, id, zone, inner):
+    ctrl.deplacer((dist - 25)/100, DEFAULT_MOTOR_SPEED_MOVE)
+    ctrl.danser(DEFAULT_MOTOR_SPEED_TURN)
+    api.send_capture(id, zone, inner)
+    ctrl.deplacer((25 - dist)/100, DEFAULT_MOTOR_SPEED_MOVE)
 
-    req = request.Request(
-        SERVER_URL,
-        data=data,
-        headers={
-            "Content-Type": "application/json",
-            "Content-Length": str(len(data))
-        },
-        method="POST"
-    )
+    
+def execute_mission(dest):
+    global x, y, alpha
+    flag_id, site = dest
+    sector, inner = site_to_sector_inner(site)
+    goto(*Points[sector])
+    reperage()
 
-    try:
-        with request.urlopen(req, timeout=TIMEOUT) as response:
-            pass
-    except error.HTTPError as e:
-        pass
-    except error.URLError as e:
-        pass
-        
-    return cx,cy,calpha
-
+    if inner == 1:
+        d_alpha = math.atan2(-y, -x) - alpha
+    else:
+        d_alpha = math.atan2(y, x) - alpha
+    ctrl.tourner(d_alpha, DEFAULT_MOTOR_SPEED_TURN)
+    alpha += d_alpha
+    dist, seen = cam.distance_and_id_balise()
+    if dist >= 0 and seen == flag_id:
+        Capture_drapeau(dist, seen, sector, inner)
+        return True
+    return False
 
 def code_auto():
-    global x, y, alpha, current_mode
+    global current_mode
 
     ctrl.deplacer(0.75, DEFAULT_MOTOR_SPEED_MOVE)
     reperage()  # Il faudra aussi que l'on repère les balises à cette étapes pour les envoyers au robot maître
-    Dico_com["coo"] = (x, y)
-    Dico_com["cycle_fini"] = True
+    
 
     while current_mode == "auto":
-        dest = []# Une valeur entre 0 et 15 donnant la zone où se trouve la balise à capturer
         Dico_com["cycle_fini"] = False
+        publish_state()
+        dest, reset = read_chef_orders()
+        if reset or not dest or dest[0] == -1:
+            time.sleep(CHEF_POLL_S)
+            continue
+        ok = execute_mission(dest)
 
-        zone = dest[1] // 2
-        i_o = dest[1] % 2
-
-        if zone == 0:
-            goto(Points["A"])
-            zone = "A"
-        elif zone == 1:
-            goto(Points["B"])
-            zone = "B"
-        elif zone == 2:
-            goto(Points["C"])
-            zone = "C"
-        elif zone == 3:
-            goto(Points["D"])
-            zone = "D"
-        elif zone == 4:
-            goto(Points["E"])
-            zone = "E"
-        elif zone == 5:
-            goto(Points["F"]) 
-            zone = "F" 
-        elif zone == 6:
-            goto(Points["G"])  
-            zone = "G"
-        elif zone == 7:
-            goto(Points["H"])
-            zone = "H"
-
-        if i_o == 0:
-            if y*x > 0:
-                d_alpha = math.atan2(y, x) - math.pi - alpha
-            if y*x < 0:
-                d_alpha = math.atan2(y, x) + math.pi - alpha
-        else : 
-            d_alpha = math.atan2(y, x) - alpha
-        ctrl.tourner(d_alpha, DEFAULT_MOTOR_SPEED_TURN)
-        alpha = math.atan2(y, x)
-
-        distance, seen_id = cam.distance_and_id_balise()
-        if distance >= 0 and seen_id == dest[0]:
-            Capture_drapeau(distance, seen_id, zone, i_o)
-            Dico_com["balise_valide"] = True
         Dico_com["cycle_fini"] = True
+        publish_state(current_target=dest, err="" if ok else "mission failed")
+
+        reperage()
 
 
-def Capture_drapeau(dist, id, zone, i_o):
-    ctrl.deplacer(dist - 25, DEFAULT_MOTOR_SPEED_MOVE)
-    ctrl.danser(DEFAULT_MOTOR_SPEED_TURN)
-    print(f"[Auto] Capture drapeau {id}")
-    send_post(f"{API_URL}/marker?id={id}&sector={zone}&inner={i_o}")
-    ctrl.deplacer(25 - dist, DEFAULT_MOTOR_SPEED_MOVE)
 
-def race_mode():
-    r = threading.Thread(target = ctrl.avancer, args = (100))  # avancer a vitesse 100
-    r.start()
 
 
 
 def thread_auto_loop():
     """ Thread qui lance le code auto QUAND on passe en mode 'auto' """
     global current_mode
-    last_run_mode = "manuel"
+    last= "manuel"
 
     while True:
         time.sleep(0.5)
         # On lance le code auto SEULEMENT si on passe en mode 'auto'
-        if current_mode == "auto" and last_run_mode == "manuel":
+        if current_mode == "auto" and last== "manuel":
             try:
                 code_auto()
             except Exception as e:
                 print(f"[Auto] Erreur : {e}")
                 current_mode = "manuel" # Retour sécurité
 
-        last_run_mode = current_mode
+        last= current_mode
 
 
 
@@ -282,12 +340,16 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
 
         # API STATUS (C'est ici que l'interface récupère X et Y)
         elif self.path.startswith('/status/robot'):
+            status_moteur = c.get_status()
+            if not status_moteur["moving"]:
+                soc_pourcent=battery_estimator.estimation_charge()
             status = {
                 "mode": current_mode,
                 # On envoie la position actuelle (mise à jour par le thread odométrie)
                 "pos": {"x": int(x), "y": int(y), "angle": int(math.degrees(alpha))%360},
-                "soc_pourcent": soc_pourcent,
+                "batterie": soc_pourcent,
             }
+            
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.end_headers()
@@ -297,7 +359,7 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
 
     def do_POST(self):
         global current_mode
-        global x,y,alpha
+        global x,y,alpha,soc_pourcent
 
         if self.path.startswith('/status/robot'):
 
@@ -350,7 +412,7 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
                     self._set_headers(200); return
 
                 # Lecture vitesse
-                try: speed = 50
+                try: speed = 100
                 except: speed = DEFAULT_MOTOR_SPEED_MOVE
 
                 if cmd_type == "avancer": ctrl.avancer(speed)
