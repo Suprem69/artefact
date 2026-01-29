@@ -175,48 +175,63 @@ def site_to_sector_inner(site):
 
 
 def goto(a,b):
+    print(f'[GOTO] je goto {a},{b}')
     global x, y, alpha
-    while not (a - 5 < x < a + 5 and b - 5 < y < b + 5):
+    while not (a - 20 < x < a + 20 and b - 20 < y < b + 20):
         d = math.sqrt((a-x)**2 + (b-y)**2)
         if d < 5:
             return
-        target_angle = math.atan2(b - y, a - x)
+
+        if b - y < 0 :
+            target_angle = math.degrees(-(math.acos((a-x)/d)))
+        else :  
+            target_angle = math.degrees(math.acos((a-x)/d))
+
+        if target_angle - alpha < -180:
+            target_angle += 360
+        elif target_angle - alpha > 180:
+            target_angle -= 360
+
+        print(f"[GOTO] tourner de {target_angle - alpha} deg")
         ctrl.tourner(target_angle - alpha, DEFAULT_MOTOR_SPEED_TURN)
         alpha = target_angle
 
         dx = 7.5 * math.cos(alpha)
         dy = 7.5 * math.sin(alpha)
+        print("[GOTO] lancement de deplacer() par thread")
         t = threading.Thread(target=ctrl.deplacer, args=(d/100, DEFAULT_MOTOR_SPEED_MOVE))
         t.start()
         while t.is_alive():
             x += dx
             y += dy
-            envoyer_requette(x, y)
+            #envoyer_requette(x, y)
             time.sleep(0.5)
+        reperage()
 
         
     
 def reperage():
     global x,y,alpha
     """ Tourne sur soi-même pour se recaler sur une balise connue """
-    
+    if not ctrl: 
+        return 
     start = time.time()
 
     while time.time() - start < 50: # Max 50s de recherche
-        ctrl.tourner(15,30)
-        
-        mid, cx, cy, calpha, _ = cam.detect_position() # (id, x, y, alpha, zone)
+        mid, cx, cy, calpha, _, distance = cam.detect_position() # (id, x, y, alpha, zone)
         print(f"[REPERAGE] id detecte : {mid}") # id=-1 si aucune balise detectee
         if mid in [1,2,3,4]:
-            print(f"[REPERAGE] Recalé sur balise {mid}")
-            print(f"[REPERAGE] x={cx:.1f} y={cy:.1f} alpha={math.degrees(calpha):.1f}")
+            x, y, alpha = cx, cy, calpha
             break
-
+        ctrl.tourner(15,30)
+    
+    
     ctrl.stop()
-    x = cx
-    y = cy
-    alpha = calpha
-
+    
+    
+    print(f"[REPERAGE] x={x:.1f} y={y:.1f} alpha={math.degrees(calpha):.1f}")
+    
+    
     #envoi de la position au serveur
     payload = {
         "x": x,
@@ -243,8 +258,8 @@ def reperage():
         pass
     except error.URLError as e:
         pass
-
-    return None
+        
+    return x,y,alpha
 
 
 def Capture_drapeau(dist, id, zone, inner):
@@ -441,7 +456,7 @@ if __name__ == "__main__":
     mon_gestionnaire = GestionnaireRequetes
     server = http.server.HTTPServer(("", SERVER_PORT), GestionnaireRequetes)
     print(f"Serveur prêt sur port {SERVER_PORT}")
-
+    code_auto()
     try:
         server.serve_forever()
     except KeyboardInterrupt:
