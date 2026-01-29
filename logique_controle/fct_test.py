@@ -268,6 +268,16 @@ def reperage():
     return x,y,alpha
 
 
+def cartographie():
+    global x,y,alpha
+    for _ in range (24):
+        mid, mx, my = cam.position_flag()
+        print(f"mid={mid}, mx={mx}, my={my}")
+        ctrl.tourner(15,30)
+        alpha += 15
+        time.sleep(1)
+    
+
 def Capture_drapeau(dist, id, zone, inner):
     ctrl.deplacer((dist - 25)/100, DEFAULT_MOTOR_SPEED_MOVE)
     ctrl.danser(DEFAULT_MOTOR_SPEED_TURN)
@@ -299,7 +309,7 @@ def code_auto():
 
     ctrl.deplacer(0.75, DEFAULT_MOTOR_SPEED_MOVE)
     reperage()  # Il faudra aussi que l'on repère les balises à cette étapes pour les envoyers au robot maître
-    
+    cartographie()
     
     '''
     while current_mode == "auto":
