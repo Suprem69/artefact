@@ -51,7 +51,7 @@ alpha=0
 Dico_com = {
     "coo": (x, y),
     "balises_reperees": {},
-    "balise_valide": False,
+    "balise_validee": False,
     "cycle_fini": True,
     "Chef": False
 }
@@ -145,40 +145,24 @@ def envoyer_pos_serveur_web():
     
 
 def publish_state(current_target=(-1, 0), err=""):
+    global x,y
     print(f"[PUBLISH STATE]")
-    Dico_com["coo"] = (x, y)
     payload = {
         "coo": [x, y],
         "cycle_fini": Dico_com["cycle_fini"],
         "current_target": list(current_target),
         "err": err
     }
-    api.udta_post(ROBOT_ID, json.dumps(payload))
+    requests.post(API_URL, json=payload)
 
 def read_chef_orders():
     dictionnaire_status =  requests.get(f"{API_URL}udta?idx={2}&t={CHEF_ID}").json()
-    id_attrib = dictionnaire_status["attribution"][4]
+    balise_attrib = dictionnaire_status["attribution"][4]
     reset = dictionnaire_status["reinitialisez_vous"]
     print(f"[READ CHEF ORDERS] dictio_status={dictionnaire_status}")
-    print(f"[READ CHEF ORDERS] id attrib={id_attrib}, reset={reset}")
-    return id_attrib, reset
-    '''
-    print(f'txt : {txt}')
-    if not txt:
-        return None, False
-    try:
-        data = json.loads(txt)
-        print(f'data:{data}')
-    except:
-        return None, False
-    reset = data.get("reinitialisez_vous", False)
-    attrib = data.get("attribution", {})
-    print(f"[READ CHEF ORDER] reset={reset}, attrib={attrib}")
+    print(f"[READ CHEF ORDERS] id attrib={balise_attrib}, reset={reset}")
+    return balise_attrib, reset
 
-    if str(ROBOT_ID) in attrib:
-        return tuple(attrib[str(ROBOT_ID)]), reset
-    return None, reset
-    '''
 
 
 # send_post() fonctionne bien mais le serveur n'est pas encore ouvert
@@ -191,6 +175,7 @@ def send_post(url):
 
 # envoyer_requette() fonctionne bien
 def envoyer_requette(x_new, y_new):
+    Dico_com["coo"] = (x_new,y_new)
     print(f"j'envoie requette : http://proj103.r2.enst.fr/api/pos?x={x_new}&y={y_new}")
     send_post(f"http://proj103.r2.enst.fr/api/pos?x={x_new}&y={y_new}")
 
@@ -271,19 +256,33 @@ def reperage():
     
     ctrl.stop()
     
-    
+    #envoyer_requette(x, y)
     print(f"[REPERAGE] x={x:.1f} y={y:.1f} alpha={math.degrees(calpha):.1f}")
     envoyer_pos_serveur_web()
     
     return x,y,alpha
 
 
+def cartographie():
+    global x,y,alpha
+    for _ in range (24):
+        mid, mx, my = cam.position_flag()
+        print(f"mid={mid}, mx={mx}, my={my}")
+        ctrl.tourner(15,30)
+        alpha += 15
+        time.sleep(1)
+        if mid > 4:
+            Dico_com["balises_reperees"][mid] = (mx,my)
+
+
 def Capture_drapeau(dist, id, zone, inner):
     print(f"[CAPTURE DRAPEAU] id={id}")
     ctrl.deplacer((dist - 25)/100, DEFAULT_MOTOR_SPEED_MOVE)
     ctrl.danser(DEFAULT_MOTOR_SPEED_TURN)
+    Dico_com["balise_validee"] = True
     #api.send_capture(id, zone, inner)
     ctrl.deplacer((25 - dist)/100, DEFAULT_MOTOR_SPEED_MOVE)
+    Dico_com["cycle_fini"] = True
 
     
 def execute_mission(dest):
@@ -296,12 +295,12 @@ def execute_mission(dest):
     reperage()
 
     if inner == 1:
-        d_alpha = math.atan2(-y, -x) - alpha
+        d_alpha = math.degrees(math.atan2(y, x)) - alpha  
     else:
-        d_alpha = math.atan2(y, x) - alpha
+        d_alpha = math.degrees(math.atan2(y, x)) - alpha
     ctrl.tourner(d_alpha, DEFAULT_MOTOR_SPEED_TURN)
     alpha += d_alpha
-    dist, seen = cam.distance_to_flag()
+    seen, dist = cam.distance_to_flag()
     if dist >= 0 and seen == flag_id:
         Capture_drapeau(dist, seen, sector, inner)
         return True
@@ -310,18 +309,20 @@ def execute_mission(dest):
 def code_auto():
     global current_mode
 
-    #ctrl.deplacer(0.75, DEFAULT_MOTOR_SPEED_MOVE)
-    #reperage()  # Il faudra aussi que l'on repère les balises à cette étapes pour les envoyers au robot maître
-    
+    ctrl.deplacer(0.75, DEFAULT_MOTOR_SPEED_MOVE)
+    reperage()  # Il faudra aussi que l'on repère les balises à cette étapes pour les envoyers au robot maître
+    cartographie()
 
     #while current_mode == "auto":
     while True:
         Dico_com["cycle_fini"] = True
-        #publish_state()
+        publish_state()
         dest, reset = read_chef_orders()
-        if reset or not dest or dest[0] == -1:
+        while not dest or dest[0] == -1:
+            print("j'attends une destination")
             time.sleep(CHEF_POLL_S)
-            continue
+            dest, reset = read_chef_orders()
+        print(f"destination reçue : {dest}")
         ok = execute_mission(dest)
 
         Dico_com["cycle_fini"] = True
