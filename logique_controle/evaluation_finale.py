@@ -127,10 +127,12 @@ def publish_state(current_target=(-1, 0), err=""):
 
 def read_chef_orders():
     txt = api.udta_get(CHEF_ID)
+    print(f'txt : {txt}')
     if not txt:
         return None, False
     try:
         data = json.loads(txt)
+        print(f'data:{data}')
     except:
         return None, False
     reset = data.get("reinitialisez_vous", False)
