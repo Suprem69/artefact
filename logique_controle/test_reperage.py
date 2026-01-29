@@ -28,24 +28,23 @@ def reperage():
     if not ctrl: 
         return 
     start = time.time()
+    dict_reperages = {}
 
-    while time.time() - start < 50: # Max 50s de recherche
-        mid, cx, cy, calpha, _ = cam.detect_position() # (id, x, y, alpha, zone)
+    for i in range(24): # Max 50s de recherche
+        mid, cx, cy, calpha, _, distance = cam.detect_position() # (id, x, y, alpha, zone)
         print(f"[REPERAGE] id detecte : {mid}") # id=-1 si aucune balise detectee
         if mid in [1,2,3,4]:
-            print(f"[REPERAGE] Recalé sur balise {mid}")
+            print(f"[REPERAGE] Balise {mid} detectee")
             print(f"[REPERAGE] x={cx:.1f} y={cy:.1f} alpha={math.degrees(calpha):.1f}")
-            break
+            dict[i] = (cx,cy,calpha,distance)
         ctrl.tourner(15,30)
-        
+    
     
     ctrl.stop()
-    x = cx
-    y = cy
-    alpha = calpha
-
+    position = min(dict_reperages.values(), key=lambda t: t[3])
+    x, y, alpha = position[0], position[1], position[2]
     
-    return cx,cy,calpha
+    return x,y,alpha
     
 
 
