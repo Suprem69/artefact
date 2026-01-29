@@ -8,7 +8,7 @@ import controle_deplacement
 if __name__ == "__main__":
     c = controller.Controller()
     ctrl = controle_deplacement.Controle_deplacement(c)
-    dist = 1
+    dist = 1.5
     ang = 60
     ctrl.deplacer(dist, 30)   # Tester une commande pour avancer de dist m
     time.sleep(2)
