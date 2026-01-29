@@ -25,14 +25,13 @@ LANDMARKS = { 2: (150, 0), 1: (0, 150), 3: (0, -150), 4: (-150, 0) }
 def reperage():
     global x,y,alpha
     """ Tourne sur soi-même pour se recaler sur une balise connue """
-    print("[REPERAGE1] Recalage vers 1...")
     if not ctrl: 
         return 
     start = time.time()
 
     #mid, cx, cy, calpha, _ = cam.detect_position() # (id, x, y, alpha, zone)
     ctrl.tourner_droite(15)
-    while time.time() - start < 10: # Max 50s de recherche
+    while time.time() - start < 50: # Max 50s de recherche
         '''
         print(f"[REPERAGE] id detecte : {mid}") # id=-1 si aucune balise detectee
         if mid in [1,2,3,4]:
