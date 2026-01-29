@@ -70,20 +70,9 @@ class Controle_deplacement:
 
 
     def tourner(self, angle, vitesse):
-        nb_ticks = self._ticks_par_angle(angle)
-        rel = self._reset_encoders()
-        # idem: accumulate deltas to obtain total ticks for rotation
-        total_gauche = 0
-        total_droite = 0
 
-        if angle > 60:
-            self.tourner(60, vitesse)
-            angle = angle - 60
-            time.sleep(0.5)
-        if angle < -60:
-            self.tourner(-60, vitesse)
-            angle = angle + 60
-            time.sleep(0.5)
+        n = abs(angle) // 60
+        reste = abs(angle) % 60 
 
         if angle > 0:
             s_vg = -1
@@ -92,6 +81,43 @@ class Controle_deplacement:
             s_vg = 1
             s_vd = -1
 
+        for i in range(n):
+            nb_ticks = self._ticks_par_angle(60)
+            rel = self._reset_encoders()
+            # idem: accumulate deltas to obtain total ticks for rotation
+            total_gauche = 0
+            total_droite = 0
+            
+            self.ctrl.set_raw_motor_speed(s_vg * vitesse, s_vd * vitesse)
+
+            while True:
+                delta_g, delta_d = self._get_relative_ticks(rel)
+                total_gauche += delta_g
+                total_droite += delta_d
+
+                erreur = (s_vg * total_gauche) - (s_vd *total_droite)
+                correction = self.Kp * erreur
+                
+                vg = vitesse - correction
+                vd = vitesse + correction
+
+                vg = s_vg * max(-self.vitesse_max, min(self.vitesse_max, vg))
+                vd = s_vd * max(-self.vitesse_max, min(self.vitesse_max, vd))
+
+                self.ctrl.set_raw_motor_speed(vg, vd)
+
+                if abs(total_gauche) >= abs(nb_ticks) or abs(total_droite) >= abs(nb_ticks):
+                    break
+                time.sleep(0.01)
+
+            self.stop()
+
+        nb_ticks = self._ticks_par_angle(reste)
+        rel = self._reset_encoders()
+        # idem: accumulate deltas to obtain total ticks for rotation
+        total_gauche = 0
+        total_droite = 0
+        
         self.ctrl.set_raw_motor_speed(s_vg * vitesse, s_vd * vitesse)
 
         while True:
