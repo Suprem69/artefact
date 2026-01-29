@@ -39,7 +39,7 @@ Le responsable de tâche doit s'assurer que les dates sont respectées. Il n'est
 | Contrôle déplacements | Coulet        | 14/10      | 14/10        | 12/11      | 12/11        | 19/12      | 07/01        |
 | Logique ctrl et suivi | Chmarkh       | 14/10      | 14/10        | 12/11      | 12/11        | 16/01      | 28/01        |
 | Interface. Web ctrl   | Al Moubarik   | 14/10      | 14/10        | 12/11      | 12/11        | 19/12      | 15/01        |
-| Détection balises     | Cornière      | 14/10      | 14/10        | 24/10      | 24/10        | 19/12      | Date         |
+| Détection balises     | Cornière      | 14/10      | 14/10        | 24/10      | 24/10        | 19/12      | 07/01        |
 
 **Attention**:
 Pour la conception du robot, vous devrez:
@@ -526,7 +526,7 @@ initialement, et de faire se déplacer tous les robots en même temps (efficacit
 
 #### À prévoir pour la prochaine séance
 
-
+Préparation d'une version V3 d'un diagramme d'architecture du groupe.
 
 ### Séance 12
 
