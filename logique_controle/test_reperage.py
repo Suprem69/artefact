@@ -38,6 +38,7 @@ def reperage():
     
     
     ctrl.stop()
+    print(f"REPERAGE] dict = {dict_reperages}")
     position = min(dict_reperages.values(), key=lambda t: t[3])
     best_id = position[4]
     print(f"best id ={best_id}")
