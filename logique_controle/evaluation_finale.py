@@ -481,17 +481,20 @@ if __name__ == "__main__":
 
     mon_gestionnaire = GestionnaireRequetes
     server = http.server.HTTPServer(("", SERVER_PORT), GestionnaireRequetes)
-    print(f"Serveur prêt sur port {SERVER_PORT}")
+    def run_server():
+        print(f"Serveur prêt sur port {SERVER_PORT}")
+        server.serve_forever()
+    server_thread = threading.Thread(target=run_server, daemon=True)
+    server_thread.start()
 
     # 1. Lancer le thread Auto
     t = threading.Thread(target=thread_auto_loop, daemon=True)
     t.start()
 
-    # 2. Lancer le serveur
     
-    code_auto()
     try:
-        server.serve_forever()
+        while True:
+            time.sleep(1)
     except KeyboardInterrupt:
         print("Arrêt.")
         ctrl.stop()
