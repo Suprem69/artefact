@@ -331,6 +331,7 @@ class get_camera:
             # grab a new frame for this iteration (use latest image)
             if not self.grab():
                 # no new frame available, skip this iteration
+                print('no new frame available')
                 continue
             # get frame dimensions from the newly grabbed frame
             h, w = self.last_frame.shape[:2]
