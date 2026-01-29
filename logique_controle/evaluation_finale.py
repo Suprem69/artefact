@@ -41,7 +41,7 @@ cam = Caméra.position_class.get_camera()
 x=0
 y=0
 alpha=0
-batterie=100
+
 
 Dico_com = {"coo" : (x,y), "balises_reperees" : {}, "balise_valide" : False, "cycle_fini": False, "Chef" : False}
 
@@ -258,7 +258,7 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
         self.end_headers()
 
     def do_GET(self):
-        global x,y,alpha, batterie
+        global x,y,alpha, soc_pourcent
         if self.path == '/' or self.path.startswith('/index'):
             try:
                 fname = 'logique_controle/index.html' if os.path.exists('logique_controle/index.html') else 'html_manuel_seul.html'
@@ -271,12 +271,12 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
         elif self.path.startswith('/status/robot'):
             status_moteur = c.get_status()
             if not status_moteur["moving"]:
-                batterie=BatteryChargeEstimator.estimation_charge()
+                soc_pourcent=battery_estimator.estimation_charge()
             status = {
                 "mode": current_mode,
                 # On envoie la position actuelle (mise à jour par le thread odométrie)
                 "pos": {"x": int(x), "y": int(y), "angle": int(math.degrees(alpha))%360},
-                "batterie": batterie,
+                "batterie": soc_pourcent,
             }
             
             self.send_response(200)
@@ -288,7 +288,7 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
 
     def do_POST(self):
         global current_mode
-        global x,y,alpha,batterie
+        global x,y,alpha,soc_pourcent
 
         if self.path.startswith('/status/robot'):
 
@@ -300,7 +300,7 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
                 x = data.get("x")
                 y = data.get("y")
                 alpha = data.get("alpha")
-                batterie = data.get("batterie")
+                soc_pourcent = data.get("batterie")
                 
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json")
