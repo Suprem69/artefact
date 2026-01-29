@@ -49,8 +49,6 @@ class Controle_deplacement:
             delta_g, delta_d = self._get_relative_ticks(rel)
             total_gauche += delta_g
             total_droite += delta_d
-            print("gauche = ", total_gauche)
-            print("droite = ", total_droite)
 
             erreur = total_gauche - total_droite
             correction = self.Kp * erreur
@@ -91,8 +89,6 @@ class Controle_deplacement:
             delta_g, delta_d = self._get_relative_ticks(rel)
             total_gauche += delta_g
             total_droite += delta_d
-            print("gauche = ", total_gauche)
-            print("droite = ", total_droite)
 
             erreur = (s_vg * total_gauche) - (s_vd *total_droite)
             correction = self.Kp * erreur
