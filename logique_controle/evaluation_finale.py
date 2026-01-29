@@ -334,7 +334,7 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
 
                 # Lecture vitesse
                 try: speed = int(query.get('val', [DEFAULT_MOTOR_SPEED_MOVE])[0])
-                except: speed = DEFAULT_MOTOR_SPEED_MOVE
+                except: speed = 100
 
                 if cmd_type == "avancer": ctrl.avancer(speed)
                 elif cmd_type == "reculer": ctrl.reculer(speed)
