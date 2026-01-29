@@ -207,7 +207,10 @@ def code_auto():
             goto(Points["H"])
 
         if i_o == 0:
-            d_alpha = math.atan2(y, x) - math.pi - alpha
+            if y*x > 0:
+                d_alpha = math.atan2(y, x) - math.pi - alpha
+            if y*x < 0:
+                d_alpha = math.atan2(y, x) + math.pi - alpha
         else : 
             d_alpha = math.atan2(y, x) - alpha
         ctrl.tourner(d_alpha, DEFAULT_MOTOR_SPEED_TURN)
