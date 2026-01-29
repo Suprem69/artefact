@@ -36,7 +36,7 @@ def reperage():
         print(f"[REPERAGE] id detecte : {mid}") # id=-1 si aucune balise detectee
         if mid in [1,2,3,4]:
             print(f"[REPERAGE] Recalé sur balise {mid}")
-            print(f"[REPERAGE] x={cx} y={cy} alpha={calpha}")
+            print(f"[REPERAGE] x={cx:.1f} y={cy:.1f} alpha={math.degrees(calpha):.1f}")
             break
         
     

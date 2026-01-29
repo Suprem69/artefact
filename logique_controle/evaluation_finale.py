@@ -202,50 +202,49 @@ def reperage():
     
     start = time.time()
 
-    ctrl.tourner_droite(20)
     while time.time() - start < 50: # Max 50s de recherche
+        ctrl.tourner(15,30)
+        
         mid, cx, cy, calpha, _ = cam.detect_position() # (id, x, y, alpha, zone)
-
-        print(f"[REPERAGE1] id detecte : {mid}") # id=-1 si aucune balise detectee
+        print(f"[REPERAGE] id detecte : {mid}") # id=-1 si aucune balise detectee
         if mid in [1,2,3,4]:
-            print(f"[REPERAGE1] Recalé sur balise {mid}")
-            print(f"[REPERAGE1] x={cx} y={cy} alpha={calpha}")
-            envoyer_requette(cx, cy) # Mise à jour officielle
-            ctrl.stop()
-            x = cx
-            y = cy
-            alpha = calpha
-            #envoi de la position au serveur
+            print(f"[REPERAGE] Recalé sur balise {mid}")
+            print(f"[REPERAGE] x={cx:.1f} y={cy:.1f} alpha={math.degrees(calpha):.1f}")
+            break
 
-            payload = {
-                "x": x,
-                "y": y,
-                "alpha": alpha
-            }
-
-            data = json.dumps(payload).encode("utf-8")
-
-            req = request.Request(
-                SERVER_URL,
-                data=data,
-                headers={
-                    "Content-Type": "application/json",
-                    "Content-Length": str(len(data))
-                },
-                method="POST"
-            )
-
-            try:
-                with request.urlopen(req, timeout=TIMEOUT) as response:
-                    pass
-            except error.HTTPError as e:
-                pass
-            except error.URLError as e:
-                pass
-                
-            return True
     ctrl.stop()
-    return False
+    x = cx
+    y = cy
+    alpha = calpha
+
+    #envoi de la position au serveur
+    payload = {
+        "x": x,
+        "y": y,
+        "alpha": alpha
+    }
+
+    data = json.dumps(payload).encode("utf-8")
+
+    req = request.Request(
+        SERVER_URL,
+        data=data,
+        headers={
+            "Content-Type": "application/json",
+            "Content-Length": str(len(data))
+        },
+        method="POST"
+    )
+
+    try:
+        with request.urlopen(req, timeout=TIMEOUT) as response:
+            pass
+    except error.HTTPError as e:
+        pass
+    except error.URLError as e:
+        pass
+
+    return None
 
 
 def Capture_drapeau(dist, id, zone, inner):
