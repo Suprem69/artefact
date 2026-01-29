@@ -53,7 +53,7 @@ Dico_com = {
     "coo": (x, y),
     "balises_reperees": {},
     "balise_validee": False,
-    "cycle_fini": True,
+    "cycle_fini": False,
     "Chef": False
 }
 
@@ -148,13 +148,7 @@ def envoyer_pos_serveur_web():
 def publish_state(current_target=(-1, 0), err=""):
     global x,y
     print(f"[PUBLISH STATE]")
-    payload = {
-        "coo": [x, y],
-        "cycle_fini": Dico_com["cycle_fini"],
-        "current_target": list(current_target),
-        "err": err
-    }
-    requests.post(URL_R, json=payload)
+    requests.post(URL_R, json=Dico_com)
 
 def read_chef_orders():
     dictionnaire_status = requests.get(f"{API_URL}udta?idx={2}&t={CHEF_ID}").json()
@@ -330,14 +324,15 @@ def execute_mission(dest):
 
 def code_auto():
     global current_mode
+    Dico_com["cycle_fini"] = False
+    publish_state()
 
     ctrl.deplacer(0.75, DEFAULT_MOTOR_SPEED_MOVE)
     reperage()  # Il faudra aussi que l'on repère les balises à cette étapes pour les envoyers au robot maître
     cartographie()
+    Dico_com["cycle_fini"] = True
 
-    #while current_mode == "auto":
-    while True:
-        Dico_com["cycle_fini"] = True
+    while current_mode == "auto":
         publish_state()
         dest, reset = read_chef_orders()
         
