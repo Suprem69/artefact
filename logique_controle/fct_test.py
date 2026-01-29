@@ -188,8 +188,8 @@ def goto(a,b):
         if d < 5:
             return
         target_angle = math.atan2(b - y, a - x)
-        print(f"[GOTO] tourner de {target_angle - alpha} rad")
-        ctrl.tourner(target_angle - alpha, DEFAULT_MOTOR_SPEED_TURN)
+        print(f"[GOTO] tourner de {math.degrees(target_angle - alpha)} deg")
+        ctrl.tourner(math.degrees(target_angle - alpha), DEFAULT_MOTOR_SPEED_TURN)
         alpha = target_angle
 
         dx = 7.5 * math.cos(alpha)

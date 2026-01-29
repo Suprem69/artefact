@@ -69,7 +69,7 @@ class Controle_deplacement:
         self.stop()
 
 
-    def tourner(self, angle,vitesse):
+    def tourner(self, angle, vitesse):
         nb_ticks = self._ticks_par_angle(angle)
         rel = self._reset_encoders()
         # idem: accumulate deltas to obtain total ticks for rotation
