@@ -33,13 +33,21 @@ def reperage():
         mid, cx, cy, calpha, _, distance = cam.detect_position() # (id, x, y, alpha, zone)
         print(f"[REPERAGE] id detecte : {mid}") # id=-1 si aucune balise detectee
         if mid in [1,2,3,4]:
-            dict_reperages[i] = (cx,cy,calpha,distance)
+            dict_reperages[i] = (cx,cy,calpha,distance,mid)
         ctrl.tourner(15,30)
     
     
     ctrl.stop()
     position = min(dict_reperages.values(), key=lambda t: t[3])
-    x, y, alpha = position[0], position[1], position[2]
+    best_id = position[4]
+    mid, cx1, cy1, calpha1, _, distance = cam.detect_position() # (id, x, y, alpha, zone)
+    while mid != best_id:
+        ctrl.tourner(15,30)
+        mid, cx1, cy1, calpha1, _, distance = cam.detect_position() # (id, x, y, alpha, zone)
+
+    x = (position[0]+cx1)/2
+    y = (position[1]+cy1)/2
+    alpha = calpha1
     
     print(f"[REPERAGE] x={x:.1f} y={y:.1f} alpha={math.degrees(calpha):.1f}")
     
@@ -56,4 +64,4 @@ def cartographie():
 
 if __name__ == "__main__":
     reperage()
-    cartographie()
+    #cartographie()
