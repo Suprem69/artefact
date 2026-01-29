@@ -39,7 +39,7 @@ def reperage():
             print(f"[REPERAGE] x={cx} y={cy} alpha={calpha}")
             break
         '''
-        time.sleep(0.5)
+        time.sleep(2)
     '''
     ctrl.stop()
     x = cx
