@@ -30,7 +30,7 @@ class get_camera:
         self.camera_open()
         if not self.grab():
             print("No frame")
-            return 0
+            
 
 
     def get_marker_size(self,marker_id: int) -> float:
