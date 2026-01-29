@@ -71,7 +71,7 @@ class Controle_deplacement:
 
     def tourner(self, angle, vitesse):
 
-        n = abs(angle) // 60
+        n = int(abs(angle) // 60)
         reste = abs(angle) % 60 
 
         if angle > 0:
