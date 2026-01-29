@@ -137,11 +137,11 @@ def envoyer_pos_serveur_web():
 
     try:
         with request.urlopen(req, timeout=TIMEOUT) as response:
-            pass
+            print("OK:", response.status)
     except error.HTTPError as e:
-        pass
+        print("HTTPError:", e.code, e.read())
     except error.URLError as e:
-        pass
+        print("URLError:", e.reason)
     
 
 def publish_state(current_target=(-1, 0), err=""):
@@ -483,17 +483,20 @@ if __name__ == "__main__":
 
     mon_gestionnaire = GestionnaireRequetes
     server = http.server.HTTPServer(("", SERVER_PORT), GestionnaireRequetes)
-    print(f"Serveur prêt sur port {SERVER_PORT}")
+    def run_server():
+        print(f"Serveur prêt sur port {SERVER_PORT}")
+        server.serve_forever()
+    server_thread = threading.Thread(target=run_server, daemon=True)
+    server_thread.start()
 
     # 1. Lancer le thread Auto
     t = threading.Thread(target=thread_auto_loop, daemon=True)
     t.start()
 
-    # 2. Lancer le serveur
     
-    code_auto()
     try:
-        server.serve_forever()
+        while True:
+            time.sleep(1)
     except KeyboardInterrupt:
         print("Arrêt.")
         ctrl.stop()

@@ -66,8 +66,8 @@ Les responsables des tâches définies dans le planning initial sont responsable
 
 | Tâche                 | Responsable | Détails                                           | Date (prévu)   | Date (réalisé)      |
 | ---------             | ---------   | ---------                                         | --------       | --------  |
-| Contrôle déplacements | Foo Bar     | Corriger dérive droite du robot                   | À Remplir      | À Remplir |
-| Contrôle déplacements | Foo Bar     | Mise en place **tests de déplacement**            | À Remplir      | À Remplir |
+| Contrôle déplacements | Victor      | Corriger dérive droite du robot                   | avant Janvier  | Janvier   |
+| Contrôle déplacements | Victor      | Mise en place **tests de déplacement**            | Novembre       | Novembre  |
 | Serveur Web           | Foo Bar     | Corriger bug bascule mode autonome et mode manuel | À Remplir      | À Remplir |
 | Interface Web         | Foo Bar     | Améliorer réactivité pour pilotage manuel         | À Remplir      | À Remplir |
 | Interface Web         | Foo Bar     | Corriger bugs d'affichage des logs                | À Remplir      | À Remplir |
@@ -288,9 +288,12 @@ Le script retourne la valeur **0** si succès ou **1** si échec.
 
 ## Performances
 
-Vitesse max = 7.5 cm/s
+Vitesse max en ligne droite = 11.3 cm/s
 Temps envoi et reçu requête = 0.1 s
 Temps de latence communication serveur web/robot = 0.2 s
+Consommation estimée en pilotage automatique : 30 min
+Consommation estimée en pilotage manuel : 30 min
+Précision du déplacement en ligne droite : 97%
 
 **Par exemple:**
 
@@ -371,6 +374,10 @@ Schémas de découpe :
 ### Tâche: Contrôle des déplacements
 
 #### Expertises
+
+Modulation à largeur d'impulsion
+Codeur incrémental à effet hall
+Correcteur propotionnel intégral
 
 #### Bibliographie
 
@@ -604,5 +611,7 @@ Préparation d'une version V3 d'un diagramme d'architecture du groupe.
 #### Pendant la séance
 
 - Développement de tests pour les moteurs et recalibration des coefficients pour la version post-asservissement. 
+- Optimisation des fonctions de déplacements, et des angles (fonction de rotation), pour améliorer la précision angulaire et distancielle.
+- Première installation de la carte moteur et compréhension de son fonctionnement
 
 #### À prévoir pour la prochaine séance
