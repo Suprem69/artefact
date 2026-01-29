@@ -267,7 +267,7 @@ def execute_mission(dest):
         d_alpha = math.atan2(y, x) - alpha
     ctrl.tourner(d_alpha, DEFAULT_MOTOR_SPEED_TURN)
     alpha += d_alpha
-    dist, seen = cam.distance_and_id_balise()
+    dist, seen = cam.distance_to_flag()
     if dist >= 0 and seen == flag_id:
         Capture_drapeau(dist, seen, sector, inner)
         return True
