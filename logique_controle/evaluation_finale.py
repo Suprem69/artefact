@@ -18,6 +18,7 @@ from wattmetre.charge_repos import BatteryChargeEstimator
 
 SERVER_PORT = 8000
 API_URL = "http://proj103.r2.enst.fr/api/"
+URL_R = API_URL + "udta.idx=" + str(1) + "&all=false"
 
 SERVER_URL = "http://137.194.173.54:8000/status/robot"
 TIMEOUT = 3
@@ -52,7 +53,7 @@ Dico_com = {
     "coo": (x, y),
     "balises_reperees": {},
     "balise_validee": False,
-    "cycle_fini": True,
+    "cycle_fini": False,
     "Chef": False
 }
 
@@ -147,13 +148,7 @@ def envoyer_pos_serveur_web():
 def publish_state(current_target=(-1, 0), err=""):
     global x,y
     print(f"[PUBLISH STATE]")
-    payload = {
-        "coo": [x, y],
-        "cycle_fini": Dico_com["cycle_fini"],
-        "current_target": list(current_target),
-        "err": err
-    }
-    requests.post(API_URL, json=payload)
+    requests.post(URL_R, json=Dico_com)
 
 def read_chef_orders():
     dictionnaire_status = requests.get(f"{API_URL}udta?idx={2}&t={CHEF_ID}").json()
@@ -253,18 +248,30 @@ def reperage():
         return 
     dict_reperages = {}
 
+
     for i in range(24): # Max 50s de recherche
         mid, cx, cy, calpha, _, distance = cam.detect_position() # (id, x, y, alpha, zone)
         print(f"[REPERAGE] id detecte : {mid}") # id=-1 si aucune balise detectee
         if mid in [1,2,3,4]:
-            dict_reperages[i] = (cx,cy,calpha,distance)
+            dict_reperages[i] = (cx,cy,calpha,distance,mid)
         ctrl.tourner(15,30)
     
     
     ctrl.stop()
+    print(f"REPERAGE] dict = {dict_reperages}")
     position = min(dict_reperages.values(), key=lambda t: t[3])
-    x, y, alpha = position[0], position[1], position[2]
-    
+    best_id = position[4]
+    print(f"best id ={best_id}")
+    mid, cx1, cy1, calpha1, _, distance = cam.detect_position() # (id, x, y, alpha, zone)
+    while mid != best_id:
+        ctrl.tourner(15,30)
+        mid, cx1, cy1, calpha1, _, distance = cam.detect_position() # (id, x, y, alpha, zone)
+        print(f"[REPERAGE pour retourner vers best id] id detecte : {mid}") # id=-1 si aucune balise detectee
+
+    x = (position[0]+cx1)/2
+    y = (position[1]+cy1)/2
+    alpha = calpha1
+    ctrl.stop()
     #envoyer_requette(x, y)
     #envoyer_pos_serveur_web()
     print(f"[REPERAGE] x={x:.1f} y={y:.1f} alpha={math.degrees(calpha):.1f}")
@@ -317,23 +324,24 @@ def execute_mission(dest):
 
 def code_auto():
     global current_mode
+    Dico_com["cycle_fini"] = False
+    publish_state()
 
     ctrl.deplacer(0.75, DEFAULT_MOTOR_SPEED_MOVE)
     reperage()  # Il faudra aussi que l'on repère les balises à cette étapes pour les envoyers au robot maître
     cartographie()
+    Dico_com["cycle_fini"] = True
 
-    #while current_mode == "auto":
-    while True:
-        Dico_com["cycle_fini"] = True
+    while current_mode == "auto":
         publish_state()
         dest, reset = read_chef_orders()
-        '''
+        
         while not dest or dest[0] == -1:
             print("j'attends une destination")
             time.sleep(CHEF_POLL_S)
             dest, reset = read_chef_orders()
-        '''
-        dest = (7,10)
+        
+        #dest = (7,10)
         print(f"destination reçue : {dest}")
         ok = execute_mission(dest)
 

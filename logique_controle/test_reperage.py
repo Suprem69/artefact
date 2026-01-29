@@ -51,8 +51,9 @@ def reperage():
     x = (position[0]+cx1)/2
     y = (position[1]+cy1)/2
     alpha = calpha1
+    ctrl.stop()
     
-    print(f"[REPERAGE] x={x:.1f} y={y:.1f} alpha={math.degrees(calpha):.1f}")
+    print(f"[REPERAGE] x={x:.1f} y={y:.1f} alpha={math.degrees(alpha):.1f}")
     
     
 def cartographie():
