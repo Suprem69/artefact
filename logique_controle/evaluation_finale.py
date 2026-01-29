@@ -27,7 +27,7 @@ current_mode = "manuel" # 'manuel' ou 'auto'
 current_targets = []    # Liste des drapeaux à trouver
 
 ROBOT_ID = 4          # c'est nous 
-CHEF_ID = 1           # robot maître
+CHEF_ID = 2           # robot maître
 UDTA_PERIOD_S = 0.7
 CHEF_POLL_S = 0.5
 
