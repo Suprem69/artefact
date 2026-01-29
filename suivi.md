@@ -184,18 +184,20 @@ Chaque tâche identifiée dans le planning initial **doit avoir** des tests asso
 
 ### Tests déplacement
 
+Responsable: Victor
+
 On teste ici la capacité à avancer et reculer de `dist` m et à tourner de `ang` degrés dans les deux sens. On cherche à avooir une erreur sur la distance réel parcouru et l'angle réel de la rotation inférieur à 3%. Pour cela en faisant le test on ajuste les différents paramètre du code pour vérifier ces conditions.
 
 Lancement du test:
  
-
-
 
 ```bash
 python3 Fct_test_controle_deplacement.py
 ```
 
 ### Tests camera (exemple)
+
+Responsable: Thomas
 
 On teste ici la capacité à calculer la position du robot à partir de deux images `A` et `B`, pour un résultat attendu `X`, `Y` avec une précision de `N` cm.
 
@@ -207,9 +209,14 @@ python3 test_pos.py A B X Y N
 
 Le script retourne la valeur **0** si succès ou **1** si échec.
 
-### Tests serveur suivi
+### Tests serveur suivi 
 
-On teste ici la capacité à envoyer une requête de mise à jour de la position `X`, `Y` ainsi que de l'orientation `alpha` au serveur de suivi et à l'afficher dans l'interface web.
+
+Responsables : Moncef (Serveur) et Akram (Web)
+
+On teste ici la capacité à envoyer une requête de mise à jour de la position `X`, `Y` ainsi que de l'orientation `alpha` au serveur de suivi et à l'afficher dans l'interface web. 
+
+Ce test était 
 
 Lancement du test:
 -Lancer sur raspberry le serveur (fichier test_pos_serveur.py)
@@ -222,7 +229,9 @@ Le script affiche un status "ok" si la rasp récupère bien la position. Ce test
 
 
 
-### Tests client-serveur web (exemple)
+### Tests client-serveur web 
+
+Responsables: Cyprien (carte wattmètre) et Moncef (Serveur)
 
 ->On teste ici la capacité à envoyer une requête "avance" de 30cm et récupérer la consommation de la carte.
 
@@ -260,7 +269,7 @@ Le script retourne la valeur 0 si échec ou la consommation de la carte sinon.
 
 ### Bilan évaluation intermédiaire
 
-Lors de cette phase, nous n'avons pas réussi à détecter de façon précise la position  du robot à l'aide de la caméra, donc comme notre fonction pour avancer était assez précise, nous avons décidé de nous positionner en déduisant de notre position de départ et de la consigne que nous avons donné à notre robot. Le parcours réalisé par notre robot était donc décidé avant l'évaluation intermédiare. Cependant lors de l'évaluation intermédiaire, notre robot a détecté une balise qui n'était pas dans sa zone lors du première essaies, la première balise a été détecté par notre robot comme dans une mauvaise zone (en A au lieu de B). Ceci a été du au fait que la balise était pas parfaitement centré sur sa zone. Lors du deuxième essaie, la balise a été replacé et cette fois notre robot la bien détecté au bonne endroit. En revanche, la batterie de notre robot avait diminué ce qui a fait que notre robot a commencé à dévier de sa trajectoire. Ainsi à la fin du parcours le robot n'a pas réussi à détecter la dernière balise. Cela viens principalement du fait que l'on ait pas été capable de se positionner à l'aide de la caméra et que la vitesse des moteurs n'étaient pas asservie. Les erreurs d'avancement ont entrainé une déviation du robot de sa trajectoire.
+Lors de cette phase, nous n'avons pas réussi à détecter de façon précise la position  du robot à l'aide de la caméra, donc comme notre fonction pour avancer était assez précise, nous avons décidé de nous positionner en déduisant de notre position de départ et de la consigne que nous avons donné à notre robot. Le parcours réalisé par notre robot était donc décidé avant l'évaluation intermédiare. Cependant lors de l'évaluation intermédiaire, notre robot a détecté une balise qui n'était pas dans sa zone lors du premier essai, la première balise a été détectée par notre robot comme dans une mauvaise zone (en A au lieu de B). Ceci a été du au fait que la balise n'était pas parfaitement centrée sur sa zone. Lors du deuxième essai, la balise a été replacée et cette fois notre robot l'a bien détecté au bon endroit. En revanche, la batterie de notre robot avait diminué ce qui a fait que notre robot a commencé à dévier de sa trajectoire. Ainsi à la fin du parcours le robot n'a pas réussi à détecter la dernière balise. Cela viens principalement du fait que le robot n'était pas capable de se positionner à l'aide de la caméra et que les moteurs n'étaient pas asservie. Les erreurs d'avancement ont entrainé une déviation du robot de sa trajectoire.
 
 ### Bilan évaluation finale
 
@@ -292,13 +301,13 @@ Inspiration visuelle :
 
 - Photos et vidéos des robots des années antérieures.
 - Robots présents dans la salle d'artefact.
+- Youtube : C'est pas sorcier
 
 Schémas de découpe : 
 
 - http://foo.com: tuto sur l'utilisation de _Inkscape_
 - Tutos youtube sur l'utilisation de Inkscape
 
-- Youtube : C'est pas sorcier
 #### Remarques & Fonctionnement
 
 --------------------
