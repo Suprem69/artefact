@@ -118,6 +118,7 @@
                 <p id="posY">Y: __</p>
                 <p id="alpha">Angle: __</p>
                 <p id="secteur">Secteur: __</p>
+                <p id="batterie_estimation">Charge: __</p>
                 
             </div>
         </div>
@@ -333,6 +334,7 @@
                     document.getElementById('posY').innerText = "Y: " + data.pos.y;
                     document.getElementById('alpha').innerText = "Angle: " + data.pos.angle + "°";
                     //document.getElementById('secteur').innerText = "Secteur: " + data.secteur;
+                    document.getElementById('batterie_estimation').innerText = "Charge: " + data.batterie.batterie + "%";
 
                     // Mise à jour mode si changé par le serveur
                     if (data.mode !== currentMode) {

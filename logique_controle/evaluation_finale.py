@@ -41,6 +41,7 @@ cam = Caméra.position_class.get_camera()
 x=0
 y=0
 alpha=0
+batterie=100
 
 Dico_com = {"coo" : (x,y), "balises_reperees" : {}, "balise_valide" : False, "cycle_fini": False, "Chef" : False}
 
@@ -175,6 +176,8 @@ def reperage():
 def code_auto():
     global x, y, alpha, current_mode
 
+    x, y, alpha = 0,0,0
+
     ctrl.deplacer(0.75, DEFAULT_MOTOR_SPEED_MOVE)
     reperage()  # Il faudra aussi que l'on repère les balises à cette étapes pour les envoyers au robot maître
     Dico_com["coo"] = (x, y)
@@ -189,28 +192,20 @@ def code_auto():
 
         if zone == 0:
             goto(Points["A"])
-            zone = "A"
         elif zone == 1:
             goto(Points["B"])
-            zone = "B"
         elif zone == 2:
             goto(Points["C"])
-            zone = "C"
         elif zone == 3:
             goto(Points["D"])
-            zone = "D"
         elif zone == 4:
             goto(Points["E"])
-            zone = "E"
         elif zone == 5:
-            goto(Points["F"]) 
-            zone = "F" 
+            goto(Points["F"])  
         elif zone == 6:
             goto(Points["G"])  
-            zone = "G"
         elif zone == 7:
             goto(Points["H"])
-            zone = "H"
 
         if i_o == 0:
             if y*x > 0:
@@ -222,19 +217,11 @@ def code_auto():
         ctrl.tourner(d_alpha, DEFAULT_MOTOR_SPEED_TURN)
         alpha = math.atan2(y, x)
 
-        distance, seen_id = cam.distance_and_id_balise()
-        if distance >= 0 and seen_id == dest[0]:
-            Capture_drapeau(distance, seen_id, zone, i_o)
+        if Chercher_drapeau(dest[0]):
+            Capture_drapeau()
             Dico_com["balise_valide"] = True
         Dico_com["cycle_fini"] = True
 
-
-def Capture_drapeau(dist, id, zone, i_o):
-    ctrl.deplacer(dist - 25, DEFAULT_MOTOR_SPEED_MOVE)
-    ctrl.danser(DEFAULT_MOTOR_SPEED_TURN)
-    print(f"[Auto] Capture drapeau {id}")
-    send_post(f"{API_URL}/marker?id={id}&sector={zone}&inner={i_o}")
-    ctrl.deplacer(25 - dist, DEFAULT_MOTOR_SPEED_MOVE)
 
 def race_mode():
     r = threading.Thread(target = ctrl.avancer, args = (100))  # avancer a vitesse 100
@@ -271,7 +258,7 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
         self.end_headers()
 
     def do_GET(self):
-        global x,y,alpha, soc_pourcent
+        global x,y,alpha, batterie
         if self.path == '/' or self.path.startswith('/index'):
             try:
                 fname = 'logique_controle/index.html' if os.path.exists('logique_controle/index.html') else 'html_manuel_seul.html'
@@ -282,12 +269,16 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
 
         # API STATUS (C'est ici que l'interface récupère X et Y)
         elif self.path.startswith('/status/robot'):
+            status_moteur = c.get_status()
+            if not status_moteur["moving"]:
+                batterie=BatteryChargeEstimator.estimation_charge()
             status = {
                 "mode": current_mode,
                 # On envoie la position actuelle (mise à jour par le thread odométrie)
                 "pos": {"x": int(x), "y": int(y), "angle": int(math.degrees(alpha))%360},
-                "soc_pourcent": soc_pourcent,
+                "batterie": batterie,
             }
+            
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.end_headers()
@@ -297,7 +288,7 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
 
     def do_POST(self):
         global current_mode
-        global x,y,alpha
+        global x,y,alpha,batterie
 
         if self.path.startswith('/status/robot'):
 
@@ -309,6 +300,7 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
                 x = data.get("x")
                 y = data.get("y")
                 alpha = data.get("alpha")
+                batterie = data.get("batterie")
                 
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json")
@@ -350,7 +342,7 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
                     self._set_headers(200); return
 
                 # Lecture vitesse
-                try: speed = 50
+                try: speed = 100
                 except: speed = DEFAULT_MOTOR_SPEED_MOVE
 
                 if cmd_type == "avancer": ctrl.avancer(speed)
