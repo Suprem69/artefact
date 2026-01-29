@@ -43,6 +43,7 @@ c = control_deplacement.controller.Controller(i2c_bus)
 ctrl = control_deplacement.controle_deplacement.Controle_deplacement(c)
 cam = Caméra.position_class.get_camera()
 
+
 ################################INITIALISATION POSITION DEPART
 x=0
 y=0
@@ -164,6 +165,7 @@ def update_targets():
         print(f"Erreur API List: {e}")
     return False
 
+
 def site_to_sector_inner(site):
     inner = 1 if site % 2 == 0 else 0
     base = site - (site % 2)
@@ -191,32 +193,31 @@ def goto(a,b):
         while t.is_alive():
             x += dx
             y += dy
-            envoyer_requette(x, y)
+            #envoyer_requette(x, y)
             time.sleep(0.5)
 
         
     
 def reperage():
     global x,y,alpha
-    """ Tourne sur soi-même pour se recaler sur une balise connue """
+    """ Tourne sur soi-même pour se recaler sur une balise connue """ 
     
     start = time.time()
-
+        
     while time.time() - start < 50: # Max 50s de recherche
-        ctrl.tourner(15,30)
         
         mid, cx, cy, calpha, _ = cam.detect_position() # (id, x, y, alpha, zone)
-        print(f"[REPERAGE] id detecte : {mid}") # id=-1 si aucune balise detectee
         if mid in [1,2,3,4]:
             print(f"[REPERAGE] Recalé sur balise {mid}")
             print(f"[REPERAGE] x={cx:.1f} y={cy:.1f} alpha={math.degrees(calpha):.1f}")
             break
+        ctrl.tourner(15,30)
 
     ctrl.stop()
     x = cx
     y = cy
     alpha = calpha
-
+    '''
     #envoi de la position au serveur
     payload = {
         "x": x,
@@ -243,7 +244,7 @@ def reperage():
         pass
     except error.URLError as e:
         pass
-
+        '''
     return None
 
 
@@ -267,7 +268,7 @@ def execute_mission(dest):
         d_alpha = math.atan2(y, x) - alpha
     ctrl.tourner(d_alpha, DEFAULT_MOTOR_SPEED_TURN)
     alpha += d_alpha
-    dist, seen = cam.distance_to_flag()
+    seen, dist = cam.distance_to_flag()
     if dist >= 0 and seen == flag_id:
         Capture_drapeau(dist, seen, sector, inner)
         return True
@@ -279,7 +280,7 @@ def code_auto():
     ctrl.deplacer(0.75, DEFAULT_MOTOR_SPEED_MOVE)
     reperage()  # Il faudra aussi que l'on repère les balises à cette étapes pour les envoyers au robot maître
     
-
+    '''
     while current_mode == "auto":
         Dico_com["cycle_fini"] = False
         publish_state()
@@ -293,159 +294,11 @@ def code_auto():
         publish_state(current_target=dest, err="" if ok else "mission failed")
 
         reperage()
+    '''
+    execute_mission((10,7))
+    
 
 
-
-
-
-
-def thread_auto_loop():
-    """ Thread qui lance le code auto QUAND on passe en mode 'auto' """
-    global current_mode
-    last= "manuel"
-
-    while True:
-        time.sleep(0.5)
-        # On lance le code auto SEULEMENT si on passe en mode 'auto'
-        if current_mode == "auto" and last== "manuel":
-            try:
-                code_auto()
-            except Exception as e:
-                print(f"[Auto] Erreur : {e}")
-                current_mode = "manuel" # Retour sécurité
-
-        last= current_mode
-
-
-
-# ==============================================================================
-# 5. SERVEUR HTTP (Sécurisé)
-# ==============================================================================
-
-class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
-    def _set_headers(self, code):
-        self.send_response(code)
-        self.end_headers()
-
-    def do_GET(self):
-        global x,y,alpha, soc_pourcent
-        if self.path == '/' or self.path.startswith('/index'):
-            try:
-                fname = 'logique_controle/index.html' if os.path.exists('logique_controle/index.html') else 'html_manuel_seul.html'
-                with open(fname, 'rb') as file:
-                    self._set_headers(200)
-                    self.wfile.write(file.read())
-            except: self.send_error(404)
-
-        # API STATUS (C'est ici que l'interface récupère X et Y)
-        elif self.path.startswith('/status/robot'):
-            status_moteur = c.get_status()
-            if not status_moteur["moving"]:
-                soc_pourcent=battery_estimator.estimation_charge()
-            status = {
-                "mode": current_mode,
-                # On envoie la position actuelle (mise à jour par le thread odométrie)
-                "pos": {"x": int(x), "y": int(y), "angle": int(math.degrees(alpha))%360},
-                "batterie": soc_pourcent,
-            }
-            
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json")
-            self.end_headers()
-            self.wfile.write(json.dumps(status).encode('utf-8'))
-        else:
-            self.send_error(404)
-
-    def do_POST(self):
-        global current_mode
-        global x,y,alpha,soc_pourcent
-
-        if self.path.startswith('/status/robot'):
-
-            try:
-                content_length = int(self.headers.get('Content-Length', 0))
-                body = self.rfile.read(content_length)
-                data = json.loads(body.decode('utf-8'))
-
-                x = data.get("x")
-                y = data.get("y")
-                alpha = data.get("alpha")
-                
-                self.send_response(200)
-                self.send_header("Content-Type", "application/json")
-                self.end_headers()
-                self.wfile.write(b'{"status":"ok"}')
-
-            except Exception as e:
-                print(f"Erreur POST: {e}")
-                self.send_error(500)
-        else:
-            self.send_error(404)
-
-        if self.path.startswith('/commandes'):
-            try:
-                query = parse_qs(urlparse(self.path).query)
-                cmd_type = query.get('type', [''])[0]
-
-                # --- CHANGEMENT DE MODE ---
-                if cmd_type == "auto":
-                    current_mode = "auto"
-                    print(">>> PASSAGE AUTO <<<")
-                    self._set_headers(200)
-                    return
-
-                if cmd_type == "manuel":
-                    current_mode = "manuel"
-                    print(">>> PASSAGE MANUEL <<<")
-                    if ctrl: ctrl.stop()
-                    self._set_headers(200)
-                    return
-
-                # --- SECURITE : Si Auto actif, on ignore les commandes manuelles ---
-                if current_mode == "auto":
-                    self._set_headers(200)
-                    return
-
-                # --- EXECUTION MOTEUR (Seulement en Manuel) ---
-                if not ctrl:
-                    self._set_headers(200); return
-
-                # Lecture vitesse
-                try: speed = 100
-                except: speed = DEFAULT_MOTOR_SPEED_MOVE
-
-                if cmd_type == "avancer": ctrl.avancer(speed)
-                elif cmd_type == "reculer": ctrl.reculer(speed)
-                elif cmd_type == "gauche": ctrl.tourner_gauche(DEFAULT_MOTOR_SPEED_TURN)
-                elif cmd_type == "droite": ctrl.tourner_droite(DEFAULT_MOTOR_SPEED_TURN)
-                elif cmd_type == "stop": ctrl.stop()
-
-                self._set_headers(200)
-
-            except Exception as e:
-                print(f"Erreur POST: {e}")
-                self.send_error(500)
-        else:
-            self.send_error(404)
 
 if __name__ == "__main__":
-    # 0. Initialisation SoC batterie
-    battery_estimator = BatteryChargeEstimator()
-    soc_pourcent = battery_estimator.estimation_charge()
-
-    # 1. Lancer le thread Auto
-    t = threading.Thread(target=thread_auto_loop, daemon=True)
-    t.start()
-
-    # 2. Lancer le serveur
-    mon_gestionnaire = GestionnaireRequetes
-    server = http.server.HTTPServer(("", SERVER_PORT), GestionnaireRequetes)
-    print(f"Serveur prêt sur port {SERVER_PORT}")
-
-    try:
-        server.serve_forever()
-    except KeyboardInterrupt:
-        print("Arrêt.")
-        ctrl.stop()
-        cam.camera_close()
-        server.server_close()
+    code_auto()
