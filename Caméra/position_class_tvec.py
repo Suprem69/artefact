@@ -2,6 +2,7 @@ import cv2
 import numpy as np
 import math
 import time
+from collections import deque
 
 # test branch main 5
 
@@ -20,12 +21,12 @@ class get_camera:
         self.last_frame = []
 
         # buffers for sliding average (will keep up to SLIDING_WINDOW most recent values)
-        self.x_buffer = deque(maxlen=SLIDING_WINDOW)
-        self.y_buffer = deque(maxlen=SLIDING_WINDOW)
+        self.x_buffer = deque(maxlen=self.SLIDING_WINDOW)
+        self.y_buffer = deque(maxlen=self.SLIDING_WINDOW)
         # buffer for horizontal angle (degrees) sliding average
-        self.horiz_buffer = deque(maxlen=SLIDING_WINDOW)
-        self.angle_deg_buffer = deque(maxlen=SLIDING_WINDOW)
-        self.dist_buffer = deque(maxlen=SLIDING_WINDOW)
+        self.horiz_buffer = deque(maxlen=self.SLIDING_WINDOW)
+        self.angle_deg_buffer = deque(maxlen=self.SLIDING_WINDOW)
+        self.dist_buffer = deque(maxlen=self.SLIDING_WINDOW)
         self.arucoDict = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_6X6_50)
         self.arucoParams = cv2.aruco.DetectorParameters_create()
 
@@ -42,29 +43,31 @@ class get_camera:
 
 #testeezfze
 
-    def camera_open(self,name=0):
-            #camera = cv2.VideoCapture(name)
-        camera = cv2.VideoCapture("/dev/video0", cv2.CAP_V4L2)
-        print("isOpened:", camera.isOpened())
-        if not camera.isOpened():
+    def camera_open(self, name=0):
+        capture = cv2.VideoCapture("/dev/video0", cv2.CAP_V4L2)
+        print("isOpened:", capture.isOpened())
+        if not capture.isOpened():
             raise RuntimeError("Cannot open /dev/video0")
-        camera.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*"MJPG"))
-        camera.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
-        camera.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
-        camera.set(cv2.CAP_PROP_FPS, 30)
-        width = camera.get(cv2.CAP_PROP_FRAME_WIDTH)
-        height = camera.get(cv2.CAP_PROP_FRAME_HEIGHT)
-        fps = camera.get(cv2.CAP_PROP_FPS)
+        capture.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*"MJPG"))
+        capture.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
+        capture.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
+        capture.set(cv2.CAP_PROP_FPS, 30)
+        width = capture.get(cv2.CAP_PROP_FRAME_WIDTH)
+        height = capture.get(cv2.CAP_PROP_FRAME_HEIGHT)
+        fps = capture.get(cv2.CAP_PROP_FPS)
         print(f"Camera {name} opened {width}x{height}@{fps}")
+        self.camera = capture
 
 
     def camera_close(self):
         if self.camera is not None:
             self.camera.release()
+            self.camera = None
 
 
 
     def camera_show_frame(self):
+        global last_frame
         if len(self.last_frame) > 0:
             cv2.imshow("Live", self.last_frame)
             self.last_frame = []
@@ -89,6 +92,8 @@ class get_camera:
 
 
     def grab(self):
+        if self.camera is None:
+            return False
         ret, frame = self.camera.read()
         if not ret:
             self.last_frame = []
@@ -188,6 +193,8 @@ class get_camera:
         marker_id = -1
         # Quick flush using helper to ensure fresh frames
         self.nettoyer_flush()
+        
+        d=0
 
         for _ in range(self.SLIDING_WINDOW):
             # grab a new frame for this iteration (use latest image)
@@ -198,10 +205,13 @@ class get_camera:
             h, w = self.last_frame.shape[:2]
             corners_list, ids, _ = cv2.aruco.detectMarkers(self.last_frame, self.arucoDict, parameters=self.arucoParams)
 
+<<<<<<< HEAD
             if ids <= 4:
                 print("detectee")
+=======
+            if ids is not None:
+>>>>>>> 0a01a2e949a01f0cace50977963d5d054800f7fe
                 for corners, marker_id in zip(corners_list, ids.flatten()):
-                    print("marker_id =",marker_id)
                     corners = corners.reshape((4, 2)).astype(np.float32)
 
                     W_cm = self.get_marker_size(marker_id)
@@ -215,7 +225,6 @@ class get_camera:
                         angle_deg_avg = sum(self.angle_deg_buffer) / len(self.angle_deg_buffer)
                     else:
                         angle_deg_avg = 0.0
-                    print("angle_deg_avg =", angle_deg_avg)
 
                     if abs(angle_deg_avg) <= 1 and marker_id in (1,2,3):
                         print("angle de vue supérieur à 1 en valeur abs")
@@ -235,7 +244,6 @@ class get_camera:
                         # rotation matrix from Rodrigues
                         R_mat, _ = cv2.Rodrigues(rvec)
                         horiz_deg = self.horizontal_inclination_from_rvec(rvec)
-                        print("horiz_deg =",horiz_deg)
                         # append to sliding buffer and compute average for horiz_deg
                         self.horiz_buffer.append(horiz_deg)
                         if len(self.horiz_buffer) > 0:
@@ -308,9 +316,81 @@ class get_camera:
                             current_sector = "H"    
                         self.current_sector = current_sector
 
+                d = math.sqrt(self.x*self.x+self.y*self.y)
 
-        return(marker_id,self.x,self.y,self.alpha,self.current_sector) # id=-1 si aucune balise détectée
+        return(marker_id, self.x, self.y, self.alpha, self.current_sector, d) # id=-1 si aucune balise détectée
 
 
 
+    def position_flag(self):
 
+        marker_id = -1
+        mesurex=[]
+        mesurey=[]
+        # Quick flush using helper to ensure fresh frames
+        self.nettoyer_flush()
+
+        for _ in range(self.SLIDING_WINDOW):
+            # grab a new frame for this iteration (use latest image)
+            if not self.grab():
+                # no new frame available, skip this iteration
+                continue
+            # get frame dimensions from the newly grabbed frame
+            h, w = self.last_frame.shape[:2]
+            corners_list, ids, _ = cv2.aruco.detectMarkers(self.last_frame, self.arucoDict, parameters=self.arucoParams)
+
+            if ids is not None:
+                print("detectee")
+                for corners, marker_id in zip(corners_list, ids.flatten()):
+                    print("marker_id =",marker_id)
+                    marker_id = int(marker_id)
+                    if marker_id > 4:
+                        corners = corners.reshape((4, 2)).astype(np.float32)
+                        W_cm = self.get_marker_size(marker_id)
+
+                    # Calcul de la matrice
+                    
+                        camera_matrix = np.array([[self.FOCAL_PX, 0.0, w / 2.0],
+                                                [0.0, self.FOCAL_PX, h / 2.0],
+                                                [0.0, 0.0, 1.0]], dtype=np.float64)
+                        dist_coeffs = np.zeros((5, 1))
+                        x_r = float(self.x)
+                        y_r = float(self.y)
+                        alpha = float(self.alpha)
+                        ca = math.cos(alpha)
+                        sa = math.sin(alpha)
+                    #Calcul de tvec pour les coordonnées puis la distance
+                    
+                        rvecs, tvecs, _ = cv2.aruco.estimatePoseSingleMarkers(np.array([corners]), W_cm, camera_matrix, dist_coeffs)
+                        if rvecs is not None and len(rvecs) > 0:
+                            rvec = rvecs[0][0]
+                            # rotation matrix from Rodrigues
+                            R_mat, _ = cv2.Rodrigues(rvec)
+                                        # tvec dans repère caméra
+                            tx, ty, tz = map(float, tvecs[0][0])
+
+            # Repère robot (approx au sol)
+
+                            forward = tz
+                            left = -tx
+
+            # Robot -> Monde (rotation + translation)
+
+                            dx = ca * forward - sa * left
+                            dy = sa * forward + ca * left
+                            xw = x_r + dx
+                            yw = y_r + dy
+
+                            mesurex.append(xw)
+                            mesurey.append(yw)
+                            if len(mesurex) > 0:
+                                xw = sum(mesurex) / len(mesurex)
+                            else:
+                                xw = 0.0
+                            if len(mesurey) > 0:
+                                yw = sum(mesurey) / len(mesurey)
+                            else:
+                                yw = 0.0
+
+
+        return(marker_id, xw, yw) # id=-1 si aucune balise détectée
