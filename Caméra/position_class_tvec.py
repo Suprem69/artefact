@@ -193,6 +193,8 @@ class get_camera:
         marker_id = -1
         # Quick flush using helper to ensure fresh frames
         self.nettoyer_flush()
+        
+        d=0
 
         for _ in range(self.SLIDING_WINDOW):
             # grab a new frame for this iteration (use latest image)
@@ -309,8 +311,9 @@ class get_camera:
                             current_sector = "H"    
                         self.current_sector = current_sector
 
+                d = math.sqrt(self.x*self.x+self.y*self.y)
 
-        return(marker_id,self.x,self.y,self.alpha,self.current_sector) # id=-1 si aucune balise détectée
+        return(marker_id, self.x, self.y, self.alpha, self.current_sector, d) # id=-1 si aucune balise détectée
 
 
 
@@ -386,4 +389,3 @@ class get_camera:
 
 
         return(marker_id, xw, yw) # id=-1 si aucune balise détectée
-
