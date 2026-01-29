@@ -187,7 +187,12 @@ def goto(a,b):
         d = math.sqrt((a-x)**2 + (b-y)**2)
         if d < 5:
             return
-        target_angle = math.degrees(math.atan2(b - y, a - x))
+
+        if b - y < 0 :
+            target_angle = math.degrees(-(math.acos((a-x)/d)))
+        else :  
+            target_angle = math.degrees(math.acos((a-x)/d))
+
         if target_angle - alpha < -180:
             target_angle += 360
         elif target_angle - alpha > 180:
