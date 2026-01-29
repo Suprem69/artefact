@@ -375,6 +375,10 @@ Schémas de découpe :
 
 #### Expertises
 
+Modulation à largeur d'impulsion
+Codeur incrémental à effet hall
+Correcteur propotionnel intégral
+
 #### Bibliographie
 
 -Fiches moteurs, informations sur Discourse
