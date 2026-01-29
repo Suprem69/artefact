@@ -30,7 +30,7 @@ def reperage():
     start = time.time()
 
     #mid, cx, cy, calpha, _ = cam.detect_position() # (id, x, y, alpha, zone)
-    ctrl.tourner(360,30)
+    ctrl.tourner(360,10)
     while time.time() - start < 50: # Max 50s de recherche
         print(time.time() - start)
         '''
