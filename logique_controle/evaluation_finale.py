@@ -49,7 +49,7 @@ DEFAULT_MOTOR_SPEED_MOVE = 30
 DEFAULT_MOTOR_SPEED_TURN = 30
 
 # Tes points de passage
-Points = { "A": (40, 90), "B": (90, 40), "C": (90, -40), "D": (40, -90), "D": (-40, -90), "E": (-90, -40), "F": (-90, 40), "G": (-40, 90)}
+Points = { "A": (40, 90), "B": (90, 40), "C": (90, -40), "D": (40, -90), "E": (-40, -90), "F": (-90, -40), "G": (-90, 40), "H": (-40, 90)}
 
 # Balises (pour recalage éventuel)
 LANDMARKS = { 2: (150, 0), 1: (0, 150), 3: (0, -150), 4: (-150, 0) }
@@ -173,16 +173,49 @@ def reperage():
 
 
 def code_auto():
-    global x, y, alpha, cam_on
-    cam_on = False
-    t_cam = threading.Thread(target = reperage, args = ())
-    t_cam.start()
+    global x, y, alpha
 
-    while len(current_targets) == 0:
-        update_targets()
-        time.sleep(0.5)
-    
-    goto(Points[current_targets[0]])
+    x, y, alpha = 
+
+    ctrl.deplacer(0.75, DEFAULT_MOTOR_SPEED_MOVE)
+    reperage()  # Il faudra aussi que l'on repère les balises à cette étapes pour les envoyers au robot maître
+    Dico_com["coo"] = (x, y)
+    Dico_com["cycle_fini"] = True
+
+    dest = # Une valeur entre 0 et 15 donnant la zone où se trouve la balise à capturer
+    Dico_com["cycle_fini"] = False
+
+    zone = dest[1] // 2
+    i_o = dest[1] % 2
+
+    if zone == 0:
+        goto(Points["A"])
+    elif zone == 1:
+        goto(Points["B"])
+    elif zone == 2:
+        goto(Points["C"])
+    elif zone == 3:
+        goto(Points["D"])
+    elif zone == 4:
+        goto(Points["E"])
+    elif zone == 5:
+        goto(Points["F"])  
+    elif zone == 6:
+        goto(Points["G"])  
+    elif zone == 7:
+        goto(Points["H"])
+
+    if i_o == 0:
+        d_alpha = math.atan2(y, x) - math.pi - alpha
+    else : 
+        d_alpha = math.atan2(y, x) - alpha
+    ctrl.tourner(d_alpha, DEFAULT_MOTOR_SPEED_TURN)
+    alpha = math.atan2(y, x)
+
+    if Chercher_drapeau(dest[0]):
+        Capture_drapeau()
+        Dico_com["balise_valide"] = True
+    Dico_com["cycle_fini"] = True
 
 
 def race_mode():
@@ -208,7 +241,7 @@ def thread_auto_loop():
 
         last_run_mode = current_mode
 
-    
+
 
 # ==============================================================================
 # 5. SERVEUR HTTP (Sécurisé)
