@@ -36,7 +36,7 @@ Le responsable de tâche doit s'assurer que les dates sont respectées. Il n'est
 | -------               | ------------- | ----       | ----         | ----       | ----         | ---        | ---          |
 | Conception robot      | Groupe        | 30/09      | 26/09        | 24/10      | 24/10        | 07/01      | 28/01          |
 | Config. Rasberry      | Mas           | 30/09      | 30/09        | 24/10      | 14/10        | 24/10      | 14/10        |
-| Contrôle déplacements | Coulet        | 14/10      | 14/10        | 12/11      | 12/11        | 19/12      | Date         |
+| Contrôle déplacements | Coulet        | 14/10      | 14/10        | 12/11      | 12/11        | 19/12      | 07/01         |
 | Logique ctrl et suivi | Chmarkh       | 14/10      | 14/10        | 12/11      | 12/11        | 07/01      | Date         |
 | Interface. Web ctrl   | Al Moubarik   | 14/10      | 14/10        | 12/11      | 12/11        | 19/12      | 15/01         |
 | Détection balises     | Cornière      | 14/10      | 14/10        | 24/10      | 24/10        | 19/12      | Date         |
