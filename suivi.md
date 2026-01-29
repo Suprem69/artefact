@@ -318,6 +318,7 @@ Schémas de découpe :
 -Autres élèves responsables de la mission RaspberryPi dans le groupe.
 
 #### Bibliographie
+
 -Discourse (description détaillée de la configuration)
 
 
@@ -331,7 +332,11 @@ Schémas de découpe :
 
 #### Bibliographie
 
+-Fiches moteurs, informations sur Discourse
+
 #### Remarques & Fonctionnement
+
+L'asserviseement des moteurs a été réalisé après l'évaluation intermédiaire, et a grandement résolu les problèmes de déviation naturelle du robot lié à une différence de ticks entre les deux moteurs.
 
 --------------------
 
