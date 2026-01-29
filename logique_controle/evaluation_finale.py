@@ -129,8 +129,12 @@ def read_chef_orders():
     dictionnaire_status = requests.get(f"{API_URL}udta?idx={2}&t={CHEF_ID}").json()
     attrib = dictionnaire_status.get("attribution", {})
     # Si la clé 4 n'existe pas, on attribue -1
-    balise_attrib = attrib.get(4, -1)
+    balise_attrib = attrib.get(4, (-1,0))
     reset = dictionnaire_status.get("reinitialisez_vous", False)
+    if reset=="false" or reset=="False":
+        reset = False
+    if reset=="true" or reset=="True":
+        reset = True
     print(f"[READ CHEF ORDERS] dictio_status={dictionnaire_status}")
     print(f"[READ CHEF ORDERS] id attrib={balise_attrib}, reset={reset}")
     return balise_attrib, reset
