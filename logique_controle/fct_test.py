@@ -193,8 +193,8 @@ def goto(a,b):
         elif target_angle > 180:
             target_angle -= 360
 
-        print(f"[GOTO] tourner de {math.degrees(target_angle - alpha)} deg")
-        ctrl.tourner(math.degrees(target_angle - alpha), DEFAULT_MOTOR_SPEED_TURN)
+        print(f"[GOTO] tourner de {target_angle - alpha} deg")
+        ctrl.tourner(target_angle - alpha, DEFAULT_MOTOR_SPEED_TURN)
         alpha = target_angle
 
         dx = 7.5 * math.cos(alpha)
