@@ -276,9 +276,9 @@ def execute_mission(dest):
     reperage()
 
     if inner == 1:
-        d_alpha = math.atan2(-y, -x) - alpha
+        d_alpha = math.degrees(math.atan2(y, x)) - alpha  
     else:
-        d_alpha = math.atan2(y, x) - alpha
+        d_alpha = math.degrees(math.atan2(y, x)) - alpha
     ctrl.tourner(d_alpha, DEFAULT_MOTOR_SPEED_TURN)
     alpha += d_alpha
     seen, dist = cam.distance_to_flag()
