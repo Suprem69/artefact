@@ -310,8 +310,8 @@ def execute_mission(dest):
 def code_auto():
     global current_mode
 
-    #ctrl.deplacer(0.75, DEFAULT_MOTOR_SPEED_MOVE)
-    #reperage()  # Il faudra aussi que l'on repère les balises à cette étapes pour les envoyers au robot maître
+    ctrl.deplacer(0.75, DEFAULT_MOTOR_SPEED_MOVE)
+    reperage()  # Il faudra aussi que l'on repère les balises à cette étapes pour les envoyers au robot maître
     
 
     #while current_mode == "auto":
