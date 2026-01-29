@@ -21,12 +21,12 @@ class get_camera:
         self.last_frame = []
 
         # buffers for sliding average (will keep up to SLIDING_WINDOW most recent values)
-        self.x_buffer = deque(maxlen=SLIDING_WINDOW)
-        self.y_buffer = deque(maxlen=SLIDING_WINDOW)
+        self.x_buffer = deque(maxlen=self.SLIDING_WINDOW)
+        self.y_buffer = deque(maxlen=self.SLIDING_WINDOW)
         # buffer for horizontal angle (degrees) sliding average
-        self.horiz_buffer = deque(maxlen=SLIDING_WINDOW)
-        self.angle_deg_buffer = deque(maxlen=SLIDING_WINDOW)
-        self.dist_buffer = deque(maxlen=SLIDING_WINDOW)
+        self.horiz_buffer = deque(maxlen=self.SLIDING_WINDOW)
+        self.angle_deg_buffer = deque(maxlen=self.SLIDING_WINDOW)
+        self.dist_buffer = deque(maxlen=self.SLIDING_WINDOW)
         self.arucoDict = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_6X6_50)
         self.arucoParams = cv2.aruco.DetectorParameters_create()
 
