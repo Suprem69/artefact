@@ -114,6 +114,36 @@ class APIClient:
 
 api = APIClient()
 
+def envoyer_pos_serveur_web():
+    global x, y, alpha
+    #envoi de la position au serveur
+    payload = {
+        "x": x,
+        "y": y,
+        "alpha": alpha
+    }
+    
+    data = json.dumps(payload).encode("utf-8")
+    
+    req = request.Request(
+        SERVER_URL,
+        data=data,
+        headers={
+            "Content-Type": "application/json",
+            "Content-Length": str(len(data))
+        },
+        method="POST"
+    )
+
+    try:
+        with request.urlopen(req, timeout=TIMEOUT) as response:
+            pass
+    except error.HTTPError as e:
+        pass
+    except error.URLError as e:
+        pass
+    
+
 def publish_state(current_target=(-1, 0), err=""):
     global x,y
     print(f"[PUBLISH STATE]")
@@ -126,15 +156,9 @@ def publish_state(current_target=(-1, 0), err=""):
     requests.post(API_URL, json=payload)
 
 def read_chef_orders():
-    dictionnaire_status = requests.get(f"{API_URL}udta?idx={2}&t={CHEF_ID}").json()
-    attrib = dictionnaire_status.get("attribution", {})
-    # Si la clé 4 n'existe pas, on attribue -1
-    balise_attrib = attrib.get(4, (-1,0))
-    reset = dictionnaire_status.get("reinitialisez_vous", False)
-    if reset=="false" or reset=="False":
-        reset = False
-    if reset=="true" or reset=="True":
-        reset = True
+    dictionnaire_status =  requests.get(f"{API_URL}udta?idx={2}&t={CHEF_ID}").json()
+    balise_attrib = dictionnaire_status["attribution"][4]
+    reset = dictionnaire_status["reinitialisez_vous"]
     print(f"[READ CHEF ORDERS] dictio_status={dictionnaire_status}")
     print(f"[READ CHEF ORDERS] id attrib={balise_attrib}, reset={reset}")
     return balise_attrib, reset
@@ -234,35 +258,8 @@ def reperage():
     
     #envoyer_requette(x, y)
     print(f"[REPERAGE] x={x:.1f} y={y:.1f} alpha={math.degrees(calpha):.1f}")
+    envoyer_pos_serveur_web()
     
-    
-    #envoi de la position au serveur
-    payload = {
-        "x": x,
-        "y": y,
-        "alpha": alpha
-    }
-    '''
-    data = json.dumps(payload).encode("utf-8")
-    
-    req = request.Request(
-        SERVER_URL,
-        data=data,
-        headers={
-            "Content-Type": "application/json",
-            "Content-Length": str(len(data))
-        },
-        method="POST"
-    )
-
-    try:
-        with request.urlopen(req, timeout=TIMEOUT) as response:
-            pass
-    except error.HTTPError as e:
-        pass
-    except error.URLError as e:
-        pass
-    '''
     return x,y,alpha
 
 
