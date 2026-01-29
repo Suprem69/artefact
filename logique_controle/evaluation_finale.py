@@ -105,8 +105,8 @@ def goto(a,b):
                 time.sleep(1)
             alpha = target_angle
 
-        dx = 5.2 * math.cos(alpha)
-        dy = 5.2 * math.sin(alpha)
+        dx = 7.5 * math.cos(alpha)
+        dy = 7.5 * math.sin(alpha)
 
         t = threading.Thread(target = ctrl.deplacer, args = (d, 100))
         t.start()
