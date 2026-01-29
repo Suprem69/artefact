@@ -27,16 +27,13 @@ def reperage():
     """ Tourne sur soi-même pour se recaler sur une balise connue """
     if not ctrl: 
         return 
-    start = time.time()
     dict_reperages = {}
 
     for i in range(24): # Max 50s de recherche
         mid, cx, cy, calpha, _, distance = cam.detect_position() # (id, x, y, alpha, zone)
         print(f"[REPERAGE] id detecte : {mid}") # id=-1 si aucune balise detectee
         if mid in [1,2,3,4]:
-            print(f"[REPERAGE] Balise {mid} detectee")
-            print(f"[REPERAGE] x={cx:.1f} y={cy:.1f} alpha={math.degrees(calpha):.1f}")
-            dict[i] = (cx,cy,calpha,distance)
+            dict_reperages[i] = (cx,cy,calpha,distance)
         ctrl.tourner(15,30)
     
     
@@ -44,7 +41,8 @@ def reperage():
     position = min(dict_reperages.values(), key=lambda t: t[3])
     x, y, alpha = position[0], position[1], position[2]
     
-    return x,y,alpha
+    print(f"[REPERAGE] x={x:.1f} y={y:.1f} alpha={math.degrees(calpha):.1f}")
+    
     
 
 
