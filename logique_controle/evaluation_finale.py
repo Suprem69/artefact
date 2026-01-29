@@ -189,20 +189,28 @@ def code_auto():
 
         if zone == 0:
             goto(Points["A"])
+            zone = "A"
         elif zone == 1:
             goto(Points["B"])
+            zone = "B"
         elif zone == 2:
             goto(Points["C"])
+            zone = "C"
         elif zone == 3:
             goto(Points["D"])
+            zone = "D"
         elif zone == 4:
             goto(Points["E"])
+            zone = "E"
         elif zone == 5:
-            goto(Points["F"])  
+            goto(Points["F"]) 
+            zone = "F" 
         elif zone == 6:
             goto(Points["G"])  
+            zone = "G"
         elif zone == 7:
             goto(Points["H"])
+            zone = "H"
 
         if i_o == 0:
             if y*x > 0:
@@ -214,11 +222,19 @@ def code_auto():
         ctrl.tourner(d_alpha, DEFAULT_MOTOR_SPEED_TURN)
         alpha = math.atan2(y, x)
 
-        if Chercher_drapeau(dest[0]):
-            Capture_drapeau()
+        distance, seen_id = cam.distance_and_id_balise()
+        if distance >= 0 and seen_id == dest[0]:
+            Capture_drapeau(distance, seen_id, zone, i_o)
             Dico_com["balise_valide"] = True
         Dico_com["cycle_fini"] = True
 
+
+def Capture_drapeau(dist, id, zone, i_o):
+    ctrl.deplacer(dist - 25, DEFAULT_MOTOR_SPEED_MOVE)
+    ctrl.danser(DEFAULT_MOTOR_SPEED_TURN)
+    print(f"[Auto] Capture drapeau {id}")
+    send_post(f"{API_URL}/marker?id={id}&sector={zone}&inner={i_o}")
+    ctrl.deplacer(25 - dist, DEFAULT_MOTOR_SPEED_MOVE)
 
 def race_mode():
     r = threading.Thread(target = ctrl.avancer, args = (100))  # avancer a vitesse 100
