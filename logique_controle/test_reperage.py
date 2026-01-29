@@ -40,10 +40,12 @@ def reperage():
     ctrl.stop()
     position = min(dict_reperages.values(), key=lambda t: t[3])
     best_id = position[4]
+    print(f"best id ={best_id}")
     mid, cx1, cy1, calpha1, _, distance = cam.detect_position() # (id, x, y, alpha, zone)
     while mid != best_id:
         ctrl.tourner(15,30)
         mid, cx1, cy1, calpha1, _, distance = cam.detect_position() # (id, x, y, alpha, zone)
+        print(f"[REPERAGE pour retourner vers best id] id detecte : {mid}") # id=-1 si aucune balise detectee
 
     x = (position[0]+cx1)/2
     y = (position[1]+cy1)/2
