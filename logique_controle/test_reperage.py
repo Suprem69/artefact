@@ -46,8 +46,11 @@ def reperage():
     
 def cartographie():
     global x,y,alpha
-    mid, mx, my = cam.position_flag()
-    print(f"mid={mid}, mx={mx}, my={my}")
+    for _ in range (5):
+        mid, mx, my = cam.position_flag()
+        print(f"mid={mid}, mx={mx}, my={my}")
+        ctrl.tourner(15,30)
+        alpha += 15
 
 
 if __name__ == "__main__":
