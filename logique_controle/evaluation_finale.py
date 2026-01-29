@@ -126,7 +126,13 @@ def publish_state(current_target=(-1, 0), err=""):
     api.udta_post(ROBOT_ID, json.dumps(payload))
 
 def read_chef_orders():
-    txt =  requests.get(f"{API_URL}udta?idx={2}&t={CHEF_ID}")
+    dictionnaire_status =  requests.get(f"{API_URL}udta?idx={2}&t={CHEF_ID}").json()
+    print(f"[READ CHEF ORDERS] dictio_status={dictionnaire_status}")
+    id_attrib = dictionnaire_status["attribution"][4]
+    reset = dictionnaire_status["reinitialisez_vous"]
+    print(f"[READ CHEF ORDERS] id attrib={id_attrib}, reset={reset}")
+    return id_attrib, reset
+    '''
     print(f'txt : {txt}')
     if not txt:
         return None, False
@@ -142,6 +148,8 @@ def read_chef_orders():
     if str(ROBOT_ID) in attrib:
         return tuple(attrib[str(ROBOT_ID)]), reset
     return None, reset
+    '''
+
 
 # send_post() fonctionne bien mais le serveur n'est pas encore ouvert
 def send_post(url):
@@ -299,8 +307,8 @@ def execute_mission(dest):
 def code_auto():
     global current_mode
 
-    ctrl.deplacer(0.75, DEFAULT_MOTOR_SPEED_MOVE)
-    reperage()  # Il faudra aussi que l'on repère les balises à cette étapes pour les envoyers au robot maître
+    #ctrl.deplacer(0.75, DEFAULT_MOTOR_SPEED_MOVE)
+    #reperage()  # Il faudra aussi que l'on repère les balises à cette étapes pour les envoyers au robot maître
     
 
     #while current_mode == "auto":
