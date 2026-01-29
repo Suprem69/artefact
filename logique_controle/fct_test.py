@@ -43,6 +43,7 @@ c = control_deplacement.controller.Controller(i2c_bus)
 ctrl = control_deplacement.controle_deplacement.Controle_deplacement(c)
 cam = Caméra.position_class.get_camera()
 
+
 ################################INITIALISATION POSITION DEPART
 x=0
 y=0
@@ -164,6 +165,7 @@ def update_targets():
         print(f"Erreur API List: {e}")
     return False
 
+
 def site_to_sector_inner(site):
     inner = 1 if site % 2 == 0 else 0
     base = site - (site % 2)
@@ -198,19 +200,18 @@ def goto(a,b):
     
 def reperage():
     global x,y,alpha
-    """ Tourne sur soi-même pour se recaler sur une balise connue """
+    """ Tourne sur soi-même pour se recaler sur une balise connue """ 
     
     start = time.time()
-
+        
     while time.time() - start < 50: # Max 50s de recherche
-        ctrl.tourner(15,30)
         
         mid, cx, cy, calpha, _ = cam.detect_position() # (id, x, y, alpha, zone)
-        print(f"[REPERAGE] id detecte : {mid}") # id=-1 si aucune balise detectee
         if mid in [1,2,3,4]:
             print(f"[REPERAGE] Recalé sur balise {mid}")
             print(f"[REPERAGE] x={cx:.1f} y={cy:.1f} alpha={math.degrees(calpha):.1f}")
             break
+        ctrl.tourner(15,30)
 
     ctrl.stop()
     x = cx
@@ -294,6 +295,7 @@ def code_auto():
 
         reperage()
     '''
+    execute_mission((10,7))
     
 
 
