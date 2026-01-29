@@ -173,7 +173,7 @@ def reperage():
 
 
 def code_auto():
-    global x, y, alpha
+    global x, y, alpha, current_mode
 
     x, y, alpha = 
 
@@ -182,40 +182,41 @@ def code_auto():
     Dico_com["coo"] = (x, y)
     Dico_com["cycle_fini"] = True
 
-    dest = # Une valeur entre 0 et 15 donnant la zone où se trouve la balise à capturer
-    Dico_com["cycle_fini"] = False
+    while current_mode == "auto":
+        dest = # Une valeur entre 0 et 15 donnant la zone où se trouve la balise à capturer
+        Dico_com["cycle_fini"] = False
 
-    zone = dest[1] // 2
-    i_o = dest[1] % 2
+        zone = dest[1] // 2
+        i_o = dest[1] % 2
 
-    if zone == 0:
-        goto(Points["A"])
-    elif zone == 1:
-        goto(Points["B"])
-    elif zone == 2:
-        goto(Points["C"])
-    elif zone == 3:
-        goto(Points["D"])
-    elif zone == 4:
-        goto(Points["E"])
-    elif zone == 5:
-        goto(Points["F"])  
-    elif zone == 6:
-        goto(Points["G"])  
-    elif zone == 7:
-        goto(Points["H"])
+        if zone == 0:
+            goto(Points["A"])
+        elif zone == 1:
+            goto(Points["B"])
+        elif zone == 2:
+            goto(Points["C"])
+        elif zone == 3:
+            goto(Points["D"])
+        elif zone == 4:
+            goto(Points["E"])
+        elif zone == 5:
+            goto(Points["F"])  
+        elif zone == 6:
+            goto(Points["G"])  
+        elif zone == 7:
+            goto(Points["H"])
 
-    if i_o == 0:
-        d_alpha = math.atan2(y, x) - math.pi - alpha
-    else : 
-        d_alpha = math.atan2(y, x) - alpha
-    ctrl.tourner(d_alpha, DEFAULT_MOTOR_SPEED_TURN)
-    alpha = math.atan2(y, x)
+        if i_o == 0:
+            d_alpha = math.atan2(y, x) - math.pi - alpha
+        else : 
+            d_alpha = math.atan2(y, x) - alpha
+        ctrl.tourner(d_alpha, DEFAULT_MOTOR_SPEED_TURN)
+        alpha = math.atan2(y, x)
 
-    if Chercher_drapeau(dest[0]):
-        Capture_drapeau()
-        Dico_com["balise_valide"] = True
-    Dico_com["cycle_fini"] = True
+        if Chercher_drapeau(dest[0]):
+            Capture_drapeau()
+            Dico_com["balise_valide"] = True
+        Dico_com["cycle_fini"] = True
 
 
 def race_mode():
