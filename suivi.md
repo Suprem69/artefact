@@ -66,8 +66,8 @@ Les responsables des tâches définies dans le planning initial sont responsable
 
 | Tâche                 | Responsable | Détails                                           | Date (prévu)   | Date (réalisé)      |
 | ---------             | ---------   | ---------                                         | --------       | --------  |
-| Contrôle déplacements | Foo Bar     | Corriger dérive droite du robot                   | À Remplir      | À Remplir |
-| Contrôle déplacements | Foo Bar     | Mise en place **tests de déplacement**            | À Remplir      | À Remplir |
+| Contrôle déplacements | Victor      | Corriger dérive droite du robot                   | avant Janvier  | Janvier   |
+| Contrôle déplacements | Victor      | Mise en place **tests de déplacement**            | Novembre       | Novembre  |
 | Serveur Web           | Foo Bar     | Corriger bug bascule mode autonome et mode manuel | À Remplir      | À Remplir |
 | Interface Web         | Foo Bar     | Améliorer réactivité pour pilotage manuel         | À Remplir      | À Remplir |
 | Interface Web         | Foo Bar     | Corriger bugs d'affichage des logs                | À Remplir      | À Remplir |
