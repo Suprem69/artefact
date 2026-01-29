@@ -77,11 +77,11 @@ class Controle_deplacement:
         total_droite = 0
 
         if angle > 0:
-            s_vg = 1
-            s_vd = -1
-        else :
             s_vg = -1
             s_vd = 1
+        else :
+            s_vg = 1
+            s_vd = -1
 
         self.ctrl.set_raw_motor_speed(s_vg * vitesse, s_vd * vitesse)
 
