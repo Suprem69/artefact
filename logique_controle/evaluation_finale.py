@@ -18,6 +18,7 @@ from wattmetre.charge_repos import BatteryChargeEstimator
 
 SERVER_PORT = 8000
 API_URL = "http://proj103.r2.enst.fr/api/"
+URL_R = API_URL + "udta.idx=" + str(1) + "&all=false"
 
 SERVER_URL = "http://137.194.173.54:8000/status/robot"
 TIMEOUT = 3
@@ -153,7 +154,7 @@ def publish_state(current_target=(-1, 0), err=""):
         "current_target": list(current_target),
         "err": err
     }
-    requests.post(API_URL, json=payload)
+    requests.post(URL_R, json=payload)
 
 def read_chef_orders():
     dictionnaire_status = requests.get(f"{API_URL}udta?idx={2}&t={CHEF_ID}").json()
