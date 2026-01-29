@@ -102,6 +102,7 @@ class APIClient:
         return ""
 
     def send_capture(self, mid, sector, inner):
+        print(f"[SEND CAPTURE id={mid}]")
         try:
             self.session.post(
                 f"{API_URL}/marker",
@@ -114,6 +115,7 @@ class APIClient:
 api = APIClient()
 
 def publish_state(current_target=(-1, 0), err=""):
+    print(f"[PUBLISH STATE]")
     Dico_com["coo"] = (x, y)
     payload = {
         "coo": [x, y],
@@ -133,6 +135,7 @@ def read_chef_orders():
         return None, False
     reset = data.get("reinitialisez_vous", False)
     attrib = data.get("attribution", {})
+    print(f"[READ CHEF ORDER] reset={reset}, attrib={attrib}")
 
     if str(ROBOT_ID) in attrib:
         return tuple(attrib[str(ROBOT_ID)]), reset
@@ -263,6 +266,7 @@ def reperage():
 
 
 def Capture_drapeau(dist, id, zone, inner):
+    print(f"[CAPTURE DRAPEAU] id={id}")
     ctrl.deplacer((dist - 25)/100, DEFAULT_MOTOR_SPEED_MOVE)
     ctrl.danser(DEFAULT_MOTOR_SPEED_TURN)
     api.send_capture(id, zone, inner)
@@ -270,7 +274,9 @@ def Capture_drapeau(dist, id, zone, inner):
 
     
 def execute_mission(dest):
+    print(f"[EXECUTE MISSION] dest={dest}")
     global x, y, alpha
+    Dico_com["cycle_fini"] = False
     flag_id, site = dest
     sector, inner = site_to_sector_inner(site)
     goto(*Points[sector])
@@ -295,8 +301,9 @@ def code_auto():
     reperage()  # Il faudra aussi que l'on repère les balises à cette étapes pour les envoyers au robot maître
     
 
-    while current_mode == "auto":
-        Dico_com["cycle_fini"] = False
+    #while current_mode == "auto":
+    while True:
+        Dico_com["cycle_fini"] = True
         publish_state()
         dest, reset = read_chef_orders()
         if reset or not dest or dest[0] == -1:
