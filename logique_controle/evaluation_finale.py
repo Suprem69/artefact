@@ -258,7 +258,7 @@ def reperage():
     
     #envoyer_requette(x, y)
     print(f"[REPERAGE] x={x:.1f} y={y:.1f} alpha={math.degrees(calpha):.1f}")
-    envoyer_pos_serveur_web()
+    #envoyer_pos_serveur_web()
     
     return x,y,alpha
 
@@ -318,10 +318,13 @@ def code_auto():
         Dico_com["cycle_fini"] = True
         publish_state()
         dest, reset = read_chef_orders()
+        '''
         while not dest or dest[0] == -1:
             print("j'attends une destination")
             time.sleep(CHEF_POLL_S)
             dest, reset = read_chef_orders()
+        '''
+        dest = (7,10)
         print(f"destination reçue : {dest}")
         ok = execute_mission(dest)
 
