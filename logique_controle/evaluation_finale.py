@@ -241,9 +241,9 @@ def reperage():
         "y": y,
         "alpha": alpha
     }
-
+    '''
     data = json.dumps(payload).encode("utf-8")
-
+    
     req = request.Request(
         SERVER_URL,
         data=data,
@@ -261,7 +261,7 @@ def reperage():
         pass
     except error.URLError as e:
         pass
-        
+    '''
     return x,y,alpha
 
 
@@ -269,7 +269,7 @@ def Capture_drapeau(dist, id, zone, inner):
     print(f"[CAPTURE DRAPEAU] id={id}")
     ctrl.deplacer((dist - 25)/100, DEFAULT_MOTOR_SPEED_MOVE)
     ctrl.danser(DEFAULT_MOTOR_SPEED_TURN)
-    api.send_capture(id, zone, inner)
+    #api.send_capture(id, zone, inner)
     ctrl.deplacer((25 - dist)/100, DEFAULT_MOTOR_SPEED_MOVE)
 
     
