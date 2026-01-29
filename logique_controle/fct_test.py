@@ -202,6 +202,7 @@ def goto(a,b):
             y += dy
             #envoyer_requette(x, y)
             time.sleep(0.5)
+        reperage()
 
         
     
