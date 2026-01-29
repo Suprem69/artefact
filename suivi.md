@@ -315,9 +315,10 @@ Schémas de découpe :
 ### Tâche: Raspberry Pi, installation, configuration de la carte et l'environnement
 
 #### Expertises
+-Autres élèves responsables de la mission RaspberryPi dans le groupe.
 
 #### Bibliographie
-
+-Discourse (description détaillée de la configuration)
 
 
 #### Remarques & Fonctionnement
@@ -337,6 +338,9 @@ Schémas de découpe :
 ### Tâche: Logique de suivi et contrôle
 
 #### Expertises
+
+-Autres élèves du groupe, et d'autres groupes, responsables de la mission Logique de suivi.
+-Louis Jaschier
 
 #### Bibliographie
 
@@ -366,6 +370,8 @@ Schémas de découpe :
 
 #### Bibliographie
 
+Tuto et ressouurces en ligne, notamment sur l'installation de la caméra
+
 #### Remarques & Fonctionnement
 
 
@@ -384,7 +390,6 @@ Schémas de découpe :
 ## Suivi des séances
 
 *Pour le suivi de vos séances, notez ce qui a été fait pendant la séance, et ce qui doit être préparé pour avant la prochaine séance.
-La forme est libre, conservez juste le titre des séances (_TH X-Y_).*
 
 ### TH 1-2 (Séance 1)
 
