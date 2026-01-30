@@ -365,7 +365,7 @@ def code_auto():
 
     dest, reset = read_chef_orders()
     
-    while reset != True:
+    while reset != True and dest[0]==-1:
         print("j'attends une destination")
         time.sleep(CHEF_POLL_S)
         dest, reset = read_chef_orders()
