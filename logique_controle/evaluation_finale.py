@@ -256,7 +256,6 @@ def reperage():
             dict_reperages[i] = (cx,cy,calpha,distance,mid)
         ctrl.tourner(15,30)
     
-    
     ctrl.stop()
     print(f"REPERAGE] dict = {dict_reperages}")
     position = min(dict_reperages.values(), key=lambda t: t[3])
@@ -274,16 +273,38 @@ def reperage():
     ctrl.stop()
     #envoyer_requette(x, y)
     #envoyer_pos_serveur_web()
-    print(f"[REPERAGE] x={x:.1f} y={y:.1f} alpha={math.degrees(calpha):.1f}")
+    print(f"[REPERAGE] x={x:.1f} y={y:.1f} alpha={math.degrees(alpha):.1f}")
     
-    return x,y,alpha
+    return best_id
 
+
+def reperage_sachant_id(id):
+    global x,y,alpha
+    """ Tourne sur soi-même pour se recaler sur une balise connue """
+    if not ctrl: 
+        return 
+
+    print(f"[REPERAGE SACHANT ID] id recherche ={id}")
+    mid, cx1, cy1, calpha1, _, distance = cam.detect_position() # (id, x, y, alpha, zone)
+    while mid != id:
+        ctrl.tourner(15,30)
+        mid, cx1, cy1, calpha1, _, distance = cam.detect_position() # (id, x, y, alpha, zone)
+        print(f"[REPERAGE SACHANT ID] id detecte : {mid}") # id=-1 si aucune balise detectee
+
+    x = cx1
+    y = cy1
+    alpha = calpha1
+    ctrl.stop()
+    #envoyer_requette(x, y)
+    #envoyer_pos_serveur_web()
+    print(f"[REPERAGE SACHANT ID] x={x:.1f} y={y:.1f} alpha={math.degrees(alpha):.1f}")
+    
 
 def cartographie():
     global x,y,alpha
     for _ in range (24):
         mid, mx, my = cam.position_flag()
-        print(f"mid={mid}, mx={mx}, my={my}")
+        print(f"[CARTOGRAPHIE] mid={mid}, mx={mx}, my={my}")
         ctrl.tourner(15,30)
         alpha += 15
         time.sleep(1)
@@ -328,8 +349,9 @@ def code_auto():
     publish_state()
 
     ctrl.deplacer(0.75, DEFAULT_MOTOR_SPEED_MOVE)
-    reperage()  # Il faudra aussi que l'on repère les balises à cette étapes pour les envoyers au robot maître
+    best_id = reperage()  # Il faudra aussi que l'on repère les balises à cette étapes pour les envoyers au robot maître
     cartographie()
+    reperage_sachant_id(best_id)
     Dico_com["cycle_fini"] = True
 
     while current_mode == "auto":
