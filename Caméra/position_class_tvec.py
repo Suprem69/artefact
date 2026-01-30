@@ -343,7 +343,6 @@ class get_camera:
                 print("detectee")
                 for corners, marker_id in zip(corners_list, ids.flatten()):
                     print("marker_id =",marker_id)
-                    marker_id = int(marker_id)
                     corners = corners.reshape((4, 2)).astype(np.float32)
                     W_cm = self.get_marker_size(marker_id)
 
