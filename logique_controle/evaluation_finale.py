@@ -77,6 +77,10 @@ LANDMARKS = { 2: (150, 0), 1: (0, 150), 3: (0, -150), 4: (-150, 0) }
 # 2. FONCTIONS DE NAVIGATION
 # ==============================================================================
 
+def normalize_angle_deg(angle):
+    """Ramène un angle en degrés dans l'intervalle [-180, 180]."""
+    return ((angle + 180) % 360) - 180
+
 class APIClient:
     def __init__(self):
         self.session = requests.Session()
@@ -228,7 +232,7 @@ def goto(a,b):
 
     print(f"[GOTO] tourner de {target_angle - alpha} deg")
     ctrl.tourner(target_angle - alpha, DEFAULT_MOTOR_SPEED_TURN)
-    alpha = target_angle
+    alpha = normalize_angle_deg(target_angle)
 
     dx = 7.5 * math.cos(math.radians(alpha))
     dy = 7.5 * math.sin(math.radians(alpha))
@@ -258,6 +262,7 @@ def reperage():
         if mid in [1,2,3,4]:
             dict_reperages[i] = (cx,cy,calpha,distance,mid)
         ctrl.tourner(15,40)
+        alpha = normalize_angle_deg(alpha + 15)
     
     ctrl.stop()
     position = min(dict_reperages.values(), key=lambda t: t[3])
@@ -271,7 +276,7 @@ def reperage():
 
     x = (position[0]+cx1)/2
     y = (position[1]+cy1)/2
-    alpha = calpha1
+    alpha = normalize_angle_deg(calpha1)
     ctrl.stop()
     #envoyer_requette(x, y)
     envoyer_pos_serveur_web()
@@ -296,7 +301,7 @@ def reperage_sachant_id(id):
 
     x = cx1
     y = cy1
-    alpha = calpha1
+    alpha = normalize_angle_deg(calpha1)
     ctrl.stop()
     #envoyer_requette(x, y)
     envoyer_pos_serveur_web()
@@ -309,7 +314,7 @@ def cartographie():
         mid, mx, my = cam.position_flag()
         print(f"[CARTOGRAPHIE] mid={mid}, mx={mx}, my={my}")
         ctrl.tourner(15,40)
-        alpha += 15
+        alpha = normalize_angle_deg(alpha + 15)
         time.sleep(1)
         if mid > 4:
             print(f"[CARTOGRAPHIE] balise reperee : {mid} en x={mx} y={my}")
@@ -339,7 +344,7 @@ def execute_mission(dest):
         print(f"[MISSION] seen = {seen}")
         seen, dist = cam.distance_to_flag()
         ctrl.tourner(10, DEFAULT_MOTOR_SPEED_TURN)
-        alpha += 10
+        alpha = normalize_angle_deg(alpha + 10)
     if dist > 0 and seen == flag_id:
         Capture_drapeau(dist, seen, sector, inner)
         return True
@@ -486,7 +491,7 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
 
                 x = data.get("x")
                 y = data.get("y")
-                alpha = data.get("alpha")
+                alpha = normalize_angle_deg(data.get("alpha"))
                 secteur= data.get("secteur")
 
                 self.send_response(200)
