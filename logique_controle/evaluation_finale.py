@@ -51,7 +51,7 @@ alpha=0
 
 Dico_com = {
     "coo": (x, y),
-    "balises_reperees": {},
+    "balises_reperees": {10:(60,-140)},
     "balise_validee": False,
     "cycle_fini": False,
     "chef": False
