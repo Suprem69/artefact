@@ -349,10 +349,10 @@ def code_auto():
     Dico_com["cycle_fini"] = False
     publish_state()
 
-    ctrl.deplacer(0.75, DEFAULT_MOTOR_SPEED_MOVE)
-    best_id = reperage()  # Il faudra aussi que l'on repère les balises à cette étapes pour les envoyers au robot maître
-    cartographie()
-    reperage_sachant_id(best_id)
+    #ctrl.deplacer(0.75, DEFAULT_MOTOR_SPEED_MOVE)
+    #best_id = reperage()  # Il faudra aussi que l'on repère les balises à cette étapes pour les envoyers au robot maître
+    #cartographie()
+    #reperage_sachant_id(best_id)
     Dico_com["cycle_fini"] = True
 
     publish_state()
