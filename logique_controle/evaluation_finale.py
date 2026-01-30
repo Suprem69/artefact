@@ -334,19 +334,13 @@ def execute_mission(dest):
     sector, inner = site_to_sector_inner(site)
     goto(*Points[sector])
 
-    if inner == 1:
-        d_alpha = math.degrees(math.atan2(y, x)) - alpha  
-    else:
-        d_alpha = math.degrees(math.atan2(y, x)) - alpha
-    ctrl.tourner(d_alpha, DEFAULT_MOTOR_SPEED_TURN)
-    print(f"[MISSION] je crois etre tourne vers balise {flag_id}")
-    alpha += d_alpha
     seen, dist = cam.distance_to_flag()
     while seen != flag_id:
         print(f"[MISSION] seen = {seen}")
         seen, dist = cam.distance_to_flag()
         ctrl.tourner(10, DEFAULT_MOTOR_SPEED_TURN)
-    if dist >= 0 and seen == flag_id:
+        alpha += 10
+    if dist > 0 and seen == flag_id:
         Capture_drapeau(dist, seen, sector, inner)
         return True
     return False
@@ -363,15 +357,14 @@ def code_auto():
     Dico_com["cycle_fini"] = True
 
     publish_state()
-    #dest, reset = read_chef_orders()
+    dest, reset = read_chef_orders()
     
-    #while not dest or dest[0] == -1:
-    #    print("j'attends une destination")
-    #    time.sleep(CHEF_POLL_S)
-    #    dest, reset = read_chef_orders()
+    while not dest or dest[0] == -1:
+        print("j'attends une destination")
+        time.sleep(CHEF_POLL_S)
+        dest, reset = read_chef_orders()
     
-    dest = (10,7)
-    dest2 = (16,10)
+
     print(f"destination reçue : {dest}")
     execute_mission(dest)
     print("cycle fini, je vais faire un dernier reperage")
@@ -379,14 +372,14 @@ def code_auto():
     publish_state()
 
     reperage()
-    execute_mission(dest2)
-    '''
+    
     dest2, reset = read_chef_orders()
     while not reset:
         print("cycle fini, j'attends reset")
         time.sleep(0.5)
         dest2, reset = read_chef_orders()
-    '''
+    
+    execute_mission(dest2)
 
 
 
