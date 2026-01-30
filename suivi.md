@@ -68,11 +68,12 @@ Les responsables des tâches définies dans le planning initial sont responsable
 | ---------             | ---------   | ---------                                         | --------       | --------  |
 | Contrôle déplacements | Victor      | Corriger dérive droite du robot                   | avant Janvier  | Janvier   |
 | Contrôle déplacements | Victor      | Mise en place **tests de déplacement**            | Novembre       | Novembre  |
-| Serveur Web           | Foo Bar     | Corriger bug bascule mode autonome et mode manuel | À Remplir      | À Remplir |
-| Interface Web         | Foo Bar     | Améliorer réactivité pour pilotage manuel         | À Remplir      | À Remplir |
-| Interface Web         | Foo Bar     | Corriger bugs d'affichage des logs                | À Remplir      | À Remplir |
-| Détection balises     | Foo Bar     | Diminuer latence dans le traitement               | À Remplir      | À Remplir |
-| Détection balises     | Foo Bar     | Mise en place **tests positionnement**            | À Remplir      | À Remplir |
+| Serveur Web           | Moncef      | Corriger bug bascule mode autonome et mode manuel | 12/11          | 12/11     |
+| Interface Web         | Akram       | Améliorer réactivité pour pilotage manuel         | 16/01          | 16/01     |
+| Interface Web         | Akram       | Corriger bugs d'affichage des logs                | 16/01          | 16/01     |
+| Détection balises     | Thomas      | Diminuer latence dans le traitement               | 16/01          | 16/01     |
+| Détection balises     | Thomas      | Mise en place **tests positionnement**            | 16/01          | 16/01     |
+| Carte Wattmètre       | Cyprien     | Intégrer la carte wattmètre et la configurer      | JAnvier        | Janvier   |
 | …                     | …           | …                                                 | …              | …         |
 
 
@@ -610,6 +611,7 @@ Préparation d'une version V3 d'un diagramme d'architecture du groupe.
 
 #### Pendant la séance
 
+- Reconnection de la raspberryPi au wifi de l'école et modification du certificat.
 - Développement de tests pour les moteurs et recalibration des coefficients pour la version post-asservissement. 
 - Optimisation des fonctions de déplacements, et des angles (fonction de rotation), pour améliorer la précision angulaire et distancielle.
 - Première installation de la carte moteur et compréhension de son fonctionnement
@@ -623,5 +625,29 @@ Préparation d'une version V3 d'un diagramme d'architecture du groupe.
 - Présentation aux autres groupes de l'état d'avancement de notre planning.
 - Tests et configuration de la carte moteur (jauge de batterie)
 - Début d'implémentation de la carte wattmètre sur l'interface web
+
+#### À prévoir pour la prochaine séance
+
+### Séance 15
+
+#### Pendant la séance
+
+- Impression de la planche finale et remontage du robot
+- Impression des murs et de la décoration du robot.
+- Conception du flyer du robot
+- Design du dossard jaune du groupe.
+- Tests finaux moteurs
+- Tests position et envoi sur l'interface web fonctionnels
+
+#### À prévoir pour la prochaine séance
+
+### Séance 16
+
+#### Pendant la séance
+
+- Ajouts finaux sur le design du robot.
+- Tests individuels des envois serveurs et débuggage
+- Tests caméra et calibration (repérage et scan des drapeaux présents sur le circuit).
+- Tests en groupe de la stratégie
 
 #### À prévoir pour la prochaine séance

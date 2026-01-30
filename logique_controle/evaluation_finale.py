@@ -294,6 +294,7 @@ def reperage_sachant_id(id):
     ctrl.stop()
     #envoyer_requette(x, y)
     #envoyer_pos_serveur_web()
+    Dico_com["coo"] = (x,y)
     print(f"[REPERAGE SACHANT ID{id} termine] x={x:.1f} y={y:.1f} alpha={math.degrees(alpha):.1f}")
     
 
@@ -354,14 +355,14 @@ def code_auto():
 
     while current_mode == "auto":
         publish_state()
-        dest, reset = read_chef_orders()
+        #dest, reset = read_chef_orders()
         
-        while not dest or dest[0] == -1:
-            print("j'attends une destination")
-            time.sleep(CHEF_POLL_S)
-            dest, reset = read_chef_orders()
+        #while not dest or dest[0] == -1:
+        #    print("j'attends une destination")
+        #    time.sleep(CHEF_POLL_S)
+        #    dest, reset = read_chef_orders()
         
-        #dest = (7,10)
+        dest = (7,10)
         print(f"destination reçue : {dest}")
         ok = execute_mission(dest)
 
