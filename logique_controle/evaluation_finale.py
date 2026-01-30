@@ -385,6 +385,7 @@ def code_auto():
         time.sleep(0.5)
         dest2, reset = read_chef_orders()
     
+    print(f"vague 2 vers {dest2}")
     execute_mission(dest2)
 
 
