@@ -150,6 +150,7 @@ def envoyer_pos_serveur_web():
 
 def publish_state():
     global x,y
+    Dico_com["coo"] = (x,y)
     print(f"[PUBLISH STATE]")
     requests.post(URL_R, json=Dico_com)
 
@@ -180,7 +181,6 @@ def send_post(url):
 
 # envoyer_requette() fonctionne bien
 def envoyer_requette(x_new, y_new):
-    Dico_com["coo"] = (x_new,y_new)
     envoyer_pos_serveur_web()
     print(f"j'envoie requette : http://proj103.r2.enst.fr/api/pos?x={x_new}&y={y_new}")
     send_post(f"http://proj103.r2.enst.fr/api/pos?x={x_new}&y={y_new}")
@@ -211,32 +211,32 @@ def site_to_sector_inner(site):
 def goto(a,b):
     print(f'[GOTO] je goto {a},{b}')
     global x, y, alpha
-    while not (a - 20 < x < a + 20 and b - 20 < y < b + 20):
-        d = math.sqrt((a-x)**2 + (b-y)**2)
-        if d < 5:
-            return
-        target_angle = math.degrees(math.atan2((b-y), (a-x)))
-        
-        if target_angle - alpha < -180:
-            target_angle += 360
-        elif target_angle - alpha > 180:
-            target_angle -= 360
+#    while not (a - 20 < x < a + 20 and b - 20 < y < b + 20):
+    d = math.sqrt((a-x)**2 + (b-y)**2)
+    if d < 5:
+        return
+    target_angle = math.degrees(math.atan2((b-y), (a-x)))
 
-        print(f"[GOTO] tourner de {target_angle - alpha} deg")
-        ctrl.tourner(target_angle - alpha, DEFAULT_MOTOR_SPEED_TURN)
-        alpha = target_angle
+    if target_angle - alpha < -180:
+        target_angle += 360
+    elif target_angle - alpha > 180:
+        target_angle -= 360
 
-        dx = 7.5 * math.cos(math.radians(alpha))
-        dy = 7.5 * math.sin(math.radians(alpha))
-        print("[GOTO] lancement de deplacer() par thread")
-        t = threading.Thread(target=ctrl.deplacer, args=(d/100, DEFAULT_MOTOR_SPEED_MOVE))
-        t.start()
-        while t.is_alive():
-            x += dx
-            y += dy
-            #envoyer_requette(x, y)
-            time.sleep(0.5)
-        reperage()
+    print(f"[GOTO] tourner de {target_angle - alpha} deg")
+    ctrl.tourner(target_angle - alpha, DEFAULT_MOTOR_SPEED_TURN)
+    alpha = target_angle
+
+    dx = 7.5 * math.cos(math.radians(alpha))
+    dy = 7.5 * math.sin(math.radians(alpha))
+    print("[GOTO] lancement de deplacer() par thread")
+    t = threading.Thread(target=ctrl.deplacer, args=(d/100, DEFAULT_MOTOR_SPEED_MOVE))
+    t.start()
+    while t.is_alive():
+        x += dx
+        y += dy
+        #envoyer_requette(x, y)
+        time.sleep(0.5)
+        #reperage()
 
         
     
@@ -263,7 +263,7 @@ def reperage():
     while mid != best_id:
         ctrl.tourner(15,40)
         mid, cx1, cy1, calpha1, _, distance = cam.detect_position() # (id, x, y, alpha, zone)
-        print(f"[REPERAGE pour retourner vers best id{best_id}] id detecte : {mid}") # id=-1 si aucune balise detectee
+        print(f"[REPERAGE] je repointer vers best id{best_id} ; id detecte : {mid}") # id=-1 si aucune balise detectee
 
     x = (position[0]+cx1)/2
     y = (position[1]+cy1)/2
@@ -296,7 +296,6 @@ def reperage_sachant_id(id):
     ctrl.stop()
     #envoyer_requette(x, y)
     envoyer_pos_serveur_web()
-    Dico_com["coo"] = (x,y)
     print(f"[REPERAGE SACHANT ID{id} termine] x={x:.1f} y={y:.1f} alpha={alpha:.1f}")
     
 
@@ -330,7 +329,6 @@ def execute_mission(dest):
     flag_id, site = dest
     sector, inner = site_to_sector_inner(site)
     goto(*Points[sector])
-    reperage()
 
     if inner == 1:
         d_alpha = math.degrees(math.atan2(y, x)) - alpha  
@@ -345,7 +343,6 @@ def execute_mission(dest):
     return False
 
 def code_auto():
-    print('je fais code auto')
     global current_mode
     Dico_com["cycle_fini"] = False
     publish_state()
@@ -353,6 +350,7 @@ def code_auto():
     ctrl.deplacer(0.75, DEFAULT_MOTOR_SPEED_MOVE)
     best_id = reperage()  # Il faudra aussi que l'on repère les balises à cette étapes pour les envoyers au robot maître
     cartographie()
+    print("je lance reperage_sachant_id dans le code auto")
     reperage_sachant_id(best_id)
     Dico_com["cycle_fini"] = True
 
