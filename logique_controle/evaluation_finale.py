@@ -274,7 +274,7 @@ def reperage():
     alpha = calpha1
     ctrl.stop()
     #envoyer_requette(x, y)
-    #envoyer_pos_serveur_web()
+    envoyer_pos_serveur_web()
     print(f"[REPERAGE termine] x={x:.1f} y={y:.1f} alpha={math.degrees(alpha):.1f}")
     
     return best_id # pour ensuite le reperage sachant id
@@ -285,7 +285,7 @@ def reperage_sachant_id(id):
     """ Tourne sur soi-même pour se recaler sur une balise connue """
     if not ctrl: 
         return 
-
+    
     print(f"[REPERAGE SACHANT ID{id}] id recherche ={id}")
     mid, cx1, cy1, calpha1, _, distance = cam.detect_position() # (id, x, y, alpha, zone)
     while mid != id:
@@ -298,7 +298,7 @@ def reperage_sachant_id(id):
     alpha = calpha1
     ctrl.stop()
     #envoyer_requette(x, y)
-    #envoyer_pos_serveur_web()
+    envoyer_pos_serveur_web()
     Dico_com["coo"] = (x,y)
     print(f"[REPERAGE SACHANT ID{id} termine] x={x:.1f} y={y:.1f} alpha={math.degrees(alpha):.1f}")
     
