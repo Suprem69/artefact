@@ -20,7 +20,7 @@ from wattmetre.charge_repos import BatteryChargeEstimator
 x=0
 y=0
 alpha=0
-secteur=None
+secteur="None"
 
 SERVER_PORT = 8000
 API_URL = "http://proj103.r2.enst.fr/api/"
@@ -402,7 +402,7 @@ def thread_auto_loop():
 def secteur_robot():
     global x,y
     if x==0 and y==0:
-        return None
+        return "None"
     else:
         if x>=0:
             pos_angle=math.atan(x/y)
@@ -427,7 +427,7 @@ def secteur_robot():
                 return "F"
             elif -math.pi/2>=pos_angle>=-math.pi*3/4:
                 return "E"
-    return None
+    return "None"
 
 # ==============================================================================
 # 5. SERVEUR HTTP (Sécurisé)
