@@ -360,8 +360,8 @@ def code_auto():
     cartographie()
     reperage_sachant_id(best_id)
     Dico_com["cycle_fini"] = True
-
     publish_state()
+    
     dest, reset = read_chef_orders()
     
     while not dest or dest[0] == -1:
