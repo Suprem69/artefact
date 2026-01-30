@@ -238,6 +238,8 @@ python3 Fct_test_controle_deplacement.py
 
 ### Tests camera (exemple)
 
+Responsable: Thomas
+
 On teste ici la capacité à calculer la position du robot à partir de deux images `A` et `B`, pour un résultat attendu `X`, `Y` avec une précision de `N` cm.
 
 Lancement du test:
@@ -361,12 +363,12 @@ Schémas de découpe :
 ### Tâche: Raspberry Pi, installation, configuration de la carte et l'environnement
 
 #### Expertises
--Autres élèves responsables de la mission RaspberryPi dans le groupe.
+- Autres élèves responsables de la mission RaspberryPi dans le groupe.
 
 #### Bibliographie
 
--Discourse (description détaillée de la configuration)
-
+- Discourse (description détaillée de la configuration)
+- https://pobot.org/Tutoriel-complet-sur-I2C.html
 
 #### Remarques & Fonctionnement
 
@@ -376,9 +378,9 @@ Schémas de découpe :
 
 #### Expertises
 
-Modulation à largeur d'impulsion
-Codeur incrémental à effet hall
-Correcteur propotionnel intégral
+-Modulation à largeur d'impulsion
+-Codeur incrémental à effet hall
+-Correcteur propotionnel intégral
 
 #### Bibliographie
 
