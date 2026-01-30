@@ -344,51 +344,50 @@ class get_camera:
                 for corners, marker_id in zip(corners_list, ids.flatten()):
                     print("marker_id =",marker_id)
                     marker_id = int(marker_id)
-                    if marker_id > 4:
-                        corners = corners.reshape((4, 2)).astype(np.float32)
-                        W_cm = self.get_marker_size(marker_id)
+                    corners = corners.reshape((4, 2)).astype(np.float32)
+                    W_cm = self.get_marker_size(marker_id)
 
                     # Calcul de la matrice
                     
-                        camera_matrix = np.array([[self.FOCAL_PX, 0.0, w / 2.0],
-                                                [0.0, self.FOCAL_PX, h / 2.0],
-                                                [0.0, 0.0, 1.0]], dtype=np.float64)
-                        dist_coeffs = np.zeros((5, 1))
-                        x_r = float(self.x)
-                        y_r = float(self.y)
-                        alpha = float(self.alpha)
-                        ca = math.cos(alpha)
-                        sa = math.sin(alpha)
-                    #Calcul de tvec pour les coordonnées puis la distance
-                    
-                        rvecs, tvecs, _ = cv2.aruco.estimatePoseSingleMarkers(np.array([corners]), W_cm, camera_matrix, dist_coeffs)
-                        if rvecs is not None and len(rvecs) > 0:
-                            rvec = rvecs[0][0]
-                            # rotation matrix from Rodrigues
-                            R_mat, _ = cv2.Rodrigues(rvec)
-                                        # tvec dans repère caméra
-                            tx, ty, tz = map(float, tvecs[0][0])
+                    camera_matrix = np.array([[self.FOCAL_PX, 0.0, w / 2.0],
+                                            [0.0, self.FOCAL_PX, h / 2.0],
+                                            [0.0, 0.0, 1.0]], dtype=np.float64)
+                    dist_coeffs = np.zeros((5, 1))
+                    x_r = float(self.x)
+                    y_r = float(self.y)
+                    alpha = float(self.alpha)
+                    ca = math.cos(alpha)
+                    sa = math.sin(alpha)
+                #Calcul de tvec pour les coordonnées puis la distance
+                
+                    rvecs, tvecs, _ = cv2.aruco.estimatePoseSingleMarkers(np.array([corners]), W_cm, camera_matrix, dist_coeffs)
+                    if rvecs is not None and len(rvecs) > 0:
+                        rvec = rvecs[0][0]
+                        # rotation matrix from Rodrigues
+                        R_mat, _ = cv2.Rodrigues(rvec)
+                                    # tvec dans repère caméra
+                        tx, ty, tz = map(float, tvecs[0][0])
 
-            # Repère robot (approx au sol)
+        # Repère robot (approx au sol)
 
-                            forward = tz
-                            left = -tx
+                        forward = tz
+                        left = -tx
 
-            # Robot -> Monde (rotation + translation)
+        # Robot -> Monde (rotation + translation)
 
-                            dx = ca * forward - sa * left
-                            dy = sa * forward + ca * left
-                            xw = x_r + dx
-                            yw = y_r + dy
+                        dx = ca * forward - sa * left
+                        dy = sa * forward + ca * left
+                        xw = x_r + dx
+                        yw = y_r + dy
 
-                            mesurex.append(xw)
-                            mesurey.append(yw)
-                            if len(mesurex) > 0:
-                                xw = sum(mesurex) / len(mesurex)
-                            else:
-                                xw = 0.0
-                            if len(mesurey) > 0:
-                                yw = sum(mesurey) / len(mesurey)
-                            else:
-                                yw = 0.0
+                        mesurex.append(xw)
+                        mesurey.append(yw)
+                        if len(mesurex) > 0:
+                            xw = sum(mesurex) / len(mesurex)
+                        else:
+                            xw = 0.0
+                        if len(mesurey) > 0:
+                            yw = sum(mesurey) / len(mesurey)
+                        else:
+                            yw = 0.0
             return(marker_id, xw, yw) # id=-1 si aucune balise détectée
