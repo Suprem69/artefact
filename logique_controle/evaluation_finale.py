@@ -514,6 +514,7 @@ if __name__ == "__main__":
     # 0. Initialisation SoC batterie
     battery_estimator = BatteryChargeEstimator()
     soc_pourcent = battery_estimator.estimation_charge()
+    print(soc_pourcent)
 
     mon_gestionnaire = GestionnaireRequetes
     server = http.server.HTTPServer(("", SERVER_PORT), GestionnaireRequetes)
