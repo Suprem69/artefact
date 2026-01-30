@@ -168,7 +168,6 @@ def read_chef_orders():
         reset = False
     if reset=="true" or reset=="True":
         reset = True
-    print(f"[READ CHEF ORDERS] dictio_status={dictionnaire_status}")
     print(f"[READ CHEF ORDERS] id attrib={balise_attrib}, reset={reset}")
     return balise_attrib, reset
 
