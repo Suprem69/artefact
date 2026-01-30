@@ -151,7 +151,7 @@ class get_camera:
             corners_list, ids, _ = cv2.aruco.detectMarkers(self.last_frame, self.arucoDict, parameters=self.arucoParams)
 
             if ids is not None:
-                print("detectee")
+                print("[DISTANCE TO FLAG] detectee")
                 for corners, marker_id in zip(corners_list, ids.flatten()):
                     print("marker_id =",marker_id)
                     marker_id = int(marker_id)
@@ -340,7 +340,7 @@ class get_camera:
             corners_list, ids, _ = cv2.aruco.detectMarkers(self.last_frame, self.arucoDict, parameters=self.arucoParams)
 
             if ids is not None:
-                print("detectee")
+                print("[POSITION FLAG] detectee")
                 for corners, marker_id in zip(corners_list, ids.flatten()):
                     print("marker_id =",marker_id)
                     corners = corners.reshape((4, 2)).astype(np.float32)
@@ -389,4 +389,5 @@ class get_camera:
                             yw = sum(mesurey) / len(mesurey)
                         else:
                             yw = 0.0
-            return(marker_id, xw, yw) # id=-1 si aucune balise détectée
+
+        return(marker_id, xw, yw) # id=-1 si aucune balise détectée

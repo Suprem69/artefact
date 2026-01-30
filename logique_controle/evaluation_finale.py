@@ -254,7 +254,7 @@ def reperage():
         print(f"[REPERAGE] id detecte : {mid}") # id=-1 si aucune balise detectee
         if mid in [1,2,3,4]:
             dict_reperages[i] = (cx,cy,calpha,distance,mid)
-        ctrl.tourner(15,30)
+        ctrl.tourner(15,40)
     
     ctrl.stop()
     print(f"REPERAGE] dict = {dict_reperages}")
@@ -263,9 +263,9 @@ def reperage():
     print(f"best id ={best_id}")
     mid, cx1, cy1, calpha1, _, distance = cam.detect_position() # (id, x, y, alpha, zone)
     while mid != best_id:
-        ctrl.tourner(15,30)
+        ctrl.tourner(15,40)
         mid, cx1, cy1, calpha1, _, distance = cam.detect_position() # (id, x, y, alpha, zone)
-        print(f"[REPERAGE pour retourner vers best id] id detecte : {mid}") # id=-1 si aucune balise detectee
+        print(f"[REPERAGE pour retourner vers best id{best_id}] id detecte : {mid}") # id=-1 si aucune balise detectee
 
     x = (position[0]+cx1)/2
     y = (position[1]+cy1)/2
@@ -273,9 +273,9 @@ def reperage():
     ctrl.stop()
     #envoyer_requette(x, y)
     #envoyer_pos_serveur_web()
-    print(f"[REPERAGE] x={x:.1f} y={y:.1f} alpha={math.degrees(alpha):.1f}")
+    print(f"[REPERAGE termine] x={x:.1f} y={y:.1f} alpha={math.degrees(alpha):.1f}")
     
-    return best_id
+    return best_id # pour ensuite le reperage sachant id
 
 
 def reperage_sachant_id(id):
@@ -284,12 +284,12 @@ def reperage_sachant_id(id):
     if not ctrl: 
         return 
 
-    print(f"[REPERAGE SACHANT ID] id recherche ={id}")
+    print(f"[REPERAGE SACHANT ID{id}] id recherche ={id}")
     mid, cx1, cy1, calpha1, _, distance = cam.detect_position() # (id, x, y, alpha, zone)
     while mid != id:
-        ctrl.tourner(15,30)
+        ctrl.tourner(15,40)
         mid, cx1, cy1, calpha1, _, distance = cam.detect_position() # (id, x, y, alpha, zone)
-        print(f"[REPERAGE SACHANT ID] id detecte : {mid}") # id=-1 si aucune balise detectee
+        print(f"[REPERAGE SACHANT ID{id}] id detecte : {mid}") # id=-1 si aucune balise detectee
 
     x = cx1
     y = cy1
@@ -297,7 +297,7 @@ def reperage_sachant_id(id):
     ctrl.stop()
     #envoyer_requette(x, y)
     #envoyer_pos_serveur_web()
-    print(f"[REPERAGE SACHANT ID] x={x:.1f} y={y:.1f} alpha={math.degrees(alpha):.1f}")
+    print(f"[REPERAGE SACHANT ID{id} termine] x={x:.1f} y={y:.1f} alpha={math.degrees(alpha):.1f}")
     
 
 def cartographie():
@@ -305,10 +305,11 @@ def cartographie():
     for _ in range (24):
         mid, mx, my = cam.position_flag()
         print(f"[CARTOGRAPHIE] mid={mid}, mx={mx}, my={my}")
-        ctrl.tourner(15,30)
+        ctrl.tourner(15,40)
         alpha += 15
         time.sleep(1)
         if mid > 4:
+            print(f"[CARTOGRAPHIE] balise reperee : {mid} en x={mx} y={my}")
             Dico_com["balises_reperees"][mid] = (mx,my)
 
 
