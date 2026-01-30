@@ -460,7 +460,7 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
             status = {
                 "mode": current_mode,
                 # On envoie la position actuelle (mise à jour par le thread odométrie)
-                "pos": {"x": int(x), "y": int(y), "angle": int(math.degrees(alpha))%360, "secteur":secteur},
+                "pos": {"x": int(x), "y": int(y), "angle": int(math.degrees(alpha)), "secteur":secteur},
                 "batterie": int(soc_pourcent),
             }
             
