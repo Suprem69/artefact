@@ -68,11 +68,12 @@ Les responsables des tâches définies dans le planning initial sont responsable
 | ---------             | ---------   | ---------                                         | --------       | --------  |
 | Contrôle déplacements | Victor      | Corriger dérive droite du robot                   | avant Janvier  | Janvier   |
 | Contrôle déplacements | Victor      | Mise en place **tests de déplacement**            | Novembre       | Novembre  |
-| Serveur Web           | Foo Bar     | Corriger bug bascule mode autonome et mode manuel | À Remplir      | À Remplir |
-| Interface Web         | Foo Bar     | Améliorer réactivité pour pilotage manuel         | À Remplir      | À Remplir |
-| Interface Web         | Foo Bar     | Corriger bugs d'affichage des logs                | À Remplir      | À Remplir |
-| Détection balises     | Foo Bar     | Diminuer latence dans le traitement               | À Remplir      | À Remplir |
-| Détection balises     | Foo Bar     | Mise en place **tests positionnement**            | À Remplir      | À Remplir |
+| Serveur Web           | Moncef      | Corriger bug bascule mode autonome et mode manuel | 12/11          | 12/11     |
+| Interface Web         | Akram       | Améliorer réactivité pour pilotage manuel         | 16/01          | 16/01     |
+| Interface Web         | Akram       | Corriger bugs d'affichage des logs                | 16/01          | 16/01     |
+| Détection balises     | Thomas      | Diminuer latence dans le traitement               | 16/01          | 16/01     |
+| Détection balises     | Thomas      | Mise en place **tests positionnement**            | 16/01          | 16/01     |
+| Carte Wattmètre       | Cyprien     | Intégrer la carte wattmètre et la configurer      | JAnvier        | Janvier   |
 | …                     | …           | …                                                 | …              | …         |
 
 

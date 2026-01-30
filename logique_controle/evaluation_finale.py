@@ -16,6 +16,12 @@ from wattmetre.charge_repos import BatteryChargeEstimator
 # 1. CONFIGURATION & ETAT
 # ==============================================================================
 
+################################INITIALISATION POSITION DEPART
+x=0
+y=0
+alpha=0
+secteur="None"
+
 SERVER_PORT = 8000
 API_URL = "http://proj103.r2.enst.fr/api/"
 URL_R = API_URL + "udta?idx=1&t=4"
@@ -44,10 +50,7 @@ c = control_deplacement.controller.Controller(i2c_bus)
 ctrl = control_deplacement.controle_deplacement.Controle_deplacement(c)
 cam = Caméra.position_class_tvec.get_camera()
 
-################################INITIALISATION POSITION DEPART
-x=0
-y=0
-alpha=0
+
 
 Dico_com = {
     "coo": (x, y),
@@ -395,7 +398,35 @@ def thread_auto_loop():
 
         last= current_mode
 
-
+def secteur_robot():
+    global x,y
+    if x==0 and y==0:
+        return "None"
+    else:
+        if x>=0:
+            pos_angle=math.atan(x/y)
+            if pos_angle>=math.pi/4:
+                return "A"
+            elif math.pi/4>=pos_angle>=0:
+                return "B"
+            elif 0>=pos_angle>=-math.pi/4:
+                return "C"
+            elif -math.pi/4>=pos_angle:
+                return "D"
+        elif x<=0:
+            if y<0:
+                pos_angle=-math.pi+math.atan(x/y)
+            else:
+                pos_angle=math.pi+math.atan(x/y)
+            if math.pi*3/4>=pos_angle>=math.pi/2:
+                return "H"
+            elif math.pi>=pos_angle>=math.pi*3/4:
+                return "G"
+            elif -math.pi*3/4>=pos_angle>=-math.pi:
+                return "F"
+            elif -math.pi/2>=pos_angle>=-math.pi*3/4:
+                return "E"
+    return "None"
 
 # ==============================================================================
 # 5. SERVEUR HTTP (Sécurisé)
@@ -410,7 +441,7 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
         return
 
     def do_GET(self):
-        global x,y,alpha, soc_pourcent
+        global x,y,alpha, soc_pourcent, secteur
         if self.path == '/' or self.path.startswith('/index'):
             try:
                 fname = 'logique_controle/index.html' if os.path.exists('logique_controle/index.html') else ''
@@ -424,10 +455,11 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
             status_moteur = c.get_status()
             if not status_moteur["moving"]:
                 soc_pourcent=battery_estimator.estimation_charge()
+            secteur=secteur_robot()
             status = {
                 "mode": current_mode,
                 # On envoie la position actuelle (mise à jour par le thread odométrie)
-                "pos": {"x": int(x), "y": int(y), "angle": int(math.degrees(alpha))%360},
+                "pos": {"x": int(x), "y": int(y), "angle": int(math.degrees(alpha))%360, "secteur":secteur},
                 "batterie": int(soc_pourcent),
             }
             
@@ -511,6 +543,8 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
             self.send_error(404)
 
 if __name__ == "__main__":
+    
+
     # 0. Initialisation SoC batterie
     battery_estimator = BatteryChargeEstimator()
     soc_pourcent = battery_estimator.estimation_charge()
