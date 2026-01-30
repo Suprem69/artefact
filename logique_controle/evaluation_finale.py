@@ -88,7 +88,7 @@ class APIClient:
     def udta_post(self, idx, text):
         try:
             self.session.post(
-                f"{API_URL}/udta",
+                f"{API_URL}udta",
                 params={"idx": idx},
                 data=text.encode("utf-8"),
                 timeout=1.0
@@ -99,7 +99,7 @@ class APIClient:
     def udta_get(self, idx):
         try:
             r = self.session.get(
-                f"{API_URL}/udta",
+                f"{API_URL}udta",
                 params={"idx": idx},
                 timeout=1.0
             )
@@ -113,7 +113,7 @@ class APIClient:
         print(f"[SEND CAPTURE id={mid}]")
         try:
             self.session.post(
-                f"{API_URL}/marker",
+                f"{API_URL}marker",
                 params={"id": mid, "sector": sector, "inner": inner},
                 timeout=1.0
             )
@@ -197,7 +197,7 @@ def update_targets():
     """ Récupère la liste des drapeaux à trouver """
     global current_targets
     try:
-        r = requests.get(f"{API_URL}/list", timeout=1)
+        r = requests.get(f"{API_URL}list", timeout=1)
         if r.status_code == 200:
             current_targets = r.json().get('markers', [])
             print(f"[API] Cibles : {current_targets}")
@@ -242,7 +242,7 @@ def goto(a,b):
     while t.is_alive():
         x += dx
         y += dy
-        #envoyer_requette(x, y)
+        envoyer_requette(x, y)
         time.sleep(0.5)
         #reperage()
 
@@ -278,7 +278,7 @@ def reperage():
     y = (position[1]+cy1)/2
     alpha = normalize_angle_deg(calpha1)
     ctrl.stop()
-    #envoyer_requette(x, y)
+    envoyer_requette(x, y)
     envoyer_pos_serveur_web()
     publish_state()
     print(f"[REPERAGE termine] x={x:.1f} y={y:.1f} alpha={alpha:.1f}")
@@ -303,7 +303,7 @@ def reperage_sachant_id(id):
     y = cy1
     alpha = normalize_angle_deg(calpha1)
     ctrl.stop()
-    #envoyer_requette(x, y)
+    envoyer_requette(x, y)
     envoyer_pos_serveur_web()
     print(f"[REPERAGE SACHANT ID{id} termine] x={x:.1f} y={y:.1f} alpha={alpha:.1f}")
     
