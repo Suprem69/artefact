@@ -335,6 +335,7 @@ def execute_mission(dest):
     print(f"[EXECUTE MISSION] dest={dest}")
     global x, y, alpha
     Dico_com["cycle_fini"] = False
+    publish_state()
     flag_id, site = dest
     sector, inner = site_to_sector_inner(site)
     goto(*Points[sector])
@@ -384,6 +385,7 @@ def code_auto():
         time.sleep(0.5)
         dest2, reset = read_chef_orders()
     
+    print(f"vague 2 vers {dest2}")
     execute_mission(dest2)
 
 
