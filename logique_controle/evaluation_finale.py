@@ -119,12 +119,15 @@ class APIClient:
 api = APIClient()
 
 def envoyer_pos_serveur_web():
-    global x, y, alpha
+    global x, y, alpha,secteur
     #envoi de la position au serveur
+    secteur=secteur_robot()
+
     payload = {
         "x": x,
         "y": y,
-        "alpha": alpha
+        "alpha": alpha,
+        "secteur":secteur
     }
     
     data = json.dumps(payload).encode("utf-8")
@@ -141,7 +144,8 @@ def envoyer_pos_serveur_web():
 
     try:
         with request.urlopen(req, timeout=TIMEOUT) as response:
-            print("OK:", response.status)
+            pass
+            #print("OK:", response.status)
     except error.HTTPError as e:
         print("HTTPError:", e.code, e.read())
     except error.URLError as e:
@@ -402,7 +406,7 @@ def secteur_robot():
     global x,y
     if x==0 and y==0:
         return "None"
-    else:
+    elif y!=0:
         if x>=0:
             pos_angle=math.atan(x/y)
             if pos_angle>=math.pi/4:
@@ -455,7 +459,6 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
             status_moteur = c.get_status()
             if not status_moteur["moving"]:
                 soc_pourcent=battery_estimator.estimation_charge()
-            secteur=secteur_robot()
             status = {
                 "mode": current_mode,
                 # On envoie la position actuelle (mise à jour par le thread odométrie)
@@ -484,11 +487,12 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
                 x = data.get("x")
                 y = data.get("y")
                 alpha = data.get("alpha")
-                
+                secteur= data.get("secteur")
+
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json")
                 self.end_headers()
-                self.wfile.write(b'{"status":"ok"}')
+                #self.wfile.write(b'{"status":"ok"}')
 
             except Exception as e:
                 print(f"Erreur POST: {e}")
