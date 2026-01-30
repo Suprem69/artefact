@@ -379,12 +379,14 @@ def code_auto():
     publish_state()
 
     reperage()
-    dest2, reset = read_chef_orders()
     execute_mission(dest2)
+    '''
+    dest2, reset = read_chef_orders()
     while not reset:
         print("cycle fini, j'attends reset")
         time.sleep(0.5)
         dest2, reset = read_chef_orders()
+    '''
 
 
 
