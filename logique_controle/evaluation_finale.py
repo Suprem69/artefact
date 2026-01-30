@@ -213,7 +213,6 @@ def site_to_sector_inner(site):
         0:"A", 2:"B", 4:"C", 6:"D",
         8:"E", 10:"F", 12:"G", 14:"H"
     }
-    print(f"[site_to_sector_inner] secteur: {mapping.get(base, "A")}")
     return mapping.get(base, "A"), inner
 
 
