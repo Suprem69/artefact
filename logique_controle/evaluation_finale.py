@@ -383,6 +383,9 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
         self.send_response(code)
         self.end_headers()
 
+    def log_message(self, format, *args):
+        return
+
     def do_GET(self):
         global x,y,alpha, soc_pourcent
         if self.path == '/' or self.path.startswith('/index'):
