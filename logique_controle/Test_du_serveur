@@ -18,13 +18,15 @@ def test_communication():
         print("  ✘ /api/pos ERREUR :", e)
 
     time.sleep(0.5)
+    xcal = 12
+    ycal = -34
 
     # -----------------------------
     # 2. Test écriture registre robot (idx=4)
     # -----------------------------
     print("[TEST] Écriture registre robot 4...")
     test_payload = {
-        "coo": [12, -34],
+        "coo": [xcal, ycal],
         "cycle_fini": False,
         "test": True
     }
@@ -32,7 +34,7 @@ def test_communication():
     ok = api.udta_post(ROBOT_ID, json.dumps(test_payload))
     print("  ✔ udta_post idx=4 envoyé" if ok else "  ✘ udta_post idx=4 échec")
 
-    time.sleep(0.5)
+    time.sleep(1)
 
     # -----------------------------
     # 3. Test lecture registre robot (idx=4)
@@ -40,9 +42,9 @@ def test_communication():
     print("[TEST] Lecture registre robot 4...")
     txt = api.udta_get(ROBOT_ID)
     if txt:
-        print("  ✔ udta_get idx=4 :", txt)
+        print(" udta_get idx=4 :", txt)
     else:
-        print("  ✘ udta_get idx=4 vide")
+        print(" udta_get idx=4 vide")
 
     time.sleep(0.5)
 
@@ -52,9 +54,9 @@ def test_communication():
     print("[TEST] Lecture registre chef (idx=1)...")
     chef_txt = api.udta_get(CHEF_ID)
     if chef_txt:
-        print("  ✔ udta_get chef :", chef_txt)
+        print(" udta_get chef :", chef_txt)
     else:
-        print("  ⚠ registre chef vide ou inaccessible")
+        print(" registre chef vide ou inaccessible")
 
     time.sleep(0.5)
 
