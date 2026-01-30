@@ -326,7 +326,7 @@ def Capture_drapeau(dist, id, zone, inner):
     ctrl.deplacer((dist - 25)/100, DEFAULT_MOTOR_SPEED_MOVE)
     ctrl.danser(DEFAULT_MOTOR_SPEED_TURN)
     Dico_com["balise_validee"] = True
-    #api.send_capture(id, zone, inner)
+    api.send_capture(id, zone, inner)
     ctrl.deplacer((25 - dist)/100, DEFAULT_MOTOR_SPEED_MOVE)
     Dico_com["cycle_fini"] = True
 
