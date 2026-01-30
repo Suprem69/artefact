@@ -315,7 +315,7 @@ class get_camera:
                             current_sector = "H"    
                         self.current_sector = current_sector
 
-        return(marker_id, self.x, self.y, self.alpha, self.current_sector, d) # id=-1 si aucune balise détectée
+        return(marker_id, self.x, self.y, math.degrees(self.alpha), self.current_sector, d) # id=-1 si aucune balise détectée
 
 
 
