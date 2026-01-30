@@ -615,3 +615,13 @@ Préparation d'une version V3 d'un diagramme d'architecture du groupe.
 - Première installation de la carte moteur et compréhension de son fonctionnement
 
 #### À prévoir pour la prochaine séance
+
+### Séance 14
+
+#### Pendant la séance
+
+- Présentation aux autres groupes de l'état d'avancement de notre planning.
+- Tests et configuration de la carte moteur (jauge de batterie)
+- Début d'implémentation de la carte wattmètre sur l'interface web
+
+#### À prévoir pour la prochaine séance
