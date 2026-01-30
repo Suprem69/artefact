@@ -215,25 +215,19 @@ def goto(a,b):
         d = math.sqrt((a-x)**2 + (b-y)**2)
         if d < 5:
             return
-        '''
-        if b - y < 0 :
-            target_angle = math.degrees(-(math.acos((a-x)/d)))
-        else :  
-            target_angle = math.degrees(math.acos((a-x)/d))
 
         if target_angle - alpha < -180:
             target_angle += 360
         elif target_angle - alpha > 180:
             target_angle -= 360
-        '''
 
         target_angle = math.degrees(math.atan2((b-y), (a-x)))
         print(f"[GOTO] tourner de {target_angle - alpha} deg")
         ctrl.tourner(target_angle - alpha, DEFAULT_MOTOR_SPEED_TURN)
         alpha = target_angle
 
-        dx = 7.5 * math.cos(alpha)
-        dy = 7.5 * math.sin(alpha)
+        dx = 7.5 * math.cos(math.radians(alpha))
+        dy = 7.5 * math.sin(math.radians(alpha))
         print("[GOTO] lancement de deplacer() par thread")
         t = threading.Thread(target=ctrl.deplacer, args=(d/100, DEFAULT_MOTOR_SPEED_MOVE))
         t.start()
@@ -277,7 +271,7 @@ def reperage():
     ctrl.stop()
     #envoyer_requette(x, y)
     envoyer_pos_serveur_web()
-    print(f"[REPERAGE termine] x={x:.1f} y={y:.1f} alpha={math.degrees(alpha):.1f}")
+    print(f"[REPERAGE termine] x={x:.1f} y={y:.1f} alpha={alpha:.1f}")
     
     return best_id # pour ensuite le reperage sachant id
 
@@ -302,7 +296,7 @@ def reperage_sachant_id(id):
     #envoyer_requette(x, y)
     envoyer_pos_serveur_web()
     Dico_com["coo"] = (x,y)
-    print(f"[REPERAGE SACHANT ID{id} termine] x={x:.1f} y={y:.1f} alpha={math.degrees(alpha):.1f}")
+    print(f"[REPERAGE SACHANT ID{id} termine] x={x:.1f} y={y:.1f} alpha={alpha:.1f}")
     
 
 def cartographie():
@@ -350,11 +344,11 @@ def execute_mission(dest):
     return False
 
 def code_auto():
+    print('je fais code auto')
     global current_mode
     Dico_com["cycle_fini"] = False
     publish_state()
-    goto(0,100)
-    '''
+
     ctrl.deplacer(0.75, DEFAULT_MOTOR_SPEED_MOVE)
     best_id = reperage()  # Il faudra aussi que l'on repère les balises à cette étapes pour les envoyers au robot maître
     cartographie()
@@ -378,7 +372,7 @@ def code_auto():
         publish_state()
 
         reperage()
-    '''
+
 
 
 
@@ -462,7 +456,7 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
             status = {
                 "mode": current_mode,
                 # On envoie la position actuelle (mise à jour par le thread odométrie)
-                "pos": {"x": int(x), "y": int(y), "angle": int(math.degrees(alpha))%360, "secteur":secteur},
+                "pos": {"x": int(x), "y": int(y), "angle": int(alpha), "secteur":secteur},
                 "batterie": int(soc_pourcent),
             }
             
