@@ -380,11 +380,11 @@ def code_auto():
 
     reperage()
     dest2, reset = read_chef_orders()
+    execute_mission(dest2)
     while not reset:
         print("cycle fini, j'attends reset")
         time.sleep(0.5)
         dest2, reset = read_chef_orders()
-    execute_mission(dest2)
 
 
 
