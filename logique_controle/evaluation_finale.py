@@ -54,7 +54,7 @@ cam = Caméra.position_class_tvec.get_camera()
 
 Dico_com = {
     "coo": (x, y),
-    "balises_reperees": {10:(60,-140)},
+    "balises_reperees": {},
     "balise_validee": False,
     "cycle_fini": False,
     "chef": False
