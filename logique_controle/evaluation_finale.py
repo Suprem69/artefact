@@ -480,7 +480,7 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
 
     def do_POST(self):
         global current_mode
-        global x,y,alpha,soc_pourcent
+        global x,y,alpha,soc_pourcent, secteur
 
         if self.path.startswith('/status/robot'):
 
@@ -502,10 +502,9 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
             except Exception as e:
                 print(f"Erreur POST: {e}")
                 self.send_error(500)
-        else:
-            self.send_error(404)
+        
 
-        if self.path.startswith('/commandes'):
+        elif self.path.startswith('/commandes'):
             try:
                 query = parse_qs(urlparse(self.path).query)
                 cmd_type = query.get('type', [''])[0]
