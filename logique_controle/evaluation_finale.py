@@ -215,7 +215,7 @@ def goto(a,b):
         d = math.sqrt((a-x)**2 + (b-y)**2)
         if d < 5:
             return
-
+        '''
         if b - y < 0 :
             target_angle = math.degrees(-(math.acos((a-x)/d)))
         else :  
@@ -225,7 +225,9 @@ def goto(a,b):
             target_angle += 360
         elif target_angle - alpha > 180:
             target_angle -= 360
+        '''
 
+        target_angle = math.degrees(math.atan2((b-y), (a-x)))
         print(f"[GOTO] tourner de {target_angle - alpha} deg")
         ctrl.tourner(target_angle - alpha, DEFAULT_MOTOR_SPEED_TURN)
         alpha = target_angle
@@ -285,7 +287,7 @@ def reperage_sachant_id(id):
     """ Tourne sur soi-même pour se recaler sur une balise connue """
     if not ctrl: 
         return 
-    
+
     print(f"[REPERAGE SACHANT ID{id}] id recherche ={id}")
     mid, cx1, cy1, calpha1, _, distance = cam.detect_position() # (id, x, y, alpha, zone)
     while mid != id:
@@ -351,7 +353,8 @@ def code_auto():
     global current_mode
     Dico_com["cycle_fini"] = False
     publish_state()
-
+    goto(0,100)
+    '''
     ctrl.deplacer(0.75, DEFAULT_MOTOR_SPEED_MOVE)
     best_id = reperage()  # Il faudra aussi que l'on repère les balises à cette étapes pour les envoyers au robot maître
     cartographie()
@@ -375,7 +378,7 @@ def code_auto():
         publish_state()
 
         reperage()
-
+    '''
 
 
 
