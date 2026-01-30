@@ -350,28 +350,32 @@ def code_auto():
     ctrl.deplacer(0.75, DEFAULT_MOTOR_SPEED_MOVE)
     best_id = reperage()  # Il faudra aussi que l'on repère les balises à cette étapes pour les envoyers au robot maître
     cartographie()
-    print("je lance reperage_sachant_id dans le code auto")
     reperage_sachant_id(best_id)
     Dico_com["cycle_fini"] = True
 
-    while current_mode == "auto":
-        publish_state()
-        #dest, reset = read_chef_orders()
-        
-        #while not dest or dest[0] == -1:
-        #    print("j'attends une destination")
-        #    time.sleep(CHEF_POLL_S)
-        #    dest, reset = read_chef_orders()
-        
-        dest = (10,7)
-        print(f"destination reçue : {dest}")
-        ok = execute_mission(dest)
+    publish_state()
+    #dest, reset = read_chef_orders()
+    
+    #while not dest or dest[0] == -1:
+    #    print("j'attends une destination")
+    #    time.sleep(CHEF_POLL_S)
+    #    dest, reset = read_chef_orders()
+    
+    dest = (10,7)
+    dest2 = (16,10)
+    print(f"destination reçue : {dest}")
+    execute_mission(dest)
 
-        Dico_com["cycle_fini"] = True
-        publish_state()
+    Dico_com["cycle_fini"] = True
+    publish_state()
 
-        reperage()
-
+    reperage()
+    dest2, reset = read_chef_orders()
+    while not reset:
+        print("cycle fini, j'attends reset")
+        time.sleep(0.5)
+        dest2, reset = read_chef_orders()
+    execute_mission(dest2)
 
 
 
