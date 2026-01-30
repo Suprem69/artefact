@@ -159,7 +159,7 @@ def publish_state():
     requests.post(URL_R, json=Dico_com)
 
 def read_chef_orders():
-    dictionnaire_status = requests.get(f"{API_URL}udta?idx={2}&t={CHEF_ID}").json()
+    dictionnaire_status = requests.get(f"{API_URL}udta?idx=2&t=1").json()
     attrib = dictionnaire_status.get("attribution", {})
     # Si la clé 4 n'existe pas, on attribue -1
     balise_attrib = attrib.get(4, (-1,0))
