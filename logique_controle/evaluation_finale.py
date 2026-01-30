@@ -54,7 +54,7 @@ cam = Caméra.position_class_tvec.get_camera()
 
 Dico_com = {
     "coo": (x, y),
-    "balises_reperees": {10:(60,-140)},
+    "balises_reperees": {},
     "balise_validee": False,
     "cycle_fini": False,
     "chef": False
@@ -63,7 +63,7 @@ Dico_com = {
 
 # Vitesses
 DEFAULT_MOTOR_SPEED_MOVE = 30
-DEFAULT_MOTOR_SPEED_TURN = 30
+DEFAULT_MOTOR_SPEED_TURN = 40
 
 # Tes points de passage
 Points = {
@@ -77,6 +77,10 @@ LANDMARKS = { 2: (150, 0), 1: (0, 150), 3: (0, -150), 4: (-150, 0) }
 # 2. FONCTIONS DE NAVIGATION
 # ==============================================================================
 
+def normalize_angle_deg(angle):
+    """Ramène un angle en degrés dans l'intervalle [-180, 180]."""
+    return ((angle + 180) % 360) - 180
+
 class APIClient:
     def __init__(self):
         self.session = requests.Session()
@@ -84,7 +88,7 @@ class APIClient:
     def udta_post(self, idx, text):
         try:
             self.session.post(
-                f"{API_URL}/udta",
+                f"{API_URL}udta",
                 params={"idx": idx},
                 data=text.encode("utf-8"),
                 timeout=1.0
@@ -95,7 +99,7 @@ class APIClient:
     def udta_get(self, idx):
         try:
             r = self.session.get(
-                f"{API_URL}/udta",
+                f"{API_URL}udta",
                 params={"idx": idx},
                 timeout=1.0
             )
@@ -109,7 +113,7 @@ class APIClient:
         print(f"[SEND CAPTURE id={mid}]")
         try:
             self.session.post(
-                f"{API_URL}/marker",
+                f"{API_URL}marker",
                 params={"id": mid, "sector": sector, "inner": inner},
                 timeout=1.0
             )
@@ -159,16 +163,16 @@ def publish_state():
     requests.post(URL_R, json=Dico_com)
 
 def read_chef_orders():
-    dictionnaire_status = requests.get(f"{API_URL}udta?idx={2}&t={CHEF_ID}").json()
+    dictionnaire_status = requests.get(f"{API_URL}udta?idx=2&t=1").json()
+    print(f"dictio : {dictionnaire_status}")
     attrib = dictionnaire_status.get("attribution", {})
     # Si la clé 4 n'existe pas, on attribue -1
-    balise_attrib = attrib.get(4, (-1,0))
+    balise_attrib = attrib.get('4', (-1,0))
     reset = dictionnaire_status.get("reinitialisez_vous", False)
     if reset=="false" or reset=="False":
         reset = False
     if reset=="true" or reset=="True":
         reset = True
-    print(f"[READ CHEF ORDERS] dictio_status={dictionnaire_status}")
     print(f"[READ CHEF ORDERS] id attrib={balise_attrib}, reset={reset}")
     return balise_attrib, reset
 
@@ -193,7 +197,7 @@ def update_targets():
     """ Récupère la liste des drapeaux à trouver """
     global current_targets
     try:
-        r = requests.get(f"{API_URL}/list", timeout=1)
+        r = requests.get(f"{API_URL}list", timeout=1)
         if r.status_code == 200:
             current_targets = r.json().get('markers', [])
             print(f"[API] Cibles : {current_targets}")
@@ -228,7 +232,7 @@ def goto(a,b):
 
     print(f"[GOTO] tourner de {target_angle - alpha} deg")
     ctrl.tourner(target_angle - alpha, DEFAULT_MOTOR_SPEED_TURN)
-    alpha = target_angle
+    alpha = normalize_angle_deg(target_angle)
 
     dx = 7.5 * math.cos(math.radians(alpha))
     dy = 7.5 * math.sin(math.radians(alpha))
@@ -238,7 +242,7 @@ def goto(a,b):
     while t.is_alive():
         x += dx
         y += dy
-        #envoyer_requette(x, y)
+        envoyer_requette(x, y)
         time.sleep(0.5)
         #reperage()
 
@@ -258,6 +262,7 @@ def reperage():
         if mid in [1,2,3,4]:
             dict_reperages[i] = (cx,cy,calpha,distance,mid)
         ctrl.tourner(15,40)
+        alpha = normalize_angle_deg(alpha + 15)
     
     ctrl.stop()
     position = min(dict_reperages.values(), key=lambda t: t[3])
@@ -271,9 +276,9 @@ def reperage():
 
     x = (position[0]+cx1)/2
     y = (position[1]+cy1)/2
-    alpha = calpha1
+    alpha = normalize_angle_deg(calpha1)
     ctrl.stop()
-    #envoyer_requette(x, y)
+    envoyer_requette(x, y)
     envoyer_pos_serveur_web()
     publish_state()
     print(f"[REPERAGE termine] x={x:.1f} y={y:.1f} alpha={alpha:.1f}")
@@ -296,9 +301,9 @@ def reperage_sachant_id(id):
 
     x = cx1
     y = cy1
-    alpha = calpha1
+    alpha = normalize_angle_deg(calpha1)
     ctrl.stop()
-    #envoyer_requette(x, y)
+    envoyer_requette(x, y)
     envoyer_pos_serveur_web()
     print(f"[REPERAGE SACHANT ID{id} termine] x={x:.1f} y={y:.1f} alpha={alpha:.1f}")
     
@@ -309,7 +314,7 @@ def cartographie():
         mid, mx, my = cam.position_flag()
         print(f"[CARTOGRAPHIE] mid={mid}, mx={mx}, my={my}")
         ctrl.tourner(15,40)
-        alpha += 15
+        alpha = normalize_angle_deg(alpha + 15)
         time.sleep(1)
         if mid > 4:
             print(f"[CARTOGRAPHIE] balise reperee : {mid} en x={mx} y={my}")
@@ -321,7 +326,7 @@ def Capture_drapeau(dist, id, zone, inner):
     ctrl.deplacer((dist - 25)/100, DEFAULT_MOTOR_SPEED_MOVE)
     ctrl.danser(DEFAULT_MOTOR_SPEED_TURN)
     Dico_com["balise_validee"] = True
-    #api.send_capture(id, zone, inner)
+    api.send_capture(id, zone, inner)
     ctrl.deplacer((25 - dist)/100, DEFAULT_MOTOR_SPEED_MOVE)
     Dico_com["cycle_fini"] = True
 
@@ -330,18 +335,18 @@ def execute_mission(dest):
     print(f"[EXECUTE MISSION] dest={dest}")
     global x, y, alpha
     Dico_com["cycle_fini"] = False
+    publish_state()
     flag_id, site = dest
     sector, inner = site_to_sector_inner(site)
     goto(*Points[sector])
 
-    if inner == 1:
-        d_alpha = math.degrees(math.atan2(y, x)) - alpha  
-    else:
-        d_alpha = math.degrees(math.atan2(y, x)) - alpha
-    ctrl.tourner(d_alpha, DEFAULT_MOTOR_SPEED_TURN)
-    alpha += d_alpha
     seen, dist = cam.distance_to_flag()
-    if dist >= 0 and seen == flag_id:
+    while seen != flag_id:
+        print(f"[MISSION] seen = {seen}")
+        seen, dist = cam.distance_to_flag()
+        ctrl.tourner(10, DEFAULT_MOTOR_SPEED_TURN)
+        alpha = normalize_angle_deg(alpha + 10)
+    if dist > 0 and seen == flag_id:
         Capture_drapeau(dist, seen, sector, inner)
         return True
     return False
@@ -356,29 +361,31 @@ def code_auto():
     cartographie()
     reperage_sachant_id(best_id)
     Dico_com["cycle_fini"] = True
-
     publish_state()
-    #dest, reset = read_chef_orders()
+
+    dest, reset = read_chef_orders()
     
-    #while not dest or dest[0] == -1:
-    #    print("j'attends une destination")
-    #    time.sleep(CHEF_POLL_S)
-    #    dest, reset = read_chef_orders()
+    while reset != True and dest[0]==-1:
+        print("j'attends une destination")
+        time.sleep(CHEF_POLL_S)
+        dest, reset = read_chef_orders()
     
-    dest = (10,7)
-    dest2 = (16,10)
+
     print(f"destination reçue : {dest}")
     execute_mission(dest)
-
+    print("cycle fini, je vais faire un dernier reperage")
     Dico_com["cycle_fini"] = True
     publish_state()
 
     reperage()
+    
     dest2, reset = read_chef_orders()
     while not reset:
         print("cycle fini, j'attends reset")
         time.sleep(0.5)
         dest2, reset = read_chef_orders()
+    
+    print(f"vague 2 vers {dest2}")
     execute_mission(dest2)
 
 
@@ -486,7 +493,7 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
 
                 x = data.get("x")
                 y = data.get("y")
-                alpha = data.get("alpha")
+                alpha = normalize_angle_deg(data.get("alpha"))
                 secteur= data.get("secteur")
 
                 self.send_response(200)

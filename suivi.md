@@ -238,6 +238,8 @@ python3 Fct_test_controle_deplacement.py
 
 ### Tests camera (exemple)
 
+Responsable: Thomas
+
 On teste ici la capacité à calculer la position du robot à partir de deux images `A` et `B`, pour un résultat attendu `X`, `Y` avec une précision de `N` cm.
 
 Lancement du test:
@@ -315,13 +317,19 @@ Précision du déplacement en ligne droite : 97%
 
 ### Bilan évaluation intermédiaire
 
-Lors de cette phase, nous n'avons pas réussi à détecter de façon précise la position  du robot à l'aide de la caméra, donc comme notre fonction pour avancer était assez précise, nous avons décidé de nous positionner en déduisant de notre position de départ et de la consigne que nous avons donné à notre robot. Le parcours réalisé par notre robot était donc décidé avant l'évaluation intermédiare. Cependant lors de l'évaluation intermédiaire, notre robot a détecté une balise qui n'était pas dans sa zone lors du premier essai, la première balise a été détectée par notre robot comme dans une mauvaise zone (en A au lieu de B). Ceci a été du au fait que la balise n'était pas parfaitement centrée sur sa zone. Lors du deuxième essai, la balise a été replacée et cette fois notre robot l'a bien détecté au bon endroit. En revanche, la batterie de notre robot avait diminué ce qui a fait que notre robot a commencé à dévier de sa trajectoire. Ainsi à la fin du parcours le robot n'a pas réussi à détecter la dernière balise. Cela viens principalement du fait que le robot n'était pas capable de se positionner à l'aide de la caméra et que les moteurs n'étaient pas asservie. Les erreurs d'avancement ont entrainé une déviation du robot de sa trajectoire.
+Lors de cette phase, nous n'avons pas réussi à détecter de façon précise la position du robot à l'aide de la caméra. Comme notre fonction pour avancer était assez précise, nous avons décidé de nous positionner en déduisant notre position à partir de la position de départ et de la consigne que nous avons donnée au robot. Le parcours réalisé par notre robot était donc décidé avant l'évaluation intermédiaire. Cependant, lors du premier essai, notre robot a détecté une balise qui n'était pas dans sa zone : il a identifié la première balise dans la zone A au lieu de la zone B. Ceci est dû au fait que la balise n'était pas parfaitement centrée sur sa zone. Lors du deuxième essai, la balise a été replacée et cette fois notre robot l'a détectée au bon endroit. En revanche, la charge de la batterie de notre robot avait diminué, ce qui a fait que notre robot a commencé à dévier de sa trajectoire. Ainsi, à la fin du parcours, le robot n'a pas réussi à détecter la dernière balise. Cela vient principalement du fait que le robot n'était pas capable de se positionner à l'aide de la caméra et que les moteurs n'étaient pas asservis. Les erreurs d'avancement ont entraîné une déviation du robot par rapport à sa trajectoire.
 
 ### Bilan évaluation finale
 
+On n'a pas réussi à capturer plus de deux drapeaux en une vague. 
+
 #### Bilan Robot seul
 
+Notre robot a réussi à se positionner, localiser des balises et communiquer au robot maître notre position et les balises localisées. Nous avons aussi reçu du robot maître l'attribution d'un drapeau à capturer, que nous avons capturé. En revanche, la localisation n'était pas très précise, et quand la balise était très éloignée, on avait tendance à donner une position un peu trop éloignée. De plus, nous avons rencontré un problème lorsqu'il s'agissait de capturer une balise vers le centre : comme notre robot en voyait plusieurs à la fois, il ne prenait pas la décision d'aller capturer celle qu'il fallait.
+
 #### Bilan Coopération
+
+Nous avons réussi à bien communiquer entre le robot maître et les autres robots : la position, les balises détectées et notre activité actuelle. En revanche, nous avons rencontré un problème lorsque certains robots ne parvenaient pas à réaliser leur tâche : tous les autres étaient bloqués en attendant que celui-ci ait fini, ce qui n'arrivait donc pas et nous forçait à recommencer à zéro.
 
 ## Détail des Tâches
 
@@ -361,12 +369,12 @@ Schémas de découpe :
 ### Tâche: Raspberry Pi, installation, configuration de la carte et l'environnement
 
 #### Expertises
--Autres élèves responsables de la mission RaspberryPi dans le groupe.
+- Autres élèves responsables de la mission RaspberryPi dans le groupe.
 
 #### Bibliographie
 
--Discourse (description détaillée de la configuration)
-
+- Discourse (description détaillée de la configuration)
+- https://pobot.org/Tutoriel-complet-sur-I2C.html
 
 #### Remarques & Fonctionnement
 
@@ -376,9 +384,9 @@ Schémas de découpe :
 
 #### Expertises
 
-Modulation à largeur d'impulsion
-Codeur incrémental à effet hall
-Correcteur propotionnel intégral
+-Modulation à largeur d'impulsion
+-Codeur incrémental à effet hall
+-Correcteur propotionnel intégral
 
 #### Bibliographie
 
