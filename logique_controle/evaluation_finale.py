@@ -16,6 +16,12 @@ from wattmetre.charge_repos import BatteryChargeEstimator
 # 1. CONFIGURATION & ETAT
 # ==============================================================================
 
+################################INITIALISATION POSITION DEPART
+x=0
+y=0
+alpha=0
+secteur=None
+
 SERVER_PORT = 8000
 API_URL = "http://proj103.r2.enst.fr/api/"
 URL_R = API_URL + "udta?idx=1&t=4"
@@ -538,11 +544,7 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
             self.send_error(404)
 
 if __name__ == "__main__":
-    ################################INITIALISATION POSITION DEPART
-    x=0
-    y=0
-    alpha=0
-    secteur=None
+    
 
     # 0. Initialisation SoC batterie
     battery_estimator = BatteryChargeEstimator()
