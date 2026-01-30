@@ -340,9 +340,7 @@ class get_camera:
             corners_list, ids, _ = cv2.aruco.detectMarkers(self.last_frame, self.arucoDict, parameters=self.arucoParams)
 
             if ids is not None:
-                print("detectee")
                 for corners, marker_id in zip(corners_list, ids.flatten()):
-                    print("marker_id =",marker_id)
                     if marker_id > 4:
                         marker_id = int(marker_id)
                         corners = corners.reshape((4, 2)).astype(np.float32)

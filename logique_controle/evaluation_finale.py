@@ -257,7 +257,6 @@ def reperage():
         ctrl.tourner(15,40)
     
     ctrl.stop()
-    print(f"REPERAGE] dict = {dict_reperages}")
     position = min(dict_reperages.values(), key=lambda t: t[3])
     best_id = position[4]
     print(f"best id ={best_id}")
@@ -365,7 +364,7 @@ def code_auto():
         #    time.sleep(CHEF_POLL_S)
         #    dest, reset = read_chef_orders()
         
-        dest = (7,10)
+        dest = (10,7)
         print(f"destination reçue : {dest}")
         ok = execute_mission(dest)
 
