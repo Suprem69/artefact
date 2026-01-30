@@ -215,13 +215,13 @@ def goto(a,b):
         d = math.sqrt((a-x)**2 + (b-y)**2)
         if d < 5:
             return
-
+        target_angle = math.degrees(math.atan2((b-y), (a-x)))
+        
         if target_angle - alpha < -180:
             target_angle += 360
         elif target_angle - alpha > 180:
             target_angle -= 360
 
-        target_angle = math.degrees(math.atan2((b-y), (a-x)))
         print(f"[GOTO] tourner de {target_angle - alpha} deg")
         ctrl.tourner(target_angle - alpha, DEFAULT_MOTOR_SPEED_TURN)
         alpha = target_angle
@@ -271,6 +271,7 @@ def reperage():
     ctrl.stop()
     #envoyer_requette(x, y)
     envoyer_pos_serveur_web()
+    publish_state()
     print(f"[REPERAGE termine] x={x:.1f} y={y:.1f} alpha={alpha:.1f}")
     
     return best_id # pour ensuite le reperage sachant id
