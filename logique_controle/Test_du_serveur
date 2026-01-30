@@ -2,6 +2,8 @@ def test_communication():
     print("\n===== TEST COMMUNICATION =====")
 
     api = APIClient()
+    xcal = 12
+    ycal = -34
 
     # -----------------------------
     # 1. Test envoi position
@@ -10,7 +12,7 @@ def test_communication():
     try:
         api.session.post(
             f"{API_URL}/pos",
-            params={"x": 12, "y": -34, "angle": 42},
+            params={"x": xcal, "y": ycal, "angle": 42},
             timeout=1.0
         )
         print("  ✔ /api/pos OK")
@@ -18,8 +20,6 @@ def test_communication():
         print("  ✘ /api/pos ERREUR :", e)
 
     time.sleep(0.5)
-    xcal = 12
-    ycal = -34
 
     # -----------------------------
     # 2. Test écriture registre robot (idx=4)
