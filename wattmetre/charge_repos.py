@@ -84,6 +84,6 @@ class BatteryChargeEstimator:
         # 3. Calcul du point de départ
         self.soc_pourcent = estimer_soc_initial(u_depart)
 
-        print(f"Estimation charge  : {self.soc_pourcent:.1f} %")
+        #print(f"Estimation charge  : {self.soc_pourcent:.1f} %")
         return self.soc_pourcent
     
