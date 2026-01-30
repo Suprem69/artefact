@@ -163,7 +163,7 @@ def read_chef_orders():
     print(f"dictio : {dictionnaire_status}")
     attrib = dictionnaire_status.get("attribution", {})
     # Si la clé 4 n'existe pas, on attribue -1
-    balise_attrib = attrib.get(4, (-1,0))
+    balise_attrib = attrib.get('4', (-1,0))
     reset = dictionnaire_status.get("reinitialisez_vous", False)
     if reset=="false" or reset=="False":
         reset = False
@@ -350,10 +350,10 @@ def code_auto():
     Dico_com["cycle_fini"] = False
     publish_state()
 
-    #ctrl.deplacer(0.75, DEFAULT_MOTOR_SPEED_MOVE)
-    #best_id = reperage()  # Il faudra aussi que l'on repère les balises à cette étapes pour les envoyers au robot maître
-    #cartographie()
-    #reperage_sachant_id(best_id)
+    ctrl.deplacer(0.75, DEFAULT_MOTOR_SPEED_MOVE)
+    best_id = reperage()  # Il faudra aussi que l'on repère les balises à cette étapes pour les envoyers au robot maître
+    cartographie()
+    reperage_sachant_id(best_id)
     Dico_com["cycle_fini"] = True
 
     publish_state()
