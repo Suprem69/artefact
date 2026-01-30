@@ -63,7 +63,7 @@ Dico_com = {
 
 # Vitesses
 DEFAULT_MOTOR_SPEED_MOVE = 30
-DEFAULT_MOTOR_SPEED_TURN = 30
+DEFAULT_MOTOR_SPEED_TURN = 40
 
 # Tes points de passage
 Points = {
@@ -339,8 +339,13 @@ def execute_mission(dest):
     else:
         d_alpha = math.degrees(math.atan2(y, x)) - alpha
     ctrl.tourner(d_alpha, DEFAULT_MOTOR_SPEED_TURN)
+    print(f"[MISSION] je crois etre tourne vers balise {flag_id}")
     alpha += d_alpha
     seen, dist = cam.distance_to_flag()
+    while seen != flag_id:
+        print(f"[MISSION] seen = {seen}")
+        seen, dist = cam.distance_to_flag()
+        ctrl.tourner(10, DEFAULT_MOTOR_SPEED_TURN)
     if dist >= 0 and seen == flag_id:
         Capture_drapeau(dist, seen, sector, inner)
         return True
@@ -369,7 +374,7 @@ def code_auto():
     dest2 = (16,10)
     print(f"destination reçue : {dest}")
     execute_mission(dest)
-
+    print("cycle fini, je vais faire un dernier reperage")
     Dico_com["cycle_fini"] = True
     publish_state()
 
