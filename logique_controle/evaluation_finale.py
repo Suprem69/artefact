@@ -428,7 +428,7 @@ class GestionnaireRequetes(http.server.SimpleHTTPRequestHandler):
                 "mode": current_mode,
                 # On envoie la position actuelle (mise à jour par le thread odométrie)
                 "pos": {"x": int(x), "y": int(y), "angle": int(math.degrees(alpha))%360},
-                "batterie": soc_pourcent,
+                "batterie": int(soc_pourcent),
             }
             
             self.send_response(200)
@@ -514,7 +514,6 @@ if __name__ == "__main__":
     # 0. Initialisation SoC batterie
     battery_estimator = BatteryChargeEstimator()
     soc_pourcent = battery_estimator.estimation_charge()
-    print(soc_pourcent)
 
     mon_gestionnaire = GestionnaireRequetes
     server = http.server.HTTPServer(("", SERVER_PORT), GestionnaireRequetes)
